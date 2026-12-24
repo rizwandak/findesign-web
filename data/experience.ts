@@ -11,6 +11,9 @@ export interface ExperienceItem {
   period: string;
   role: LocalizedText;
   organization: string;
+  logo?: string;
+  initials: string;
+  accent: string;
   subItems?: string[];
   summary: LocalizedText;
   points: {
@@ -22,6 +25,70 @@ export interface ExperienceItem {
   tag: LocalizedText;
 }
 
+export interface EducationItem {
+  id: string;
+  period: string;
+  institution: string;
+  major: LocalizedText;
+  gpa: string;
+  logo?: string;
+  initials: string;
+  accent: string;
+  points: {
+    id: string[];
+    en: string[];
+  };
+}
+
+export const EDUCATION_ITEMS: EducationItem[] = [
+  {
+    id: "ub-filkom",
+    period: "2023 – Sekarang",
+    institution: "Universitas Brawijaya — FILKOM",
+    major: {
+      id: "S1 Pendidikan Teknologi Informasi",
+      en: "B.Ed. Information Technology Education",
+    },
+    gpa: "3.73 / 4.00",
+    logo: "/logos/ub.png",
+    initials: "UB",
+    accent: "#2563EB",
+    points: {
+      id: [
+        "Saat ini menempuh semester 7 dan akan melanjutkan ke semester 8.",
+        "IPK / GPA: 3.73 / 4.00.",
+      ],
+      en: [
+        "Currently in semester 7, advancing into semester 8.",
+        "GPA: 3.73 / 4.00.",
+      ],
+    },
+  },
+  {
+    id: "smk-telkom-malang",
+    period: "2020 – 2023",
+    institution: "SMK Telkom Malang",
+    major: {
+      id: "Rekayasa Perangkat Lunak (RPL)",
+      en: "Software Engineering (RPL)",
+    },
+    gpa: "91 / 100",
+    logo: "/logos/smk-telkom.png",
+    initials: "TS",
+    accent: "#DC2626",
+    points: {
+      id: [
+        "Spesialisasi Node.js & React.js.",
+        "Nilai / GPA: 91 / 100.",
+      ],
+      en: [
+        "Specialized in Node.js & React.js.",
+        "GPA: 91 / 100.",
+      ],
+    },
+  },
+];
+
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     id: "bod-bem-2026",
@@ -31,6 +98,9 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       en: "Director of Development (BoD)",
     },
     organization: "BEM FILKOM Universitas Brawijaya",
+    logo: "/logos/bem-filkom.png",
+    initials: "BF",
+    accent: "#6D28D9",
     summary: {
       id: "Mengarahkan strategi pengembangan dan koordinasi lintas kementerian di jajaran BoD.",
       en: "Leading strategic development direction and cross-ministry coordination within the Board of Directors.",
@@ -75,6 +145,9 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       en: "Technical Director",
     },
     organization: "FILKOM Merchandise 2026",
+    logo: "/logos/filkom-merch.png",
+    initials: "FM",
+    accent: "#0891B2",
     summary: {
       id: "Memimpin sisi teknis dan platform digital penjualan filkommerch.com.",
       en: "Leading technical execution and the digital commerce platform behind filkommerch.com.",
@@ -99,6 +172,9 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       en: "Chief of Talent Growth Ministry",
     },
     organization: "BEM FILKOM Universitas Brawijaya",
+    logo: "/logos/bem-filkom.png",
+    initials: "BF",
+    accent: "#6D28D9",
     summary: {
       id: "Memimpin inisiatif kementerian dan program pengembangan talenta mahasiswa fakultas.",
       en: "Led ministry initiatives and faculty-wide student talent growth programs.",
@@ -123,6 +199,9 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       en: "Vice Coordinator of DDM",
     },
     organization: "PKKMB FILKOM 2025",
+    logo: "/logos/pkkmb.png",
+    initials: "PK",
+    accent: "#7C3AED",
     summary: {
       id: "Turut mengarahkan desain, dokumentasi, dan multimedia untuk orientasi fakultas.",
       en: "Co-led design, documentation, and multimedia for faculty orientation.",
@@ -147,6 +226,9 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       en: "Steering Committee",
     },
     organization: "HOLOGY 8.0, Artropolis 2025, Mawapres FILKOM UB 2026",
+    logo: "/logos/filkom-event.png",
+    initials: "SC",
+    accent: "#4F46E5",
     subItems: ["HOLOGY 8.0", "Artropolis 2025", "Mawapres FILKOM UB 2026"],
     summary: {
       id: "Memberikan arahan strategis dan penyelarasan operasional untuk kegiatan besar fakultas.",
@@ -172,6 +254,9 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       en: "Coordinator of DDM",
     },
     organization: "Artropolis 2024",
+    logo: "/logos/artropolis.png",
+    initials: "AR",
+    accent: "#9333EA",
     summary: {
       id: "Mengarahkan identitas visual, produksi desain, dan dokumentasi acara.",
       en: "Directed visual identity, design production, and event documentation.",
@@ -196,6 +281,9 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       en: "Staff of Design, Documentation, and Multimedia",
     },
     organization: "WE CUP, Champions Talk, Mawapres FILKOM UB 2025",
+    logo: "/logos/filkom-event.png",
+    initials: "DD",
+    accent: "#7E22CE",
     subItems: ["WE CUP", "Champions Talk", "Mawapres FILKOM UB 2025"],
     summary: {
       id: "Memproduksi aset visual, dokumentasi, dan materi multimedia bersama panitia acara.",
