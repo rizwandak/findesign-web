@@ -57,7 +57,7 @@ export function Footer() {
             <h3 className="font-display text-base font-bold text-white">
               {t.footer.servicesCol}
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-white/75">
+            <ul className="mt-4 space-y-1.5 text-[13px] text-white/75">
               {SERVICES.filter((s) => s.hasPage || s.showInChips).map((s) => (
                 <li key={s.slug}>
                   {s.hasPage ? (
@@ -85,7 +85,7 @@ export function Footer() {
             <h3 className="font-display text-base font-bold text-white">
               {t.footer.exploreCol}
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-white/75">
+            <ul className="mt-4 space-y-1.5 text-[13px] text-white/75">
               <li>
                 <Link href="/#layanan" className="hover:text-lilac">
                   {t.footer.links.home}
@@ -124,7 +124,7 @@ export function Footer() {
             <h3 className="font-display text-base font-bold text-white">
               {t.footer.contactCol}
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-white/75">
+            <ul className="mt-4 space-y-1.5 text-[13px] text-white/75">
               <li>
                 <a
                   href={SOCIAL_LINKS.whatsapp}

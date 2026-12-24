@@ -47,8 +47,8 @@ export const SERVICES: ServiceItem[] = [
       en: "Clean 60×160 cm print-ready X-Banner design crafted for thesis defense and graduation.",
     },
     price: {
-      id: "Rp45.000 – Rp65.000",
-      en: "Rp45,000 – Rp65,000",
+      id: "Mulai dari Rp45.000",
+      en: "Starting from Rp45,000",
     },
     priceNote: {
       id: "Harga awal (file desain siap cetak)",
@@ -105,8 +105,8 @@ export const SERVICES: ServiceItem[] = [
           en: "Does the price include printing?",
         },
         answer: {
-          id: "Harga Rp45.000 – Rp65.000 khusus untuk file desain siap cetak. Kami bisa bantu cek ukuran agar aman di percetakan pilihanmu.",
-          en: "The Rp45,000 – Rp65,000 price covers the print-ready design file only. We make sure dimensions and resolution are safe for any print shop.",
+          id: "Harga mulai dari Rp45.000 khusus untuk file desain siap cetak. Kami bisa bantu cek ukuran agar aman di percetakan pilihanmu.",
+          en: "Pricing starts from Rp45,000 for the print-ready design file only. We make sure dimensions and resolution are safe for any print shop.",
         },
       },
       {
@@ -144,8 +144,8 @@ export const SERVICES: ServiceItem[] = [
       en: "Bundle of X-Banner design plus thesis defense photography for the first 5 clients.",
     },
     price: {
-      id: "Rp125.000 – Rp150.000",
-      en: "Rp125,000 – Rp150,000",
+      id: "Mulai dari Rp125.000",
+      en: "Starting from Rp125,000",
     },
     priceNote: {
       id: "Harga trial (5 klien pertama)",
@@ -205,8 +205,8 @@ export const SERVICES: ServiceItem[] = [
       en: "Relaxed 60-minute photo session for graduation or defense groups: 25 edited photos plus IG Story design.",
     },
     price: {
-      id: "Rp199.000",
-      en: "Rp199,000",
+      id: "Mulai dari Rp199.000",
+      en: "Starting from Rp199,000",
     },
     priceNote: {
       id: "60 menit • 25 foto • desain IG Story",
@@ -303,8 +303,8 @@ export const SERVICES: ServiceItem[] = [
       en: "Responsive one-page website for businesses, events, boarding houses, or profiles.",
     },
     price: {
-      id: "Rp450.000 – Rp850.000",
-      en: "Rp450,000 – Rp850,000",
+      id: "Mulai dari Rp450.000",
+      en: "Starting from Rp450,000",
     },
     priceNote: {
       id: "Tergantung kebutuhan fitur & jumlah bagian",
@@ -359,8 +359,8 @@ export const SERVICES: ServiceItem[] = [
       en: "Complete visual branding, promotional assets, and a ready-to-launch landing page for small businesses.",
     },
     price: {
-      id: "Rp1.100.000",
-      en: "Rp1,100,000",
+      id: "Mulai dari Rp1.100.000",
+      en: "Starting from Rp1,100,000",
     },
     priceNote: {
       id: "Paket lengkap siap jalan",
@@ -413,8 +413,8 @@ export const SERVICES: ServiceItem[] = [
       en: "Consistent Instagram feed, carousel, and story designs for businesses, events, and organizations.",
     },
     price: {
-      id: "Tanya harga",
-      en: "Ask for price",
+      id: "Mulai dari Rp40.000",
+      en: "Starting from Rp40,000",
     },
     priceNote: {
       id: "Disesuaikan jumlah slide & kebutuhan",
@@ -447,6 +447,387 @@ export const SERVICES: ServiceItem[] = [
     revisions: {
       id: "Disesuaikan di brief awal",
       en: "Confirmed during kickoff brief",
+    },
+    turnaround: {
+      id: "1–3 hari kerja",
+      en: "1–3 business days",
+    },
+    images: [],
+    faq: [],
+  },
+  {
+    slug: "ui-ux-design",
+    showInChips: false,
+    hasPage: true,
+    name: {
+      id: "Desain UI/UX",
+      en: "UI/UX Design",
+    },
+    shortDesc: {
+      id: "Spesialisasi utama kami: wireframe, design system, dan prototype interaktif untuk aplikasi web maupun mobile.",
+      en: "Our core specialty: wireframes, design systems, and interactive prototypes for web and mobile apps.",
+    },
+    price: {
+      id: "Mulai dari Rp40.000",
+      en: "Starting from Rp40,000",
+    },
+    priceNote: {
+      id: "Harga awal, disesuaikan jumlah screen & fitur",
+      en: "Starting rate, tailored to screen count and scope",
+    },
+    synonyms: [
+      "ui",
+      "ux",
+      "ui/ux",
+      "uiux",
+      "figma",
+      "wireframe",
+      "prototype",
+      "design system",
+      "app",
+      "aplikasi",
+      "interface",
+      "antarmuka",
+      "mobile",
+    ],
+    deliverables: {
+      id: [
+        "Riset ringan & user flow sesuai kebutuhan produk",
+        "Wireframe hingga desain high-fidelity di Figma",
+        "Komponen & prototype interaktif siap diserahkan ke developer",
+      ],
+      en: [
+        "Light research & user flows aligned with product goals",
+        "Wireframes to high-fidelity UI screens in Figma",
+        "Reusable components & interactive prototype ready for dev handoff",
+      ],
+    },
+    revisions: {
+      id: "Hingga 2× revisi minor per tahap",
+      en: "Up to 2 minor revisions per stage",
+    },
+    turnaround: {
+      id: "3–10 hari kerja",
+      en: "3–10 business days",
+    },
+    images: [],
+    faq: [],
+  },
+  {
+    slug: "pdh-pdl-merchandise",
+    showInChips: false,
+    hasPage: true,
+    name: {
+      id: "Desain PDH, PDL & Merchandise",
+      en: "PDH, PDL & Merchandise Design",
+    },
+    shortDesc: {
+      id: "Desain seragam organisasi (PDH/PDL), jaket varsity, kaos, hingga merchandise. Berpengalaman merancang jaket varsity FILKOM yang diproduksi dan terjual 30+ pcs.",
+      en: "Organization uniform (PDH/PDL), varsity jacket, t-shirt, and merchandise design. Experienced in designing the FILKOM varsity jacket produced and sold 30+ pcs.",
+    },
+    price: {
+      id: "Mulai dari Rp40.000",
+      en: "Starting from Rp40,000",
+    },
+    priceNote: {
+      id: "Harga awal, disesuaikan jenis apparel & detail",
+      en: "Starting rate, tailored to apparel type and detail",
+    },
+    synonyms: [
+      "pdh",
+      "pdl",
+      "seragam",
+      "kemeja",
+      "jaket",
+      "varsity",
+      "merch",
+      "merchandise",
+      "kaos",
+      "hoodie",
+      "apparel",
+      "baju",
+      "organisasi",
+      "filkom",
+    ],
+    deliverables: {
+      id: [
+        "Desain depan, belakang, dan detail lengan/bordir",
+        "Mockup realistis siap presentasi ke anggota atau vendor",
+        "File produksi resolusi tinggi sesuai spesifikasi konveksi",
+      ],
+      en: [
+        "Front, back, and sleeve/embroidery detail layout",
+        "Realistic mockup ready for team approval or vendor quoting",
+        "High-resolution production files for garment vendors",
+      ],
+    },
+    revisions: {
+      id: "Hingga 2× revisi minor",
+      en: "Up to 2 minor revisions",
+    },
+    turnaround: {
+      id: "2–5 hari kerja",
+      en: "2–5 business days",
+    },
+    images: [],
+    faq: [],
+  },
+  {
+    slug: "poster-flyer",
+    showInChips: false,
+    hasPage: true,
+    name: {
+      id: "Desain Poster & Flyer",
+      en: "Poster & Flyer Design",
+    },
+    shortDesc: {
+      id: "Poster event, webinar, lomba, atau flyer promosi yang informatif dan enak dibaca di cetak maupun media sosial.",
+      en: "Event, webinar, competition posters, and promotional flyers that read clearly in print and on social media.",
+    },
+    price: {
+      id: "Mulai dari Rp40.000",
+      en: "Starting from Rp40,000",
+    },
+    priceNote: {
+      id: "Harga awal per desain",
+      en: "Starting price per design",
+    },
+    synonyms: [
+      "poster",
+      "flyer",
+      "pamflet",
+      "selebaran",
+      "event",
+      "webinar",
+      "lomba",
+      "promosi",
+      "cetak",
+    ],
+    deliverables: {
+      id: [
+        "1 desain poster atau flyer siap cetak/unggah",
+        "File resolusi tinggi (PDF/PNG/JPG)",
+        "Penyesuaian ukuran sesuai kebutuhan (A4/A3/story)",
+      ],
+      en: [
+        "1 print/social-ready poster or flyer design",
+        "High-resolution files (PDF/PNG/JPG)",
+        "Sized to your needs (A4/A3/story)",
+      ],
+    },
+    revisions: {
+      id: "Hingga 2× revisi minor",
+      en: "Up to 2 minor revisions",
+    },
+    turnaround: {
+      id: "1–2 hari kerja",
+      en: "1–2 business days",
+    },
+    images: [],
+    faq: [],
+  },
+  {
+    slug: "logo-brand",
+    showInChips: false,
+    hasPage: true,
+    name: {
+      id: "Desain Logo",
+      en: "Logo Design",
+    },
+    shortDesc: {
+      id: "Pembuatan logo orisinal untuk brand, UMKM, organisasi, atau event agar tampil khas dan mudah dikenali.",
+      en: "Original logo design for brands, SMEs, student organizations, or events to stand out clearly.",
+    },
+    price: {
+      id: "Mulai dari Rp40.000",
+      en: "Starting from Rp40,000",
+    },
+    priceNote: {
+      id: "Harga awal, disesuaikan konsep & paket file",
+      en: "Starting rate, tailored to concept and file package",
+    },
+    synonyms: [
+      "logo",
+      "branding",
+      "identitas",
+      "brand",
+      "maskot",
+      "logotype",
+      "emblem",
+    ],
+    deliverables: {
+      id: [
+        "Konsep logo sesuai karakter brand atau organisasi",
+        "File PNG transparan dan vektor (SVG/PDF)",
+        "Varian warna utama, hitam, dan putih",
+      ],
+      en: [
+        "Logo concept tailored to your brand or organization",
+        "Transparent PNG and vector files (SVG/PDF)",
+        "Primary, dark, and light color variants",
+      ],
+    },
+    revisions: {
+      id: "Disesuaikan di brief awal",
+      en: "Confirmed during kickoff brief",
+    },
+    turnaround: {
+      id: "2–5 hari kerja",
+      en: "2–5 business days",
+    },
+    images: [],
+    faq: [],
+  },
+  {
+    slug: "kartu-nama",
+    showInChips: false,
+    hasPage: true,
+    name: {
+      id: "Desain Kartu Nama",
+      en: "Business Card Design",
+    },
+    shortDesc: {
+      id: "Desain kartu nama profesional yang bersih dan siap cetak untuk personal branding maupun tim usaha.",
+      en: "Clean, print-ready business card design for personal branding and business teams.",
+    },
+    price: {
+      id: "Mulai dari Rp40.000",
+      en: "Starting from Rp40,000",
+    },
+    priceNote: {
+      id: "Harga awal (file siap cetak)",
+      en: "Starting price (print-ready file)",
+    },
+    synonyms: [
+      "kartu nama",
+      "business card",
+      "name card",
+      "id card",
+      "kartu",
+      "cetak",
+    ],
+    deliverables: {
+      id: [
+        "Desain satu sisi atau dua sisi siap cetak",
+        "Pengaturan bleed dan ukuran standar percetakan",
+        "File PDF resolusi tinggi siap cetak",
+      ],
+      en: [
+        "Single or double-sided print-ready layout",
+        "Standard print dimensions and bleed setup",
+        "High-resolution print-ready PDF file",
+      ],
+    },
+    revisions: {
+      id: "Hingga 2× revisi minor",
+      en: "Up to 2 minor revisions",
+    },
+    turnaround: {
+      id: "1–2 hari kerja",
+      en: "1–2 business days",
+    },
+    images: [],
+    faq: [],
+  },
+  {
+    slug: "packaging-produk",
+    showInChips: false,
+    hasPage: true,
+    name: {
+      id: "Desain Packaging Produk",
+      en: "Product Packaging Design",
+    },
+    shortDesc: {
+      id: "Desain kemasan, stiker, atau label produk agar terlihat profesional dan menarik perhatian pembeli.",
+      en: "Packaging, sticker, and product label design that looks polished and stands out on shelves.",
+    },
+    price: {
+      id: "Mulai dari Rp40.000",
+      en: "Starting from Rp40,000",
+    },
+    priceNote: {
+      id: "Harga awal, disesuaikan ukuran & jenis kemasan",
+      en: "Starting rate, tailored to size and packaging type",
+    },
+    synonyms: [
+      "packaging",
+      "kemasan",
+      "label",
+      "stiker",
+      "sticker",
+      "box",
+      "produk",
+      "umkm",
+      "pouch",
+    ],
+    deliverables: {
+      id: [
+        "Desain kemasan/label sesuai ukuran dieline",
+        "Mockup pratinjau sebelum naik cetak",
+        "File siap cetak resolusi tinggi",
+      ],
+      en: [
+        "Packaging/label design matched to dieline size",
+        "Preview mockup prior to printing",
+        "High-resolution print-ready files",
+      ],
+    },
+    revisions: {
+      id: "Disesuaikan di brief awal",
+      en: "Confirmed during kickoff brief",
+    },
+    turnaround: {
+      id: "2–5 hari kerja",
+      en: "2–5 business days",
+    },
+    images: [],
+    faq: [],
+  },
+  {
+    slug: "brosur",
+    showInChips: false,
+    hasPage: true,
+    name: {
+      id: "Desain Brosur",
+      en: "Brochure Design",
+    },
+    shortDesc: {
+      id: "Brosur lipat atau satu lembar untuk promosi usaha, sekolah, event, maupun informasi layanan.",
+      en: "Single-sheet or folded brochures for business promotion, schools, events, and service guides.",
+    },
+    price: {
+      id: "Mulai dari Rp40.000",
+      en: "Starting from Rp40,000",
+    },
+    priceNote: {
+      id: "Harga awal per desain",
+      en: "Starting price per design",
+    },
+    synonyms: [
+      "brosur",
+      "brochure",
+      "leaflet",
+      "katalog",
+      "lipat",
+      "promosi",
+      "cetak",
+      "pamflet",
+    ],
+    deliverables: {
+      id: [
+        "Desain brosur satu sisi, bolak-balik, atau lipat",
+        "Tata letak teks & visual mudah dibaca",
+        "File PDF resolusi tinggi siap cetak",
+      ],
+      en: [
+        "Single-sided, double-sided, or folded brochure layout",
+        "Readable text hierarchy and clean visuals",
+        "High-resolution print-ready PDF file",
+      ],
+    },
+    revisions: {
+      id: "Hingga 2× revisi minor",
+      en: "Up to 2 minor revisions",
     },
     turnaround: {
       id: "1–3 hari kerja",
