@@ -48,22 +48,15 @@ export function AssetImage({
           </span>
         </div>
       ) : (
-        <>
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            priority={priority}
-            sizes={sizes}
-            onError={() => setFailed(true)}
-            className={cn("object-cover", imgClassName)}
-          />
-          {sample && (
-            <span className="absolute top-2.5 left-2.5 rounded-full bg-ink/80 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
-              {locale === "id" ? "Contoh sementara" : "Temporary sample"}
-            </span>
-          )}
-        </>
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          priority={priority}
+          sizes={sizes}
+          onError={() => setFailed(true)}
+          className={cn("object-cover", imgClassName)}
+        />
       )}
     </div>
   );

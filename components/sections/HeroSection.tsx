@@ -210,9 +210,23 @@ export function HeroSection() {
       id="layanan"
       className="relative flex min-h-screen w-full flex-col overflow-hidden text-white"
     >
+      {/* Animated flowing aurora blobs for dynamic purple hero depth */}
       <div
         aria-hidden="true"
-        className="hero-pattern pointer-events-none absolute inset-0 z-0 opacity-65"
+        className="hero-aurora-a pointer-events-none absolute -top-24 -left-24 z-0 h-[460px] w-[460px] rounded-full bg-[#A855F7]/35 blur-[95px] sm:h-[580px] sm:w-[580px]"
+      />
+      <div
+        aria-hidden="true"
+        className="hero-aurora-b pointer-events-none absolute -right-28 -bottom-24 z-0 h-[460px] w-[460px] rounded-full bg-[#C4B5FD]/30 blur-[100px] sm:h-[600px] sm:w-[600px]"
+      />
+      <div
+        aria-hidden="true"
+        className="hero-aurora-c pointer-events-none absolute top-1/2 left-1/3 z-0 h-[340px] w-[340px] rounded-full bg-[#38BDF8]/18 blur-[105px] sm:h-[420px] sm:w-[420px]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="hero-pattern pointer-events-none absolute inset-0 z-0 opacity-75"
       />
       <div
         aria-hidden="true"
