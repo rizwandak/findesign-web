@@ -35,48 +35,45 @@ function VsCodeBadgeIcon() {
   );
 }
 
-const FOUNDER_SLIDES = [
-  {
-    src: ASSETS.founderCutout,
-    alt: "Rizwanda Keysha, BoD SGE FILKOM UB",
-    imgClass: "",
-  },
-  {
-    src: ASSETS.founderCutout2,
-    alt: "Rizwanda Keysha, Wakadiv DDM PKKMB 2025",
-    imgClass: "",
-  },
-];
-
 export function FounderSection() {
   const { locale, t, playSound } = usePortfolio();
   const [photoHovered, setPhotoHovered] = useState(false);
-  const [slideIdx, setSlideIdx] = useState(0);
-  const [scanKey, setScanKey] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
   const backTextRef = useRef<HTMLDivElement>(null);
   const cutoutRef = useRef<HTMLDivElement>(null);
+  const topLayerRef = useRef<HTMLDivElement>(null);
+  const laserLineRef = useRef<HTMLDivElement>(null);
   const figmaRef = useRef<HTMLDivElement>(null);
   const vscodeRef = useRef<HTMLDivElement>(null);
   const cameraRef = useRef<HTMLDivElement>(null);
   const penRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % FOUNDER_SLIDES.length);
-      setScanKey((k) => k + 1);
-    }, 3600);
-    return () => window.clearInterval(timer);
-  }, []);
+  const setSplitPercent = (pct: number) => {
+    const clamped = Math.min(100, Math.max(0, pct));
+    if (topLayerRef.current) {
+      topLayerRef.current.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+    }
+    if (laserLineRef.current) {
+      laserLineRef.current.style.left = `${clamped}%`;
+    }
+  };
 
-  const currentSlide = FOUNDER_SLIDES[slideIdx];
+  useEffect(() => {
+    // Start centered at 50% split so both personas show immediately
+    setSplitPercent(50);
+  }, []);
 
   const updateParallax = (clientX: number, clientY: number) => {
     const el = stageRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const dx = ((clientX - rect.left) / rect.width - 0.5) * 2;
-    const dy = ((clientY - rect.top) / rect.height - 0.5) * 2;
+    const nx = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    const ny = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+    const dx = (nx - 0.5) * 2;
+    const dy = (ny - 0.5) * 2;
+
+    // Move the split-curtain scanner smoothly with horizontal mouse position
+    setSplitPercent(nx * 100);
 
     if (backTextRef.current) {
       backTextRef.current.style.transform = `translate3d(${dx * -16}px, ${dy * -10}px, 0)`;
@@ -108,6 +105,7 @@ export function FounderSection() {
     reset(vscodeRef.current, "translate3d(0, 0, 0) rotate(10deg)");
     reset(cameraRef.current, "translate3d(0, 0, 0) rotate(6deg)");
     reset(penRef.current, "translate3d(0, 0, 0) rotate(-12deg)");
+    setSplitPercent(50);
   };
 
   const bigLines =
@@ -223,7 +221,7 @@ export function FounderSection() {
             <PenTool className="h-6 w-6" aria-hidden="true" />
           </div>
 
-          {/* Transparent Cutout Portrait with Hologram Transition */}
+          {/* Stacked Cutout Portraits with Interactive Split-Curtain Scanner */}
           <div
             ref={cutoutRef}
             onMouseEnter={() => setPhotoHovered(true)}
@@ -236,47 +234,43 @@ export function FounderSection() {
               willChange: "transform",
               transition: "transform 120ms ease-out",
             }}
-            className="relative z-20 mx-auto h-[340px] w-[210px] cursor-pointer sm:h-[420px] sm:w-[260px] md:h-[440px] md:w-[275px]"
+            className="relative z-20 mx-auto h-[360px] w-[210px] cursor-pointer sm:h-[440px] sm:w-[250px] md:h-[460px] md:w-[265px]"
           >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentSlide.src}
-                initial={{
-                  opacity: 0,
-                  filter: "brightness(1.35) saturate(1.4) hue-rotate(18deg)",
-                  clipPath: "inset(0% 0% 18% 0%)",
-                }}
-                animate={{
-                  opacity: 1,
-                  filter: "brightness(1) saturate(1) hue-rotate(0deg)",
-                  clipPath: "inset(0% 0% 0% 0%)",
-                }}
-                exit={{
-                  opacity: 0,
-                  filter: "brightness(1.4) hue-rotate(-18deg)",
-                  clipPath: "inset(16% 0% 0% 0%)",
-                }}
-                transition={{ duration: 0.42, ease: MOTION_EASE }}
-                className="relative h-full w-full"
-              >
-                <Image
-                  src={currentSlide.src}
-                  alt={currentSlide.alt}
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 220px, 280px"
-                  className={`object-contain object-bottom ${currentSlide.imgClass}`}
-                />
-              </motion.div>
-            </AnimatePresence>
+            {/* Base layer: BoD SGE FILKOM (visible on right side of scanner) */}
+            <Image
+              src={ASSETS.founderCutout}
+              alt="Rizwanda Keysha, BoD SGE FILKOM UB"
+              fill
+              priority
+              sizes="(max-width: 640px) 220px, 280px"
+              className="object-contain object-bottom"
+            />
 
-            <motion.div
-              key={`scan-${scanKey}`}
+            {/* Top clipped layer: Wakadiv DDM PKKMB (revealed on left side of scanner) */}
+            <div
+              ref={topLayerRef}
+              style={{
+                clipPath: "inset(0 50% 0 0)",
+                willChange: "clip-path",
+              }}
+              className="pointer-events-none absolute inset-0"
+            >
+              <Image
+                src={ASSETS.founderCutout2}
+                alt="Rizwanda Keysha, Wakadiv DDM PKKMB 2025"
+                fill
+                priority
+                sizes="(max-width: 640px) 220px, 280px"
+                className="object-contain object-bottom"
+              />
+            </div>
+
+            {/* Vertical glowing scanner line synced with mouse */}
+            <div
+              ref={laserLineRef}
               aria-hidden="true"
-              initial={{ top: "-8%", opacity: 0.9 }}
-              animate={{ top: "108%", opacity: 0 }}
-              transition={{ duration: 0.65, ease: "easeOut" }}
-              className="pointer-events-none absolute inset-x-0 z-30 h-[4px] bg-gradient-to-r from-transparent via-select to-transparent shadow-[0_0_16px_rgba(56,189,248,0.95)]"
+              style={{ left: "50%" }}
+              className="pointer-events-none absolute inset-y-4 z-30 w-[2px] -translate-x-1/2 rounded-full bg-gradient-to-b from-transparent via-select to-transparent shadow-[0_0_12px_rgba(56,189,248,0.95)]"
             />
 
             <AnimatePresence>
@@ -310,28 +304,11 @@ export function FounderSection() {
             {STUDIO.founderRole[locale]}
           </p>
 
-          <div className="mt-3 flex items-center justify-center gap-2">
-            {FOUNDER_SLIDES.map((s, idx) => {
-              const active = idx === slideIdx;
-              return (
-                <button
-                  key={s.src}
-                  type="button"
-                  aria-label={`Foto founder ${idx + 1}`}
-                  onClick={() => {
-                    playSound("service");
-                    setSlideIdx(idx);
-                    setScanKey((k) => k + 1);
-                  }}
-                  className={
-                    active
-                      ? "h-2 w-6 cursor-pointer rounded-full bg-lilac transition-all duration-200"
-                      : "h-2 w-2 cursor-pointer rounded-full bg-white/35 transition-all duration-200 hover:bg-white/70"
-                  }
-                />
-              );
-            })}
-          </div>
+          <p className="mt-2 text-[11px] text-white/60">
+            {locale === "id"
+              ? "Geser kursor kiri / kanan untuk melihat dua sisi peran"
+              : "Move cursor left / right to compare both personas"}
+          </p>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
             <CvPreviewButton variant="light" />
