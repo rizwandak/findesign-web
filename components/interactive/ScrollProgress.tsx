@@ -7,7 +7,7 @@ const SECTIONS = [
   { id: "layanan", label: "Hero" },
   { id: "founder", label: "Founder" },
   { id: "pengalaman", label: "Riwayat" },
-  { id: "bukti", label: "Bukti" },
+  { id: "showcase", label: "Karya" },
   { id: "skill", label: "Skill" },
   { id: "cara-pesan", label: "Alur" },
   { id: "pesan", label: "Pesan" },

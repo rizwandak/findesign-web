@@ -1,7 +1,7 @@
 import { HeroSection } from "@/components/sections/HeroSection";
 import { FounderSection } from "@/components/sections/FounderSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
-import { ProofSection } from "@/components/sections/ProofSection";
+import { ShowcaseSection } from "@/components/sections/ShowcaseSection";
 import { SkillsMarquee } from "@/components/sections/SkillsMarquee";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -24,7 +24,7 @@ export default function HomePage() {
           <ExperienceSection />
         </SectionFocus>
         <SectionFocus bgClassName="bg-elegant-alt">
-          <ProofSection />
+          <ShowcaseSection />
         </SectionFocus>
         <SectionFocus bgClassName="bg-elegant-dark">
           <SkillsMarquee />
