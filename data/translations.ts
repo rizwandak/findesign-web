@@ -22,6 +22,9 @@ export const TRANSLATIONS = {
         "Tenang, cerita aja kebutuhanmu lewat WhatsApp. Kami bantu sesuaikan.",
       clearSearch: "Hapus pencarian",
       resultsHint: "Tekan Enter untuk membuka atau pilih langsung",
+      trendingTitle: "Yang Sedang Banyak Dicari",
+      trendingBadge: "Populer",
+      trendingCta: "Lihat contoh & detail",
     },
     proof: {
       eyebrow: "Angka bukti",
@@ -136,6 +139,9 @@ export const TRANSLATIONS = {
         "No worries · just tell us what you need on WhatsApp and we will tailor it.",
       clearSearch: "Clear search",
       resultsHint: "Press Enter to open or pick directly",
+      trendingTitle: "Trending Right Now",
+      trendingBadge: "Popular",
+      trendingCta: "View samples & details",
     },
     proof: {
       eyebrow: "Proof in numbers",

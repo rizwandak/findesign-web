@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, MessageCircle, Search, X } from "lucide-react";
+import { ArrowRight, Flame, MessageCircle, Search, X } from "lucide-react";
 import { ASSETS, STUDIO } from "@/data/profile";
 import {
   CHIP_SERVICES,
@@ -20,6 +20,7 @@ import { MOTION_EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const TYPEWRITER_PHRASES = ["findesign.studios.", "Rizwanda's Portfolio."];
+const TRENDING_SLUGS = ["x-banner-sidang", "foto-wisuda"] as const;
 
 function TypewriterBrand() {
   const [phraseIdx, setPhraseIdx] = useState(0);
@@ -89,6 +90,141 @@ function TypewriterBrand() {
         className="animate-cursor-blink ml-1 inline-block h-[0.9em] w-[2px] rounded-full bg-lilac"
       />
     </span>
+  );
+}
+
+function StackedServiceImages({
+  service,
+  locale,
+}: {
+  service: ServiceItem;
+  locale: "id" | "en";
+}) {
+  const realImages = service.images ?? [];
+  const front = realImages[0];
+  const middle = realImages[1];
+  const back = realImages[2];
+  const isBanner = service.slug === "x-banner-sidang";
+
+  return (
+    <div className="relative h-[88px] w-[96px] shrink-0 sm:h-[96px] sm:w-[106px]">
+      {/* Back card (3rd layer) */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "absolute inset-x-1 top-1 h-[76px] origin-bottom-left -rotate-12 overflow-hidden rounded-[12px] border border-white/25 shadow-lg transition-transform duration-300 ease-out group-hover:-translate-x-2.5 group-hover:-translate-y-1 group-hover:-rotate-[16deg] sm:h-[84px]",
+          !back &&
+            (isBanner
+              ? "bg-gradient-to-br from-fuchsia-600/80 via-violet/90 to-indigo-900"
+              : "bg-gradient-to-br from-cyan-500/75 via-indigo-600/85 to-purple-900")
+        )}
+      >
+        {back ? (
+          <AssetImage
+            src={back.src}
+            alt={back.alt[locale]}
+            sample={back.sample}
+            aspectClass="aspect-square"
+            sizes="96px"
+            className="h-full w-full"
+          />
+        ) : (
+          <div className="flex h-full w-full flex-col justify-between p-2 opacity-80">
+            <div className="h-1.5 w-8 rounded-full bg-white/45" />
+            <div className="space-y-1">
+              <div className="h-1.5 w-full rounded-full bg-white/30" />
+              <div className="h-1.5 w-2/3 rounded-full bg-white/25" />
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Middle card (2nd layer) */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "absolute inset-x-1 top-1 h-[76px] origin-bottom-right rotate-[9deg] overflow-hidden rounded-[12px] border border-white/30 shadow-lg transition-transform duration-300 ease-out group-hover:translate-x-2.5 group-hover:-translate-y-1 group-hover:rotate-[14deg] sm:h-[84px]",
+          !middle &&
+            (isBanner
+              ? "bg-gradient-to-tr from-violet/90 via-purple-500/80 to-lilac/90"
+              : "bg-gradient-to-tr from-indigo-700/90 via-purple-600/85 to-sky-400/80")
+        )}
+      >
+        {middle ? (
+          <AssetImage
+            src={middle.src}
+            alt={middle.alt[locale]}
+            sample={middle.sample}
+            aspectClass="aspect-square"
+            sizes="96px"
+            className="h-full w-full"
+          />
+        ) : (
+          <div className="flex h-full w-full flex-col justify-end p-2 opacity-85">
+            <div className="h-6 w-full rounded-[6px] border border-white/25 bg-white/15" />
+          </div>
+        )}
+      </div>
+
+      {/* Front card (1st layer) */}
+      <div className="relative z-10 mx-auto mt-1 h-[76px] w-[76px] -rotate-[1.5deg] overflow-hidden rounded-[12px] border-2 border-white/70 bg-obsidian shadow-xl transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:rotate-0 group-hover:scale-[1.03] sm:h-[84px] sm:w-[84px]">
+        <AssetImage
+          src={front?.src}
+          alt={front?.alt[locale] ?? service.name[locale]}
+          sample={front?.sample}
+          aspectClass="aspect-square"
+          sizes="96px"
+          className="h-full w-full rounded-[10px]"
+        />
+      </div>
+    </div>
+  );
+}
+
+function TrendingServiceCard({
+  service,
+  locale,
+  badgeLabel,
+  ctaLabel,
+  onAction,
+}: {
+  service: ServiceItem;
+  locale: "id" | "en";
+  badgeLabel: string;
+  ctaLabel: string;
+  onAction: () => void;
+}) {
+  return (
+    <Link
+      href={`/layanan/${service.slug}`}
+      onClick={onAction}
+      className="group liquid-glass-card flex items-center gap-3.5 rounded-[20px] p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 sm:gap-4 sm:p-3.5"
+    >
+      <StackedServiceImages service={service} locale={locale} />
+
+      <div className="min-w-0 flex-1">
+        <span className="inline-flex items-center gap-1 rounded-full border border-amber-300/35 bg-amber-300/15 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-amber-200 uppercase">
+          <Flame className="h-2.5 w-2.5" aria-hidden="true" />
+          {badgeLabel}
+        </span>
+
+        <h2 className="mt-1.5 font-display text-sm leading-snug font-bold text-white sm:text-[15px]">
+          {service.name[locale]}
+        </h2>
+
+        <p className="mt-0.5 text-xs font-semibold text-lilac sm:text-[13px]">
+          {service.price[locale]}
+        </p>
+
+        <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-white/80 transition-colors group-hover:text-white sm:text-xs">
+          <span>{ctaLabel}</span>
+          <ArrowRight
+            className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </span>
+      </div>
+    </Link>
   );
 }
 
@@ -181,6 +317,13 @@ export function HeroSection() {
 
   const hasQuery = query.trim().length > 0;
   const showNoResults = hasQuery && displayedServices.length === 0;
+  const trendingServices = useMemo(
+    () =>
+      TRENDING_SLUGS.map((slug) => SERVICES.find((s) => s.slug === slug)).filter(
+        (s): s is ServiceItem => Boolean(s)
+      ),
+    []
+  );
 
   const handleSelectChip = (service: ServiceItem) => {
     playSound("service");
@@ -398,8 +541,37 @@ export function HeroSection() {
             })}
           </div>
 
-          {/* Compact Multi-Result Grid (fits 4+ results efficiently above the fold) */}
+          {/* Compact Multi-Result Grid / Trending Services */}
           <AnimatePresence mode="wait">
+            {!hasQuery && trendingServices.length > 0 && (
+              <motion.div
+                key="trending-services"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 6 }}
+                transition={{ duration: 0.24, ease: MOTION_EASE }}
+                className="mx-auto mt-7 max-w-[780px] sm:mt-8"
+              >
+                <div className="mb-3 flex items-center justify-center gap-1.5 text-xs font-semibold tracking-[0.12em] text-lilac/90 uppercase">
+                  <Flame className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+                  <span>{t.hero.trendingTitle}</span>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                  {trendingServices.map((service) => (
+                    <TrendingServiceCard
+                      key={service.slug}
+                      service={service}
+                      locale={locale}
+                      badgeLabel={t.hero.trendingBadge}
+                      ctaLabel={t.hero.trendingCta}
+                      onAction={() => playSound("primary")}
+                    />
+                  ))}
+                </div>
+              </motion.div>
+            )}
+
             {displayedServices.length > 0 && (
               <motion.div
                 key={displayedServices.map((s) => s.slug).join("-")}
