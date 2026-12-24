@@ -116,7 +116,7 @@ export function FounderSection() {
               {STUDIO.founderBio[locale]}
             </p>
 
-            <div className="mt-7">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href={ASSETS.cvPath}
                 target="_blank"
@@ -126,6 +126,15 @@ export function FounderSection() {
               >
                 <FileText className="h-4 w-4" aria-hidden="true" />
                 <span>{t.founder.viewCv}</span>
+              </a>
+              <a
+                href="/founder"
+                onClick={() => playSound("primary")}
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-ink/15 bg-white px-6 text-sm font-medium text-ink transition-colors hover:border-violet"
+              >
+                <span>
+                  {locale === "id" ? "Profil lengkap & terminal" : "Full profile & terminal"}
+                </span>
               </a>
             </div>
           </div>

@@ -92,8 +92,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#founder" className="hover:text-lilac">
+                <Link href="/founder" className="hover:text-lilac">
                   {t.footer.links.founder}
+                </Link>
+              </li>
+              <li>
+                <Link href="/karya/filkom-merchandise" className="hover:text-lilac">
+                  {locale === "id" ? "Studi kasus" : "Case study"}
                 </Link>
               </li>
               <li>

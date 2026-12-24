@@ -134,7 +134,7 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "banner-foto-sidang-trial",
     showInChips: false,
-    hasPage: false,
+    hasPage: true,
     name: {
       id: "Banner + Foto Sidang Trial",
       en: "Banner + Defense Photo Trial",
@@ -293,7 +293,7 @@ export const SERVICES: ServiceItem[] = [
     slug: "landing-page",
     chipLabel: { id: "Website", en: "Website" },
     showInChips: true,
-    hasPage: false,
+    hasPage: true,
     name: {
       id: "Landing Page / Website",
       en: "Landing Page / Website",
@@ -349,7 +349,7 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "all-in-one-umkm",
     showInChips: false,
-    hasPage: false,
+    hasPage: true,
     name: {
       id: "All-in-One UMKM",
       en: "All-in-One SME Package",
@@ -403,7 +403,7 @@ export const SERVICES: ServiceItem[] = [
     slug: "feed-instagram",
     chipLabel: { id: "Feed IG", en: "IG Feed" },
     showInChips: true,
-    hasPage: false,
+    hasPage: true,
     name: {
       id: "Desain Feed Instagram",
       en: "Instagram Feed Design",

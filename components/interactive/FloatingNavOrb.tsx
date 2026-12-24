@@ -216,7 +216,11 @@ export function FloatingNavOrb() {
       id: "founder",
       label: t.orb.items.founder,
       icon: User,
-      onClick: () => navigateToSection("founder"),
+      onClick: () => {
+        playSound("primary");
+        setOpen(false);
+        router.push("/founder");
+      },
       href: undefined as string | undefined,
     },
     {
