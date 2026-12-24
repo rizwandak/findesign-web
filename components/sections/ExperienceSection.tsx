@@ -142,12 +142,10 @@ export function ExperienceSection() {
                   return (
                     <motion.div
                       key={item.id}
-                      layout
-                      initial={{ opacity: 0, x: isLeft ? -24 : 24 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, scale: 0.96 }}
-                      viewport={{ once: true, amount: 0.15 }}
-                      transition={{ duration: 0.42, ease: MOTION_EASE }}
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.34, ease: MOTION_EASE }}
                       className="relative"
                     >
                       {showYearBadge && (
@@ -315,7 +313,7 @@ export function ExperienceSection() {
           {hasHiddenItems && !showAll && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute right-0 bottom-0 left-0 z-20 h-32 bg-gradient-to-t from-[#0D061B] via-[#0D061B]/85 to-transparent"
+              className="pointer-events-none absolute right-0 bottom-0 left-0 z-20 h-32 bg-gradient-to-t from-[#160A30] via-[#160A30]/85 to-transparent"
             />
           )}
 

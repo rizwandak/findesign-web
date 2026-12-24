@@ -11,7 +11,7 @@ import { SectionFocus } from "@/components/ui/SectionFocus";
 
 export default function HomePage() {
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#0B0516] text-white">
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#14092B] text-white">
       <ScrollProgress />
       <main id="main-content" className="flex-1">
         <SectionFocus isHero bgClassName="bg-hero-gradient">

@@ -1,14 +1,13 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface SectionFocusProps {
   children: React.ReactNode;
   isHero?: boolean;
   fullFocus?: boolean;
-  /** Background class applied to the outer seamless container so there are never black gaps */
   bgClassName?: string;
 }
 
@@ -25,11 +24,17 @@ export function SectionFocus({
     offset: isHero ? ["start start", "end start"] : ["start end", "end start"],
   });
 
-  // Smooth direct scroll-linked fade — no bounce/flicker, no auto-scroll
+  // Gentle spring removes choppy wheel-step jumps
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
   const opacity = useTransform(
-    scrollYProgress,
-    isHero ? [0, 0.55, 0.95] : [0, 0.25, 0.75, 1],
-    isHero ? [1, 0.65, 0] : [0, 1, 1, 0]
+    smooth,
+    isHero ? [0, 0.6, 1] : [0, 0.18, 0.82, 1],
+    isHero ? [1, 0.78, 0.25] : [0.28, 1, 1, 0.28]
   );
 
   return (
@@ -41,7 +46,7 @@ export function SectionFocus({
         bgClassName
       )}
     >
-      <motion.div style={{ opacity, willChange: "opacity" }} className="w-full">
+      <motion.div style={{ opacity }} className="w-full">
         {children}
       </motion.div>
     </div>

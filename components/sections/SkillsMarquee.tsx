@@ -78,11 +78,11 @@ export function SkillsMarquee() {
       <div className="marquee-wrapper relative space-y-3.5 overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#0D061B] to-transparent sm:w-28"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#160A30] to-transparent sm:w-28"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#0D061B] to-transparent sm:w-28"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#160A30] to-transparent sm:w-28"
         />
 
         {/* Top row moves RIGHT */}

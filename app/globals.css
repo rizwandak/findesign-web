@@ -27,14 +27,14 @@
 }
 
 html {
-  background-color: #0B0516;
+  background-color: #14092B;
   color: #F5F3FF;
   color-scheme: dark;
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #0B0516;
+  background-color: #14092B;
   color: #F5F3FF;
   font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   overflow-x: hidden;
@@ -68,30 +68,33 @@ h1, h2, h3, h4, .font-display {
   background-position: 0 0, -1px -1px, -1px -1px;
 }
 
-/* Elegant subtle architectural grid + diagonal shimmer pattern for dark sections */
+/* Luminous dark-violet architectural grid + subtle light pattern (rich, not gloomy) */
 .bg-elegant-dark {
-  background-color: #0D061B;
+  background-color: #160A30;
   background-image:
-    radial-gradient(60% 45% at 50% 0%, rgba(109, 40, 217, 0.16) 0%, transparent 65%),
-    linear-gradient(to right, rgba(196, 181, 253, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(196, 181, 253, 0.045) 1px, transparent 1px),
+    radial-gradient(60% 55% at 15% 15%, rgba(139, 92, 246, 0.24) 0%, transparent 62%),
+    radial-gradient(50% 45% at 88% 82%, rgba(196, 181, 253, 0.16) 0%, transparent 60%),
+    radial-gradient(45% 40% at 72% 18%, rgba(56, 189, 248, 0.08) 0%, transparent 60%),
+    linear-gradient(to right, rgba(221, 214, 254, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(221, 214, 254, 0.075) 1px, transparent 1px),
     repeating-linear-gradient(
       -45deg,
-      rgba(255, 255, 255, 0.014) 0px,
-      rgba(255, 255, 255, 0.014) 1px,
+      rgba(255, 255, 255, 0.024) 0px,
+      rgba(255, 255, 255, 0.024) 1px,
       transparent 1px,
-      transparent 36px
+      transparent 34px
     );
-  background-size: 100% 100%, 72px 72px, 72px 72px, auto;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 68px 68px, 68px 68px, auto;
 }
 
 .bg-elegant-alt {
-  background-color: #120826;
+  background-color: #1D0E40;
   background-image:
-    radial-gradient(55% 50% at 80% 50%, rgba(109, 40, 217, 0.14) 0%, transparent 70%),
-    linear-gradient(to right, rgba(196, 181, 253, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(196, 181, 253, 0.035) 1px, transparent 1px);
-  background-size: 100% 100%, 88px 88px, 88px 88px;
+    radial-gradient(58% 55% at 82% 20%, rgba(139, 92, 246, 0.26) 0%, transparent 62%),
+    radial-gradient(48% 46% at 14% 78%, rgba(196, 181, 253, 0.16) 0%, transparent 60%),
+    linear-gradient(to right, rgba(221, 214, 254, 0.068) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(221, 214, 254, 0.068) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 76px 76px, 76px 76px;
 }
 
 /* Luminous soft drop shadow for standout bold headings */
@@ -101,13 +104,14 @@ h1, h2, h3, h4, .font-display {
     0 2px 14px rgba(109, 40, 217, 0.42);
 }
 
-/* Keep .bg-dot-grid mapped to elegant dark pattern so subpages match seamlessly */
+/* Keep .bg-dot-grid mapped to luminous dark pattern so subpages match seamlessly */
 .bg-dot-grid {
-  background-color: #0D061B;
+  background-color: #160A30;
   background-image:
-    linear-gradient(to right, rgba(196, 181, 253, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(196, 181, 253, 0.045) 1px, transparent 1px);
-  background-size: 72px 72px;
+    radial-gradient(55% 50% at 85% 15%, rgba(139, 92, 246, 0.22) 0%, transparent 65%),
+    linear-gradient(to right, rgba(221, 214, 254, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(221, 214, 254, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 68px 68px, 68px 68px;
 }
 
 /* Liquid glass utility — ONLY for hero chips and hero result cards */
@@ -182,14 +186,18 @@ h1, h2, h3, h4, .font-display {
 
 .fd-track-left {
   width: max-content;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   will-change: transform;
-  animation: fd-marquee-left 26s linear infinite;
+  animation: fd-marquee-left 30s linear infinite;
 }
 
 .fd-track-right {
   width: max-content;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   will-change: transform;
-  animation: fd-marquee-right 30s linear infinite;
+  animation: fd-marquee-right 34s linear infinite;
 }
 
 .marquee-wrapper:hover .fd-track-left,

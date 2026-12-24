@@ -17,8 +17,8 @@ export function FounderSection() {
 
   const tiltX = useMotionValue(0);
   const tiltY = useMotionValue(0);
-  const smoothX = useSpring(tiltX, { stiffness: 200, damping: 22 });
-  const smoothY = useSpring(tiltY, { stiffness: 200, damping: 22 });
+  const smoothX = useSpring(tiltX, { stiffness: 140, damping: 26, mass: 0.8 });
+  const smoothY = useSpring(tiltY, { stiffness: 140, damping: 26, mass: 0.8 });
 
   const rotateX = useTransform(smoothY, [-0.5, 0.5], [6, -6]);
   const rotateY = useTransform(smoothX, [-0.5, 0.5], [-6, 6]);
@@ -75,7 +75,7 @@ export function FounderSection() {
                     aria-hidden="true"
                     fill
                     sizes="(max-width: 768px) 92vw, 360px"
-                    className="object-cover transition-opacity duration-75"
+                    className="object-cover transition-opacity duration-200 ease-out"
                     style={{ opacity: blend / 100 }}
                   />
                 </motion.div>
