@@ -52,14 +52,14 @@ export const DESIGN_WORKS: DesignWorkItem[] = [
   {
     id: "design-01",
     title: {
-      en: "PKKMB FILKOM 2025 — Visual Direction Concept",
-      id: "PKKMB FILKOM 2025 — Konsep Arahan Visual",
+      en: "PKKMB FILKOM 2025 · Visual Direction Concept",
+      id: "PKKMB FILKOM 2025 · Konsep Arahan Visual",
     },
     category: "poster-event",
     year: "2025",
     context: {
-      en: "Placeholder gallery slot — Event visual system & key art exploration.",
-      id: "Slot galeri sementara — Eksplorasi sistem visual & key art acara.",
+      en: "Placeholder gallery slot · Event visual system & key art exploration.",
+      id: "Slot galeri sementara · Eksplorasi sistem visual & key art acara.",
     },
     // TODO: Replace with `/designs/design-01.webp`
     image:
@@ -70,14 +70,14 @@ export const DESIGN_WORKS: DesignWorkItem[] = [
   {
     id: "design-02",
     title: {
-      en: "FinDesign Studios — Brand Identity System",
-      id: "FinDesign Studios — Sistem Identitas Merek",
+      en: "FinDesign Studios · Brand Identity System",
+      id: "FinDesign Studios · Sistem Identitas Merek",
     },
     category: "branding",
     year: "2025",
     context: {
-      en: "Placeholder gallery slot — Studio typography, logomark, and visual guidelines.",
-      id: "Slot galeri sementara — Tipografi studio, logomark, dan panduan visual.",
+      en: "Placeholder gallery slot · Studio typography, logomark, and visual guidelines.",
+      id: "Slot galeri sementara · Tipografi studio, logomark, dan panduan visual.",
     },
     // TODO: Replace with `/designs/design-02.webp`
     image:
@@ -88,14 +88,14 @@ export const DESIGN_WORKS: DesignWorkItem[] = [
   {
     id: "design-03",
     title: {
-      en: "HOLOGY 8.0 & Artropolis — Campaign Series",
-      id: "HOLOGY 8.0 & Artropolis — Seri Kampanye",
+      en: "HOLOGY 8.0 & Artropolis · Campaign Series",
+      id: "HOLOGY 8.0 & Artropolis · Seri Kampanye",
     },
     category: "social-media",
     year: "2025",
     context: {
-      en: "Placeholder gallery slot — Social media feed grid and digital campaign templates.",
-      id: "Slot galeri sementara — Grid feed media sosial dan templat kampanye digital.",
+      en: "Placeholder gallery slot · Social media feed grid and digital campaign templates.",
+      id: "Slot galeri sementara · Grid feed media sosial dan templat kampanye digital.",
     },
     // TODO: Replace with `/designs/design-03.webp`
     image:
@@ -112,8 +112,8 @@ export const DESIGN_WORKS: DesignWorkItem[] = [
     category: "merchandise",
     year: "2026",
     context: {
-      en: "Placeholder gallery slot — Graphic apparel and print-ready merchandise direction.",
-      id: "Slot galeri sementara — Arahan grafis apparel dan merchandise siap cetak.",
+      en: "Placeholder gallery slot · Graphic apparel and print-ready merchandise direction.",
+      id: "Slot galeri sementara · Arahan grafis apparel dan merchandise siap cetak.",
     },
     // TODO: Replace with `/designs/design-04.webp`
     image:
@@ -130,8 +130,8 @@ export const DESIGN_WORKS: DesignWorkItem[] = [
     category: "promotional",
     year: "2024",
     context: {
-      en: "Placeholder gallery slot — Promotional banners, price lists, and UMKM marketing kits.",
-      id: "Slot galeri sementara — Banner promosi, daftar harga, dan materi pemasaran UMKM.",
+      en: "Placeholder gallery slot · Promotional banners, price lists, and UMKM marketing kits.",
+      id: "Slot galeri sementara · Banner promosi, daftar harga, dan materi pemasaran UMKM.",
     },
     // TODO: Replace with `/designs/design-05.webp`
     image:
@@ -148,8 +148,8 @@ export const DESIGN_WORKS: DesignWorkItem[] = [
     category: "ui-ux",
     year: "2026",
     context: {
-      en: "Placeholder gallery slot — Figma component library and responsive interface frames.",
-      id: "Slot galeri sementara — Pustaka komponen Figma dan tampilan antarmuka responsif.",
+      en: "Placeholder gallery slot · Figma component library and responsive interface frames.",
+      id: "Slot galeri sementara · Pustaka komponen Figma dan tampilan antarmuka responsif.",
     },
     // TODO: Replace with `/designs/design-06.webp`
     image:

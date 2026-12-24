@@ -327,7 +327,7 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Center Hero Block — tightened so results fit above the fold */}
+        {/* Center Hero Block · tightened so results fit above the fold */}
         <div className="mx-auto my-auto w-full max-w-4xl pt-6 text-center sm:pt-8">
           <h1 className="heading-glow mx-auto font-display text-[clamp(1.65rem,4.1vw,2.75rem)] leading-[1.15] font-bold tracking-[-0.025em] text-white">
             <span className="block">{t.hero.titleLine1}</span>

@@ -30,13 +30,13 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
   ),
   title: {
-    default: "findesign.studios — Studio Desain & Website di Malang",
+    default: "findesign.studios · Studio Desain & Website di Malang",
     template: "%s | findesign.studios",
   },
   description:
     "Studio kreatif milik Rizwanda Keysha di Malang. Jasa desain X-Banner sidang, foto wisuda, feed Instagram, dan landing page untuk mahasiswa, panitia event, dan UMKM.",
   openGraph: {
-    title: "findesign.studios — Studio Desain & Website di Malang",
+    title: "findesign.studios · Studio Desain & Website di Malang",
     description:
       "Pilih jasa, lihat contoh dan harga, lalu pesan langsung lewat WhatsApp.",
     type: "website",

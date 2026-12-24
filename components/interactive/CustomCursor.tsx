@@ -94,7 +94,7 @@ export function CustomCursor() {
         className="pointer-events-none fixed top-0 left-0 z-[38] rounded-full"
       />
 
-      {/* Clean illustrated website cursor — no label text, zero lag */}
+      {/* Clean illustrated website cursor · no label text, zero lag */}
       <div
         ref={pointerRef}
         aria-hidden="true"

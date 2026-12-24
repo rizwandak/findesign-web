@@ -62,7 +62,7 @@ export const EDUCATION_ITEMS: EducationItem[] = [
   {
     id: "ub-filkom",
     period: "2023 – Sekarang",
-    institution: "Universitas Brawijaya — FILKOM",
+    institution: "Universitas Brawijaya · FILKOM",
     major: {
       id: "S1 Pendidikan Teknologi Informasi",
       en: "B.Ed. Information Technology Education",
@@ -269,7 +269,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       id: "Panitia Divisi Acara",
       en: "Event Division Committee",
     },
-    organization: "INESCOM — International Essay Competition (FILKOM UB)",
+    organization: "INESCOM · International Essay Competition (FILKOM UB)",
     logo: "/logos/inescom.png",
     initials: "IN",
     accent: "#0284C7",

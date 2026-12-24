@@ -9,7 +9,7 @@ interface ScrollRevealProps {
 }
 
 /**
- * Lightweight passthrough wrapper — section-level fade is controlled solely by
+ * Lightweight passthrough wrapper · section-level fade is controlled solely by
  * SectionFocus to prevent nested opacity conflicts or flickering.
  */
 export function ScrollReveal({ children, className }: ScrollRevealProps) {

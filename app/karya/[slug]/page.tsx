@@ -21,7 +21,7 @@ export async function generateMetadata({
     title: study.title.id,
     description: study.summary.id,
     openGraph: {
-      title: `${study.title.id} — findesign.studios`,
+      title: `${study.title.id} · findesign.studios`,
       description: study.summary.id,
       type: "article",
       locale: "id_ID",

@@ -119,7 +119,7 @@ export function ContactSection() {
                       value={item.name[locale]}
                       className="bg-[#160A2B] text-white"
                     >
-                      {item.name[locale]} — {item.price[locale]}
+                      {item.name[locale]} · {item.price[locale]}
                     </option>
                   ))}
                 </select>

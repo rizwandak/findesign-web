@@ -24,7 +24,7 @@ export function FounderTerminal() {
       id: 0,
       command: "whoami",
       lines: [
-        `${STUDIO.founderName} — ${STUDIO.founderRole[locale]}`,
+        `${STUDIO.founderName} · ${STUDIO.founderRole[locale]}`,
         `${STUDIO.location} • ${STUDIO.name}`,
       ],
     },
@@ -49,19 +49,19 @@ export function FounderTerminal() {
           locale === "id"
             ? [
                 "Perintah tersedia:",
-                "  whoami   — Profil singkat founder",
-                "  exp      — Daftar pengalaman utama",
-                "  skills   — Tools & teknologi",
-                "  links    — Tautan kontak & profil",
-                "  clear    — Bersihkan layar terminal",
+                "  whoami   · Profil singkat founder",
+                "  exp      · Daftar pengalaman utama",
+                "  skills   · Tools & teknologi",
+                "  links    · Tautan kontak & profil",
+                "  clear    · Bersihkan layar terminal",
               ]
             : [
                 "Available commands:",
-                "  whoami   — Short founder profile",
-                "  exp      — Key experience list",
-                "  skills   — Tools & technologies",
-                "  links    — Contact & social links",
-                "  clear    — Clear terminal output",
+                "  whoami   · Short founder profile",
+                "  exp      · Key experience list",
+                "  skills   · Tools & technologies",
+                "  links    · Contact & social links",
+                "  clear    · Clear terminal output",
               ];
         break;
       case "whoami":
@@ -73,7 +73,7 @@ export function FounderTerminal() {
         break;
       case "exp":
         lines = EXPERIENCE_ITEMS.map(
-          (item) => `• [${item.period}] ${item.role[locale]} — ${item.organization}`
+          (item) => `• [${item.period}] ${item.role[locale]} · ${item.organization}`
         );
         break;
       case "skills":

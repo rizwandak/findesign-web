@@ -3,7 +3,7 @@ import { FounderPageView } from "@/components/sections/FounderPageView";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Founder — Rizwanda Keysha",
+  title: "Founder · Rizwanda Keysha",
   description:
     "Profil lengkap Rizwanda Keysha, founder findesign.studios. Dilengkapi Developer Terminal dan X-Ray mode.",
 };

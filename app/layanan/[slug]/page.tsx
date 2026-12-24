@@ -23,7 +23,7 @@ export async function generateMetadata({
     title: service.name.id,
     description: `${service.shortDesc.id} Harga: ${service.price.id}.`,
     openGraph: {
-      title: `${service.name.id} — findesign.studios`,
+      title: `${service.name.id} · findesign.studios`,
       description: `${service.shortDesc.id} Harga: ${service.price.id}.`,
       type: "website",
       locale: "id_ID",

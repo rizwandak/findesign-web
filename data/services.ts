@@ -8,7 +8,7 @@ export interface ServiceFaq {
 export interface ServiceImage {
   src: string;
   alt: LocalizedText;
-  /** Temporary third-party sample image — MUST be replaced before launch */
+  /** Temporary third-party sample image · MUST be replaced before launch */
   sample?: boolean;
 }
 

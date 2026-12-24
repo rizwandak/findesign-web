@@ -26,8 +26,8 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   {
     slug: "filkom-merchandise",
     title: {
-      id: "FILKOM Merchandise — filkommerch.com",
-      en: "FILKOM Merchandise — filkommerch.com",
+      id: "FILKOM Merchandise · filkommerch.com",
+      en: "FILKOM Merchandise · filkommerch.com",
     },
     year: "2026",
     client: "FILKOM Merchandise (BEM FILKOM UB)",

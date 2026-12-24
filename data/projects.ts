@@ -55,8 +55,8 @@ export const PROJECTS: ProjectItem[] = [
       id: "Website toko online mandiri untuk FILKOM Merchandise yang mencakup katalog produk, keranjang belanja, checkout, serta halaman administrasi terintegrasi.",
     },
     role: {
-      en: "Technical Director — FILKOM Merchandise 2026",
-      id: "Technical Director — FILKOM Merchandise 2026",
+      en: "Technical Director · FILKOM Merchandise 2026",
+      id: "Technical Director · FILKOM Merchandise 2026",
     },
     tags: [
       "Full-Stack Development",
@@ -84,8 +84,8 @@ export const PROJECTS: ProjectItem[] = [
         id: "Sebagai Technical Director FILKOM Merchandise 2026, Rizwanda memimpin arsitektur dan implementasi full-stack mulai dari katalog toko, manajemen keranjang belanja, alur checkout, integrasi basis data, hingga dashboard administrasi terintegrasi.",
       },
       interfaceDesign: {
-        en: "Designed for straightforward browsing and conversion—balancing clear product photography, clean typography, mobile-friendly navigation, and friction-free checkout steps.",
-        id: "Dirancang untuk kemudahan eksplorasi produk dan konversi—menyeimbangkan tampilan produk yang jelas, tipografi rapi, navigasi ramah perangkat seluler, serta tahapan checkout yang ringkas.",
+        en: "Designed for straightforward browsing and conversion, balancing clear product photography, clean typography, mobile-friendly navigation, and friction-free checkout steps.",
+        id: "Dirancang untuk kemudahan eksplorasi produk dan konversi, menyeimbangkan tampilan produk yang jelas, tipografi rapi, navigasi ramah perangkat seluler, serta tahapan checkout yang ringkas.",
       },
       features: {
         en: [
@@ -340,8 +340,8 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: SOCIAL_LINKS.github,
     caseStudy: {
       overview: {
-        en: "An exploration of tactile minimalism on the web—translating the calm feel of paper notebooks into a clean, fast static web interface.",
-        id: "Eksplorasi minimalisme taktil di web—menerjemahkan ketenangan buku catatan kertas ke dalam antarmuka web statis yang bersih dan cepat.",
+        en: "An exploration of tactile minimalism on the web, translating the calm feel of paper notebooks into a clean, fast static web interface.",
+        id: "Eksplorasi minimalisme taktil di web, menerjemahkan ketenangan buku catatan kertas ke dalam antarmuka web statis yang bersih dan cepat.",
       },
       businessContext: {
         en: "Created as an independent UI/UX and frontend craft piece exploring typography, spacing, and distraction-free digital writing.",

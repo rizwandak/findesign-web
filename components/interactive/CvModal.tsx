@@ -101,7 +101,7 @@ export function CvPreviewButton({
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 px-5 py-3.5">
                 <div className="min-w-0">
                   <p className="truncate font-display text-base font-bold text-white sm:text-lg">
-                    CV — {STUDIO.founderName}
+                    CV · {STUDIO.founderName}
                   </p>
                   <p className="text-xs text-lilac/80">
                     {locale === "id"

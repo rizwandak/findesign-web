@@ -1,13 +1,15 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { Camera, PenTool } from "lucide-react";
 import { ASSETS, STUDIO } from "@/data/profile";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { Container } from "@/components/ui/Container";
 import { CvPreviewButton } from "@/components/interactive/CvModal";
+import { MOTION_EASE } from "@/lib/motion";
 
 function FigmaBadgeIcon() {
   return (
@@ -38,6 +40,7 @@ function VsCodeBadgeIcon() {
 
 export function FounderSection() {
   const { locale, t, playSound } = usePortfolio();
+  const [photoHovered, setPhotoHovered] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const backTextRef = useRef<HTMLDivElement>(null);
   const cutoutRef = useRef<HTMLDivElement>(null);
@@ -92,8 +95,8 @@ export function FounderSection() {
 
   const topRightNote =
     locale === "id"
-      ? "Aku Rizwanda Keysha — meramu desain grafis, antarmuka, fotografi, dan kode web jadi karya yang berkarakter."
-      : "I’m Rizwanda Keysha — blending graphic design, interfaces, photography, and web code into bold work.";
+      ? "Aku Rizwanda Keysha, meramu desain grafis, antarmuka, fotografi, dan kode web jadi karya yang berkarakter."
+      : "I’m Rizwanda Keysha, blending graphic design, interfaces, photography, and web code into bold work.";
 
   return (
     <section
@@ -180,11 +183,11 @@ export function FounderSection() {
           </p>
 
           <p className="absolute bottom-5 left-5 z-30 hidden text-xs font-medium text-lilac/85 sm:block">
-            {t.founder.heading} —
+            {t.founder.heading}
           </p>
 
           <p className="absolute right-5 bottom-5 z-30 hidden text-xs text-white/65 sm:block">
-            Malang, Indonesia —
+            Malang, Indonesia
           </p>
 
           {/* Back Giant Bold Typography (Layer 1) */}
@@ -255,14 +258,20 @@ export function FounderSection() {
             <PenTool className="h-6 w-6" aria-hidden="true" />
           </div>
 
-          {/* Transparent Cutout Founder Portrait standing IN FRONT of the giant text */}
+          {/* Transparent Cutout Founder Portrait (hover or tap to show bio card) */}
           <div
             ref={cutoutRef}
+            onMouseEnter={() => setPhotoHovered(true)}
+            onMouseLeave={() => setPhotoHovered(false)}
+            onClick={() => {
+              playSound("primary");
+              setPhotoHovered((prev) => !prev);
+            }}
             style={{
               willChange: "transform",
               transition: "transform 120ms ease-out",
             }}
-            className="pointer-events-none relative z-20 mx-auto h-[340px] w-[200px] sm:h-[420px] sm:w-[250px] md:h-[450px] md:w-[270px]"
+            className="relative z-20 mx-auto h-[340px] w-[200px] cursor-pointer sm:h-[420px] sm:w-[250px] md:h-[450px] md:w-[270px]"
           >
             <Image
               src={ASSETS.founderCutout}
@@ -272,6 +281,27 @@ export function FounderSection() {
               sizes="(max-width: 640px) 200px, 270px"
               className="object-contain object-bottom"
             />
+
+            {/* Animated bio popup card when hovering/tapping founder photo */}
+            <AnimatePresence>
+              {photoHovered && (
+                <motion.div
+                  initial={{ opacity: 0, y: 12, scale: 0.94 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.94 }}
+                  transition={{ duration: 0.24, ease: MOTION_EASE }}
+                  style={{ backgroundColor: "rgba(22, 10, 43, 0.95)" }}
+                  className="pointer-events-none absolute bottom-[36%] left-1/2 z-40 w-[260px] -translate-x-1/2 rounded-[18px] border border-select/60 p-4 text-left text-white shadow-[0_22px_50px_-14px_rgba(0,0,0,0.85)] sm:left-[calc(100%+12px)] sm:bottom-[30%] sm:w-[280px] sm:translate-x-0"
+                >
+                  <p className="text-xs font-semibold text-select">
+                    {locale === "id" ? "Tentang aku" : "About me"}
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-white/88 sm:text-[13px]">
+                    {STUDIO.founderBio[locale]}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* Soft bottom gradient fading the lower hem neatly into the caption */}

@@ -133,7 +133,7 @@ export const TRANSLATIONS = {
       searchLabel: "Search findesign.studios services",
       noResultsTitle: "No service found for",
       noResultsDesc:
-        "No worries — just tell us what you need on WhatsApp and we will tailor it.",
+        "No worries · just tell us what you need on WhatsApp and we will tailor it.",
       clearSearch: "Clear search",
       resultsHint: "Press Enter to open or pick directly",
     },
