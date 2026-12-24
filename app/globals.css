@@ -211,21 +211,19 @@ h1, h2, h3, h4, .font-display {
 
 /* Custom cursor hiding rule when active on fine pointers */
 @media (pointer: fine) {
-  body.custom-cursor-active {
-    cursor: none;
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
   }
-  body.custom-cursor-active input,
-  body.custom-cursor-active textarea,
-  body.custom-cursor-active select,
-  body.custom-cursor-active p,
-  body.custom-cursor-active [contenteditable="true"] {
-    cursor: auto;
+}
+
+/* Gentle scroll focus snapping on larger screens */
+@media (min-width: 768px) {
+  html {
+    scroll-snap-type: y proximity;
   }
-  body.custom-cursor-active a,
-  body.custom-cursor-active button,
-  body.custom-cursor-active [role="button"],
-  body.custom-cursor-active summary {
-    cursor: none;
+  .snap-section {
+    scroll-snap-align: start;
   }
 }
 

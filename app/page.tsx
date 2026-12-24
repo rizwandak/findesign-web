@@ -14,25 +14,25 @@ export default function HomePage() {
     <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#0B0516] text-white">
       <ScrollProgress />
       <main id="main-content" className="flex-1">
-        <SectionFocus isHero>
+        <SectionFocus isHero fullFocus>
           <HeroSection />
         </SectionFocus>
-        <SectionFocus>
+        <SectionFocus fullFocus>
           <FounderSection />
         </SectionFocus>
         <SectionFocus>
           <ExperienceSection />
         </SectionFocus>
-        <SectionFocus>
+        <SectionFocus fullFocus>
           <ProofSection />
         </SectionFocus>
-        <SectionFocus>
+        <SectionFocus fullFocus>
           <SkillsMarquee />
         </SectionFocus>
-        <SectionFocus>
+        <SectionFocus fullFocus>
           <ProcessSection />
         </SectionFocus>
-        <SectionFocus>
+        <SectionFocus fullFocus>
           <ContactSection />
         </SectionFocus>
       </main>
