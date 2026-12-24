@@ -6,13 +6,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   Briefcase,
-  History,
   MessageCircle,
   Send,
   User,
   X,
 } from "lucide-react";
-import { STUDIO } from "@/data/profile";
+import { ASSETS, STUDIO } from "@/data/profile";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { LanguageToggle } from "@/components/interactive/LanguageToggle";
 import { buildQuickWhatsAppUrl } from "@/lib/whatsapp";
@@ -196,12 +195,6 @@ export function FloatingNavOrb() {
       },
     },
     {
-      id: "experience",
-      label: t.orb.items.experience,
-      icon: History,
-      onClick: () => navigateToSection("pengalaman"),
-    },
-    {
       id: "order",
       label: t.orb.items.order,
       icon: Send,
@@ -216,7 +209,7 @@ export function FloatingNavOrb() {
       <AnimatePresence>
         {open && (
           <>
-            {/* Dark backdrop 75% opacity */}
+            {/* Lightweight dark backdrop (NO fullscreen blur so custom cursor stays 60fps!) */}
             <motion.div
               key="orb-backdrop"
               initial={{ opacity: 0 }}
@@ -230,13 +223,11 @@ export function FloatingNavOrb() {
               aria-hidden="true"
               style={{
                 backgroundColor: "rgba(8, 3, 18, 0.78)",
-                backdropFilter: "blur(6px)",
-                WebkitBackdropFilter: "blur(6px)",
               }}
               className="fixed inset-0 z-[75]"
             />
 
-            {/* Liquid glass panel 80% opacity */}
+            {/* True liquid glass panel (blur ONLY on this compact 360px card) */}
             <motion.nav
               key="orb-panel"
               aria-label={t.orb.label}
@@ -245,22 +236,35 @@ export function FloatingNavOrb() {
               exit={{ opacity: 0, scale: 0.94 }}
               transition={{ duration: 0.22, ease: MOTION_EASE }}
               style={{
-                backgroundColor: "rgba(22, 10, 43, 0.94)",
+                background:
+                  "linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(196, 181, 253, 0.10) 45%, rgba(22, 10, 43, 0.58) 100%)",
+                backdropFilter: "blur(18px) saturate(160%)",
+                WebkitBackdropFilter: "blur(18px) saturate(160%)",
                 boxShadow:
-                  "inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 26px 80px -10px rgba(0, 0, 0, 0.85)",
+                  "inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 -1px 0 rgba(196, 181, 253, 0.18), 0 28px 80px -12px rgba(0, 0, 0, 0.8)",
                 width: "min(360px, calc(100vw - 32px))",
                 left: "50%",
                 top: "50%",
                 x: "-50%",
                 y: "-50%",
               }}
-              className="fixed z-[80] overflow-hidden rounded-[26px] border border-white/25 p-5 text-white"
+              className="fixed z-[80] overflow-hidden rounded-[26px] border border-white/30 p-5 text-white"
             >
-              {/* Header */}
-              <div className="flex items-center justify-between border-b border-white/15 pb-3.5">
-                <span className="font-display text-lg font-bold tracking-tight text-white">
-                  {STUDIO.name}
-                </span>
+              {/* Header with FinDesign Logo */}
+              <div className="flex items-center justify-between border-b border-white/20 pb-3.5">
+                <div className="flex items-center gap-2.5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={ASSETS.logo}
+                    alt="Logo FinDesign Studios"
+                    width={28}
+                    height={28}
+                    className="h-7 w-7 shrink-0"
+                  />
+                  <span className="font-display text-lg font-bold tracking-tight text-white">
+                    {STUDIO.name}
+                  </span>
+                </div>
                 <button
                   type="button"
                   onClick={() => {
