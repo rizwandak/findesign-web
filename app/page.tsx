@@ -17,22 +17,22 @@ export default function HomePage() {
         <SectionFocus isHero fullFocus bgClassName="bg-hero-gradient">
           <HeroSection />
         </SectionFocus>
-        <SectionFocus fullFocus bgClassName="bg-elegant-alt">
+        <SectionFocus bgClassName="bg-elegant-alt">
           <FounderSection />
         </SectionFocus>
         <SectionFocus bgClassName="bg-elegant-dark">
           <ExperienceSection />
         </SectionFocus>
-        <SectionFocus fullFocus bgClassName="bg-elegant-alt">
+        <SectionFocus bgClassName="bg-elegant-alt">
           <ProofSection />
         </SectionFocus>
-        <SectionFocus fullFocus bgClassName="bg-elegant-dark">
+        <SectionFocus bgClassName="bg-elegant-dark">
           <SkillsMarquee />
         </SectionFocus>
-        <SectionFocus fullFocus bgClassName="bg-elegant-alt">
+        <SectionFocus bgClassName="bg-elegant-alt">
           <ProcessSection />
         </SectionFocus>
-        <SectionFocus fullFocus bgClassName="bg-elegant-dark">
+        <SectionFocus bgClassName="bg-elegant-dark">
           <ContactSection />
         </SectionFocus>
       </main>

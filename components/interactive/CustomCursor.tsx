@@ -89,7 +89,7 @@ export function CustomCursor() {
           willChange: "transform",
           transform: "translate3d(-400px, -400px, 0)",
           background:
-            "radial-gradient(circle, rgba(196,181,253,0.26) 0%, rgba(109,40,217,0.14) 30%, rgba(56,189,248,0.05) 55%, transparent 72%)",
+            "radial-gradient(circle, rgba(250,204,21,0.28) 0%, rgba(234,179,8,0.14) 28%, rgba(109,40,217,0.1) 52%, transparent 72%)",
         }}
         className="pointer-events-none fixed top-0 left-0 z-[38] rounded-full mix-blend-screen"
       />
@@ -113,7 +113,7 @@ export function CustomCursor() {
           fill="none"
           style={{
             transformOrigin: "4px 3px",
-            filter: "drop-shadow(0 0 8px rgba(196,181,253,0.85))",
+            filter: "drop-shadow(0 0 9px rgba(250,204,21,0.85))",
           }}
         >
           <path

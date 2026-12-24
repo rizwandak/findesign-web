@@ -64,7 +64,7 @@ export function SkillsMarquee() {
   return (
     <section
       id="skill"
-      className="overflow-hidden py-14 text-white sm:py-16"
+      className="overflow-hidden py-10 text-white sm:py-12"
     >
       <Container>
         <ScrollReveal className="mb-8 text-center">

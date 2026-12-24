@@ -13,7 +13,7 @@ export function ProcessSection() {
   return (
     <section
       id="cara-pesan"
-      className="py-16 text-white sm:py-24"
+      className="py-10 text-white sm:py-14"
     >
       <Container>
         <ScrollReveal className="mb-12 max-w-2xl">

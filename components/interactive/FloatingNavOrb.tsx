@@ -20,9 +20,8 @@ import { cn } from "@/lib/utils";
 const POS_STORAGE_KEY = "findesign_orb_pos";
 const HINT_STORAGE_KEY = "findesign_orb_hint_seen";
 
-const ORB_SIZE = 68;
-const EDGE_MARGIN = 18;
-const RADIUS = 152;
+const EDGE_MARGIN = 16;
+const RADIUS = 148;
 
 type OrbSide = "left" | "right";
 
@@ -52,7 +51,7 @@ export function FloatingNavOrb() {
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
   const [viewport, setViewport] = useState({ w: 1200, h: 800 });
-  const [pos, setPos] = useState<OrbPosition>({ side: "right", yRatio: 0.72 });
+  const [pos, setPos] = useState<OrbPosition>({ side: "right", yRatio: 0.84 });
   const [showHint, setShowHint] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -118,14 +117,15 @@ export function FloatingNavOrb() {
     }
   };
 
+  const orbSize = viewport.w < 640 ? 54 : 62;
   const orbX =
     pos.side === "right"
-      ? viewport.w - ORB_SIZE - EDGE_MARGIN
+      ? viewport.w - orbSize - EDGE_MARGIN
       : EDGE_MARGIN;
-  const maxOrbY = Math.max(EDGE_MARGIN, viewport.h - ORB_SIZE - EDGE_MARGIN);
+  const maxOrbY = Math.max(EDGE_MARGIN, viewport.h - orbSize - EDGE_MARGIN);
   const orbY = Math.min(
     maxOrbY,
-    Math.max(EDGE_MARGIN, pos.yRatio * viewport.h - ORB_SIZE / 2)
+    Math.max(EDGE_MARGIN, pos.yRatio * viewport.h - orbSize / 2)
   );
 
   const displayX = dragOffset ? dragOffset.x : orbX;
@@ -163,11 +163,11 @@ export function FloatingNavOrb() {
       if (open) setOpen(false);
     }
     const nextX = Math.min(
-      viewport.w - ORB_SIZE - 8,
+      viewport.w - orbSize - 8,
       Math.max(8, orbX + dx)
     );
     const nextY = Math.min(
-      viewport.h - ORB_SIZE - 8,
+      viewport.h - orbSize - 8,
       Math.max(8, orbY + dy)
     );
     setDragOffset({ x: nextX, y: nextY });
@@ -183,8 +183,8 @@ export function FloatingNavOrb() {
     }
 
     if (dragMovedRef.current && dragOffset) {
-      const centerX = dragOffset.x + ORB_SIZE / 2;
-      const centerY = dragOffset.y + ORB_SIZE / 2;
+      const centerX = dragOffset.x + orbSize / 2;
+      const centerY = dragOffset.y + orbSize / 2;
       const nextSide: OrbSide = centerX >= viewport.w / 2 ? "right" : "left";
       const nextYRatio = Math.min(
         0.88,
@@ -260,7 +260,7 @@ export function FloatingNavOrb() {
 
   // Compute safe arc angles depending on horizontal side & vertical space
   const isNearTop = orbY < 165;
-  const isNearBottom = viewport.h - (orbY + ORB_SIZE) < 165;
+  const isNearBottom = viewport.h - (orbY + orbSize) < 165;
   const effectiveRadius = viewport.w < 430 ? 132 : RADIUS;
 
   const getAngles = () => {
@@ -307,8 +307,8 @@ export function FloatingNavOrb() {
         style={{
           left: displayX,
           top: displayY,
-          width: ORB_SIZE,
-          height: ORB_SIZE,
+          width: orbSize,
+          height: orbSize,
           willChange: "transform",
           transition: isDragging
             ? "none"
@@ -404,25 +404,32 @@ export function FloatingNavOrb() {
             })}
         </AnimatePresence>
 
-        {/* First-visit "geser aku" tooltip */}
+        {/* Click me floating badge when closed */}
         <AnimatePresence>
-          {showHint && !open && (
+          {!open && !isDragging && (
             <motion.span
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 4 }}
-              transition={{ duration: 0.22 }}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+                y: [0, -3, 0],
+              }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{
+                y: { duration: 1.8, repeat: Infinity, ease: "easeInOut" },
+                opacity: { duration: 0.2 },
+              }}
               className={cn(
-                "pointer-events-none absolute top-1/2 -translate-y-1/2 rounded-full bg-ink px-3 py-1 text-xs font-medium whitespace-nowrap text-white shadow-lg",
-                pos.side === "right" ? "right-[78px]" : "left-[78px]"
+                "pointer-events-none absolute top-1/2 -translate-y-1/2 rounded-full border border-[#FACC15]/60 bg-ink/90 px-3 py-1 text-[11px] font-semibold whitespace-nowrap text-[#FDE047] shadow-[0_0_16px_rgba(250,204,21,0.35)]",
+                pos.side === "right" ? "right-[calc(100%+10px)]" : "left-[calc(100%+10px)]"
               )}
             >
-              {t.orb.dragHint}
+              {showHint ? t.orb.dragHint : "Click me"}
             </motion.span>
           )}
         </AnimatePresence>
 
-        {/* Main 68px Orb Button */}
+        {/* Main Orb Button */}
         <motion.button
           ref={orbButtonRef}
           type="button"
@@ -444,21 +451,29 @@ export function FloatingNavOrb() {
           }}
           whileTap={{ scale: 0.94 }}
           transition={ORB_SPRING}
-          style={{ touchAction: "none" }}
+          style={{ touchAction: "none", width: orbSize, height: orbSize }}
           className={cn(
-            "relative flex h-[68px] w-[68px] cursor-grab items-center justify-center rounded-full border-2 border-lilac/60 text-white shadow-[0_18px_38px_-10px_rgba(22,10,43,0.7)] active:cursor-grabbing",
+            "relative flex cursor-grab items-center justify-center rounded-full border-2 border-[#FACC15]/70 text-white shadow-[0_14px_34px_-10px_rgba(22,10,43,0.75),0_0_22px_rgba(250,204,21,0.32)] active:cursor-grabbing",
             "bg-gradient-to-br from-violet via-plum to-ink"
           )}
         >
+          {!open && (
+            <motion.span
+              aria-hidden="true"
+              animate={{ scale: [1, 1.38], opacity: [0.55, 0] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+              className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#FACC15]/70"
+            />
+          )}
           <motion.span
             animate={{ rotate: open ? 90 : 0, scale: open ? 0.92 : 1 }}
             transition={ORB_SPRING}
             className="flex items-center justify-center"
           >
             {open ? (
-              <X className="h-7 w-7 text-lilac" aria-hidden="true" />
+              <X className="h-6 w-6 text-[#FDE047]" aria-hidden="true" />
             ) : (
-              <FourPointStar className="h-8 w-8 text-lilac" />
+              <FourPointStar className="h-7 w-7 text-[#FDE047]" />
             )}
           </motion.span>
         </motion.button>
