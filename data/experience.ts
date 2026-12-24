@@ -114,6 +114,7 @@ export const WORK_ITEMS: ExperienceItem[] = [
       en: "Web Developer (Internship)",
     },
     organization: "Bengkel TKJ SMK Negeri 5 Malang",
+    logo: "/logos/smk5.png",
     initials: "SM",
     accent: "#0891B2",
     summary: {
