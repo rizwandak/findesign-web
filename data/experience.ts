@@ -8,6 +8,7 @@ export interface ExperienceMedia {
 
 export interface ExperienceSubItem {
   id: string;
+  dateRange?: string;
   role: LocalizedText;
   organization: string;
   logo?: string;
@@ -24,6 +25,7 @@ export interface ExperienceSubItem {
 export interface ExperienceItem {
   id: string;
   period: string;
+  dateRange?: string;
   role: LocalizedText;
   organization: string;
   cabinet?: string;
@@ -57,6 +59,107 @@ export interface EducationItem {
   docs?: ExperienceMedia[];
   certificates?: ExperienceMedia[];
 }
+
+export interface AwardItem {
+  id: string;
+  period: string;
+  dateRange?: string;
+  title: LocalizedText;
+  issuer: string;
+  initials: string;
+  accent: string;
+  points: {
+    id: string[];
+    en: string[];
+  };
+  docs?: ExperienceMedia[];
+  certificates?: ExperienceMedia[];
+}
+
+export const WORK_ITEMS: ExperienceItem[] = [
+  {
+    id: "findesign-founder",
+    period: "2022 – Sekarang",
+    dateRange: "2022 – Sekarang",
+    role: {
+      id: "Founder",
+      en: "Founder",
+    },
+    organization: "findesign.studios",
+    logo: "/brand/logo.svg",
+    initials: "FD",
+    accent: "#6D28D9",
+    summary: {
+      id: "Studio kreatif di bidang desain grafis, pengembangan web, dan fotografi.",
+      en: "Creative studio specializing in graphic design, web development, and photography.",
+    },
+    points: {
+      id: [
+        "Melayani lebih dari 100+ klien yang puas dengan hasilnya.",
+        "Menangani desain grafis, website, serta dokumentasi untuk mahasiswa, event, dan UMKM.",
+      ],
+      en: [
+        "Served 100+ satisfied clients.",
+        "Delivered graphic design, websites, and photography for students, events, and SMEs.",
+      ],
+    },
+    tag: { id: "Studio", en: "Studio" },
+  },
+  {
+    id: "smkn5-pkl",
+    period: "2025 – 2026",
+    dateRange: "November 2025 – Januari 2026",
+    role: {
+      id: "Web Developer (Praktek Kerja Lapangan)",
+      en: "Web Developer (Internship)",
+    },
+    organization: "Bengkel TKJ SMK Negeri 5 Malang",
+    initials: "SM",
+    accent: "#0891B2",
+    summary: {
+      id: "Membangun sistem inventarisasi dan peminjaman barang berbasis barcode.",
+      en: "Built a barcode-based inventory and borrowing management system.",
+    },
+    points: {
+      id: [
+        "Mengembangkan sistem bernama SIMABAR Smart Inventory untuk Bengkel TKJ.",
+        "Berbasis barcode agar alur keluar masuk dan peminjaman barang terpantau rapi dan tersistem.",
+      ],
+      en: [
+        "Developed SIMABAR Smart Inventory for the Computer & Network Engineering workshop.",
+        "Barcode-driven tracking for neat, systematic borrowing and return flows.",
+      ],
+    },
+    tag: { id: "Web Dev", en: "Web Dev" },
+  },
+  {
+    id: "harian-jogja-pkl",
+    period: "2022",
+    dateRange: "Juni – Desember 2022",
+    role: {
+      id: "IT Support (Praktek Kerja Industri)",
+      en: "IT Support (Industrial Internship)",
+    },
+    organization: "Harian Jogja",
+    initials: "HJ",
+    accent: "#2563EB",
+    summary: {
+      id: "Mendukung kebutuhan IT, event organizer pemerintah DIY, dan produksi film pendek.",
+      en: "Supported IT operations, DIY government events, and short film production.",
+    },
+    points: {
+      id: [
+        "Membantu event organizer pada acara pemerintah DIY sebagai operator dan desainer grafis.",
+        "Terlibat dalam pembuatan film pendek bekerja sama dengan Kesbangpol DIY, Badan Otorita Borobudur, dan instansi lainnya.",
+      ],
+      en: [
+        "Supported DIY government events as operator and graphic designer.",
+        "Assisted short film production with Kesbangpol DIY, Badan Otorita Borobudur, and partners.",
+      ],
+    },
+    tag: { id: "Industri", en: "Industry" },
+  },
+];
 
 export const EDUCATION_ITEMS: EducationItem[] = [
   {
@@ -109,10 +212,59 @@ export const EDUCATION_ITEMS: EducationItem[] = [
   },
 ];
 
+export const AWARD_ITEMS: AwardItem[] = [
+  {
+    id: "bpi-2023",
+    period: "2023",
+    dateRange: "2023",
+    title: {
+      id: "Awardee Beasiswa Pendidikan Indonesia (BPI)",
+      en: "Indonesia Education Scholarship (BPI) Awardee",
+    },
+    issuer: "Kemendikbud RI · Skema Calon Guru SMK",
+    initials: "BP",
+    accent: "#CA8A04",
+    points: {
+      id: [
+        "Penerima Beasiswa Pendidikan Indonesia (BPI) LPDP Kemendikbud RI tahun 2023.",
+        "Skema Calon Guru SMK.",
+      ],
+      en: [
+        "2023 recipient of the BPI LPDP Kemendikbud RI scholarship.",
+        "Vocational School Teacher Scheme.",
+      ],
+    },
+  },
+  {
+    id: "komfest-2025",
+    period: "2025",
+    dateRange: "3 Maret – 16 Juni 2025",
+    title: {
+      id: "Juara 3 KOMFEST 2025 (Tingkat Nasional)",
+      en: "3rd Place, KOMFEST 2025 (National Level)",
+    },
+    issuer:
+      "Digital Learning Media Competition · IMMATIK FTK UIN Sulthan Thaha Saifuddin Jambi",
+    initials: "K3",
+    accent: "#9333EA",
+    points: {
+      id: [
+        "Diselenggarakan pada tanggal 3 Maret s.d. 16 Juni 2025 tingkat nasional.",
+        'Judul karya: "Belajaria: Media Interaktif, Belajar Atraktif, Media Pembelajaran Geometri Bangun Ruang Berbasis Moodle dengan Animasi 3D dan Augmented Reality".',
+      ],
+      en: [
+        "Held nationally from March 3 to June 16, 2025.",
+        'Entry title: "Belajaria: Media Interaktif, Belajar Atraktif, Media Pembelajaran Geometri Bangun Ruang Berbasis Moodle dengan Animasi 3D dan Augmented Reality".',
+      ],
+    },
+  },
+];
+
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     id: "sge-2026",
     period: "2026",
+    dateRange: "Januari – Desember 2026",
     role: {
       id: "Director of Development (Menteri Koordinator Pengembangan)",
       en: "Director of Development",
@@ -167,6 +319,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     children: [
       {
         id: "filkom-merch-2026",
+        dateRange: "April – Desember 2026",
         role: {
           id: "Direktur Teknis",
           en: "Technical Director",
@@ -192,6 +345,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     id: "sge-2025",
     period: "2025",
+    dateRange: "Februari – Desember 2025",
     role: {
       id: "Chief of Talent Growth Ministry",
       en: "Chief of Talent Growth Ministry",
@@ -218,6 +372,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     children: [
       {
         id: "sc-2025",
+        dateRange: "Februari – Desember 2025",
         role: {
           id: "Steering Committee (4 Proker)",
           en: "Steering Committee (4 Programs)",
@@ -244,6 +399,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       },
       {
         id: "pkkmb-2025",
+        dateRange: "Mei – November 2025",
         role: {
           id: "Wakil Ketua Divisi Desain, Dokumentasi, dan Multimedia",
           en: "Vice Head of Design, Documentation, and Multimedia",
@@ -267,6 +423,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     id: "inescom-2025",
     period: "2025",
+    dateRange: "September – Oktober 2025",
     role: {
       id: "Panitia Divisi Acara",
       en: "Event Division Committee",
@@ -294,6 +451,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     id: "bem-2024",
     period: "2024",
+    dateRange: "Maret – Desember 2024",
     role: {
       id: "Staff Kementerian Minat Bakat",
       en: "Staff of Talent & Interest Ministry",

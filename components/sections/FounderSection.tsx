@@ -234,7 +234,7 @@ export function FounderSection() {
               willChange: "transform",
               transition: "transform 120ms ease-out",
             }}
-            className="relative z-40 mx-auto h-[360px] w-[210px] cursor-pointer sm:h-[440px] sm:w-[250px] md:h-[460px] md:w-[265px]"
+            className="relative z-20 mx-auto h-[350px] w-[205px] cursor-pointer sm:h-[420px] sm:w-[245px] md:h-[440px] md:w-[258px]"
           >
             {/* Base layer: BoD SGE FILKOM (visible on right side of scanner) */}
             <Image
@@ -295,8 +295,8 @@ export function FounderSection() {
           </div>
         </div>
 
-        {/* Name, role, indicator dots & CTA */}
-        <div className="relative z-30 -mt-10 text-center">
+        {/* Name, role, award badge & CTA — cleanly BELOW photo so it never overlaps */}
+        <div className="relative z-50 mt-4 text-center">
           <h2 className="heading-glow font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
             {STUDIO.founderName}
           </h2>
