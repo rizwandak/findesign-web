@@ -132,7 +132,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="hover:text-lilac"
                 >
-                  WhatsApp: +61 851-7439-4713
+                  WhatsApp: +62 851-7439-4713
                 </a>
               </li>
               <li>

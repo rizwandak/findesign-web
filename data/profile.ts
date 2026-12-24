@@ -6,8 +6,8 @@ export interface LocalizedText {
 }
 
 export const SOCIAL_LINKS = {
-  whatsappNumber: "6185174394713",
-  whatsapp: "https://wa.me/6185174394713",
+  whatsappNumber: "6285174394713",
+  whatsapp: "https://wa.me/6285174394713",
   instagram: "https://instagram.com/findesign.studios",
   linkedin: "https://linkedin.com/in/rizwandakeysha",
   github: "https://github.com/rizwandakeysha",
@@ -37,9 +37,13 @@ export const STUDIO = {
     id: "Founder, Graphic Designer & Full-Stack Web Developer",
     en: "Founder, Graphic Designer & Full-Stack Web Developer",
   },
+  founderAward: {
+    id: "Awardee Beasiswa Pendidikan Indonesia (BPI) Kemendikbud RI 2023 · Skema Calon Guru SMK",
+    en: "2023 BPI LPDP Kemendikbud RI Scholarship Awardee · Vocational Teacher Scheme",
+  },
   founderBio: {
-    id: "Mahasiswa Pendidikan Teknologi Informasi Universitas Brawijaya dan lulusan RPL SMK Telkom Malang. Saat ini memimpin pengembangan sistem di BEM FILKOM UB dan FILKOM Merchandise 2026 sambil membangun findesign.studios.",
-    en: "Information Technology Education student at Universitas Brawijaya and Software Engineering graduate from SMK Telkom Malang. Currently leading development at BEM FILKOM UB and FILKOM Merchandise 2026 while growing findesign.studios.",
+    id: "Mahasiswa S1 Pendidikan Teknologi Informasi di FILKOM Universitas Brawijaya, alumni Rekayasa Perangkat Lunak SMK Telkom Malang, sekaligus Awardee Beasiswa Pendidikan Indonesia (BPI) LPDP Kemendikbud RI 2023. Berpengalaman lebih dari 4 tahun di bidang desain grafis dengan fokus pada desain grafis, web development, dan fotografi. Menyelesaikan tiga periode kepengurusan di BEM/SGE FILKOM UB hingga menjabat Director of Development, dan sebagai Technical Director membangun sistem FILKOM Merchandise dari nol hingga mencatatkan pendapatan tertinggi sepanjang sejarah sebesar Rp50 juta+ dengan 1.200+ produk terjual.",
+    en: "Undergraduate in Information Technology Education at FILKOM Universitas Brawijaya, Software Engineering alumnus of SMK Telkom Malang, and 2023 Awardee of the Indonesia Education Scholarship (BPI) LPDP Kemendikbud RI. Bringing 4+ years of graphic design experience focused on visual design, web development, and photography. Completed three terms at BEM/SGE FILKOM UB culminating as Director of Development, and as Technical Director built the FILKOM Merchandise system from scratch to a record Rp50M+ in revenue with 1,200+ products sold.",
   },
 } as const;
 

@@ -75,10 +75,12 @@ export const EDUCATION_ITEMS: EducationItem[] = [
       id: [
         "Saat ini menempuh semester 7 dan akan melanjutkan ke semester 8.",
         "IPK / GPA: 3.73 / 4.00.",
+        "Awardee Beasiswa Pendidikan Indonesia (BPI) Kemendikbud RI 2023 Skema Calon Guru SMK.",
       ],
       en: [
         "Currently in semester 7, advancing into semester 8.",
         "GPA: 3.73 / 4.00.",
+        "2023 Awardee of the BPI LPDP Kemendikbud RI Scholarship (Vocational Teacher Scheme).",
       ],
     },
   },

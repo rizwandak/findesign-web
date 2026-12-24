@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Camera, PenTool } from "lucide-react";
+import { Award, Camera, PenTool } from "lucide-react";
 import { ASSETS, STUDIO } from "@/data/profile";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { Container } from "@/components/ui/Container";
@@ -303,6 +303,14 @@ export function FounderSection() {
           <p className="mt-0.5 text-xs font-medium text-lilac sm:text-sm">
             {STUDIO.founderRole[locale]}
           </p>
+
+          {/* Highlighted Scholarship Award Badge */}
+          <div className="mt-2.5 flex justify-center">
+            <span className="inline-flex max-w-[92vw] items-center gap-1.5 rounded-full border border-[#FDE047]/40 bg-[#FDE047]/10 px-3.5 py-1 text-center text-[11px] font-semibold text-[#FDE047] sm:text-xs">
+              <Award className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{STUDIO.founderAward[locale]}</span>
+            </span>
+          </div>
 
           <p className="mt-2 text-[11px] text-white/60">
             {locale === "id"
