@@ -106,12 +106,12 @@ export function HeroSection() {
   return (
     <section
       id="layanan"
-      className="relative overflow-hidden text-white"
+      className="relative flex min-h-screen w-full flex-col overflow-hidden text-white"
     >
-      {/* Static denser grain + Figma grid/dot pattern behind text */}
+      {/* Static softer grain + Figma grid/dot pattern filling the entire hero */}
       <div
         aria-hidden="true"
-        className="hero-pattern pointer-events-none absolute inset-0 z-0 opacity-75"
+        className="hero-pattern pointer-events-none absolute inset-0 z-0 opacity-65"
       />
       <div
         aria-hidden="true"
@@ -180,27 +180,27 @@ export function HeroSection() {
         </span>
       </motion.div>
 
-      <Container className="relative z-10 pt-7 pb-16 sm:pt-9 sm:pb-24">
-        {/* Top Hero Bar (not sticky) */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <Container className="relative z-10 flex flex-1 flex-col pt-7 pb-16 sm:pt-9 sm:pb-24">
+        {/* Top Hero Bar: centered logo on mobile; controls move to FloatingNavOrb on mobile */}
+        <div className="flex items-center justify-center sm:justify-between gap-3">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full pr-2 text-white transition-opacity hover:opacity-90"
+            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full text-white transition-opacity hover:opacity-90"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={ASSETS.logo}
-              alt="Logo findesign.studios"
+              alt="Logo FinDesign Studios"
               width={32}
               height={32}
               className="h-8 w-8 shrink-0"
             />
-            <span className="font-display text-lg font-bold tracking-tight">
+            <span className="font-display text-lg font-bold tracking-tight sm:text-xl">
               {STUDIO.name}
             </span>
           </Link>
 
-          <div className="flex items-center gap-2">
+          <div className="hidden items-center gap-2 sm:flex">
             <LanguageToggle tone="glass" />
 
             <button
@@ -232,10 +232,10 @@ export function HeroSection() {
         </div>
 
         {/* Center Hero Headline */}
-        <div className="mx-auto mt-14 max-w-3xl text-center sm:mt-20">
-          <h1 className="heading-glow font-display text-[clamp(2.35rem,6vw,4rem)] leading-[1.08] font-bold tracking-[-0.03em] text-white">
-            {t.hero.titleLine1}{" "}
-            <span className="relative inline-block border-2 border-select px-2.5 py-0.5 text-lilac">
+        <div className="mx-auto my-auto w-full max-w-3xl pt-10 text-center sm:pt-14">
+          <h1 className="heading-glow mx-auto font-display text-[clamp(1.75rem,7.2vw,3.85rem)] leading-[1.15] font-bold tracking-[-0.03em] text-white">
+            <span className="block">{t.hero.titleLine1}</span>
+            <span className="relative mx-auto mt-2 inline-block max-w-full border-2 border-select px-2.5 py-0.5 text-lilac sm:px-3">
               {/* Figma corner handles */}
               <span
                 aria-hidden="true"
@@ -255,8 +255,7 @@ export function HeroSection() {
               />
               {t.hero.titleBrand}
             </span>
-            <br />
-            <span className="mt-2 inline-block">{t.hero.titleLine2}</span>
+            <span className="mt-2.5 block">{t.hero.titleLine2}</span>
           </h1>
 
           <p className="mx-auto mt-5 max-w-[60ch] text-base leading-relaxed text-white/85 sm:text-lg">

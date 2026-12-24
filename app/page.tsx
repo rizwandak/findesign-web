@@ -14,7 +14,7 @@ export default function HomePage() {
     <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#0B0516] text-white">
       <ScrollProgress />
       <main id="main-content" className="flex-1">
-        <SectionFocus isHero fullFocus bgClassName="bg-hero-gradient">
+        <SectionFocus isHero bgClassName="bg-hero-gradient">
           <HeroSection />
         </SectionFocus>
         <SectionFocus bgClassName="bg-elegant-alt">

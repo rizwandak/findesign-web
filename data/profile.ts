@@ -23,7 +23,7 @@ export const ASSETS = {
 } as const;
 
 export const STUDIO = {
-  name: "findesign.studios",
+  name: "FinDesign Studios",
   founderName: "Rizwanda Keysha",
   location: "Malang, Jawa Timur",
   address:

@@ -10,6 +10,8 @@ import {
   MessageCircle,
   Send,
   User,
+  Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
@@ -44,7 +46,8 @@ function FourPointStar({ className }: { className?: string }) {
 }
 
 export function FloatingNavOrb() {
-  const { locale, t, toggleLocale, playSound } = usePortfolio();
+  const { locale, t, toggleLocale, soundEnabled, toggleSound, playSound } =
+    usePortfolio();
   const pathname = usePathname();
   const router = useRouter();
 
@@ -256,23 +259,32 @@ export function FloatingNavOrb() {
       },
       href: undefined as string | undefined,
     },
+    {
+      id: "sound",
+      label: soundEnabled ? "SFX On" : "SFX Off",
+      icon: soundEnabled ? Volume2 : VolumeX,
+      onClick: () => {
+        toggleSound();
+      },
+      href: undefined as string | undefined,
+    },
   ];
 
   // Compute safe arc angles depending on horizontal side & vertical space
   const isNearTop = orbY < 165;
   const isNearBottom = viewport.h - (orbY + orbSize) < 165;
-  const effectiveRadius = viewport.w < 430 ? 132 : RADIUS;
+  const effectiveRadius = viewport.w < 430 ? 136 : RADIUS;
 
   const getAngles = () => {
     // Angles in degrees: 0 = right, 90 = down, 180 = left, 270 = up
     if (pos.side === "right") {
-      if (isNearTop) return [96, 118, 140, 162, 184, 204];
-      if (isNearBottom) return [172, 194, 216, 238, 258, 276];
-      return [112, 138, 164, 190, 216, 244];
+      if (isNearTop) return [92, 114, 136, 158, 180, 200, 220];
+      if (isNearBottom) return [166, 186, 206, 226, 246, 264, 282];
+      return [102, 126, 150, 174, 198, 222, 246];
     } else {
-      if (isNearTop) return [84, 62, 40, 18, -4, -24];
-      if (isNearBottom) return [8, -14, -36, -58, -78, -96];
-      return [68, 42, 16, -10, -36, -64];
+      if (isNearTop) return [88, 66, 44, 22, 0, -20, -40];
+      if (isNearBottom) return [14, -6, -26, -46, -66, -84, -102];
+      return [78, 54, 30, 6, -18, -42, -66];
     }
   };
 
