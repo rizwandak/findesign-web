@@ -234,7 +234,7 @@ export function FounderSection() {
               willChange: "transform",
               transition: "transform 120ms ease-out",
             }}
-            className="relative z-20 mx-auto h-[360px] w-[210px] cursor-pointer sm:h-[440px] sm:w-[250px] md:h-[460px] md:w-[265px]"
+            className="relative z-40 mx-auto h-[360px] w-[210px] cursor-pointer sm:h-[440px] sm:w-[250px] md:h-[460px] md:w-[265px]"
           >
             {/* Base layer: BoD SGE FILKOM (visible on right side of scanner) */}
             <Image
@@ -276,17 +276,17 @@ export function FounderSection() {
             <AnimatePresence>
               {photoHovered && (
                 <motion.div
-                  initial={{ opacity: 0, y: 12, scale: 0.94 }}
+                  initial={{ opacity: 0, y: 10, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 8, scale: 0.94 }}
-                  transition={{ duration: 0.24, ease: MOTION_EASE }}
+                  exit={{ opacity: 0, y: 6, scale: 0.95 }}
+                  transition={{ duration: 0.2, ease: MOTION_EASE }}
                   style={{ backgroundColor: "rgba(22, 10, 43, 0.96)" }}
-                  className="pointer-events-none absolute bottom-[36%] left-1/2 z-40 w-[260px] -translate-x-1/2 rounded-[18px] border border-select/60 p-4 text-left text-white shadow-[0_22px_50px_-14px_rgba(0,0,0,0.85)] sm:bottom-[30%] sm:left-[calc(100%+14px)] sm:w-[280px] sm:translate-x-0"
+                  className="pointer-events-none absolute bottom-[34%] left-1/2 z-50 w-[264px] -translate-x-1/2 rounded-[18px] border border-select/60 p-4 text-left text-white shadow-[0_22px_50px_-14px_rgba(0,0,0,0.85)] sm:top-1/2 sm:bottom-auto sm:left-[calc(100%+18px)] sm:w-[300px] sm:translate-x-0 sm:-translate-y-1/2"
                 >
                   <p className="text-xs font-semibold text-select">
                     {locale === "id" ? "Tentang aku" : "About me"}
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-white/88 sm:text-[13px]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-white/90 sm:text-[13px]">
                     {STUDIO.founderBio[locale]}
                   </p>
                 </motion.div>

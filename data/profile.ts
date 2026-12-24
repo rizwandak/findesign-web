@@ -42,8 +42,8 @@ export const STUDIO = {
     en: "2023 BPI LPDP Kemendikbud RI Scholarship Awardee · Vocational Teacher Scheme",
   },
   founderBio: {
-    id: "Mahasiswa S1 Pendidikan Teknologi Informasi di FILKOM Universitas Brawijaya, alumni Rekayasa Perangkat Lunak SMK Telkom Malang, sekaligus Awardee Beasiswa Pendidikan Indonesia (BPI) LPDP Kemendikbud RI 2023. Berpengalaman lebih dari 4 tahun di bidang desain grafis dengan fokus pada desain grafis, web development, dan fotografi. Menyelesaikan tiga periode kepengurusan di BEM/SGE FILKOM UB hingga menjabat Director of Development, dan sebagai Technical Director membangun sistem FILKOM Merchandise dari nol hingga mencatatkan pendapatan tertinggi sepanjang sejarah sebesar Rp50 juta+ dengan 1.200+ produk terjual.",
-    en: "Undergraduate in Information Technology Education at FILKOM Universitas Brawijaya, Software Engineering alumnus of SMK Telkom Malang, and 2023 Awardee of the Indonesia Education Scholarship (BPI) LPDP Kemendikbud RI. Bringing 4+ years of graphic design experience focused on visual design, web development, and photography. Completed three terms at BEM/SGE FILKOM UB culminating as Director of Development, and as Technical Director built the FILKOM Merchandise system from scratch to a record Rp50M+ in revenue with 1,200+ products sold.",
+    id: "Mahasiswa PTI FILKOM UB, alumni RPL SMK Telkom Malang, & Awardee BPI 2023. Berpengalaman 4+ tahun di desain grafis, web development, dan fotografi; ex-Director of Development BEM/SGE FILKOM UB & Technical Director FILKOM Merchandise (Rp50 juta+, 1.200+ produk terjual).",
+    en: "IT Education student at FILKOM UB, SMK Telkom Malang RPL alumnus, & 2023 BPI Scholarship Awardee. 4+ years in graphic design, web development, and photography; former Director of Development at BEM/SGE FILKOM UB & Technical Director of FILKOM Merchandise (Rp50M+, 1,200+ sold).",
   },
 } as const;
 
