@@ -222,7 +222,8 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
         },
         organization:
           "Artropolis 2025, House of Technology 8.0, MAWAPRES FILKOM UB 2026, Seeker Corner",
-        initials: "SC",
+        logo: "/logos/tg.png",
+        initials: "TG",
         accent: "#4F46E5",
         points: {
           id: [
@@ -242,10 +243,11 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       {
         id: "pkkmb-2025",
         role: {
-          id: "Wakil Ketua Divisi DDM",
-          en: "Vice Head of DDM Division",
+          id: "Wakil Ketua Divisi Desain, Dokumentasi, dan Multimedia",
+          en: "Vice Head of Design, Documentation, and Multimedia",
         },
         organization: "PKKMB & Startup Academy 2025",
+        logo: "/logos/pkkmb-2025.png",
         initials: "PK",
         accent: "#6D28D9",
         points: {
@@ -268,6 +270,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       en: "Event Division Committee",
     },
     organization: "INESCOM — International Essay Competition (FILKOM UB)",
+    logo: "/logos/inescom.png",
     initials: "IN",
     accent: "#0284C7",
     summary: {
@@ -314,28 +317,59 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     },
     children: [
       {
-        id: "ddm-lead-2024",
+        id: "ddm-artropolis-2024",
         role: {
-          id: "Ketua Divisi DDM",
-          en: "Head of DDM Division",
+          id: "Ketua Divisi Desain, Dokumentasi, dan Multimedia",
+          en: "Head of Design, Documentation, and Multimedia",
         },
-        organization:
-          "Artropolis 2024, WE CUP 2024, Mawapres FILKOM UB 2025, Champions Talk 2024",
-        initials: "DD",
+        organization: "Artropolis 2024",
+        initials: "AR",
         accent: "#7E22CE",
         points: {
-          id: [
-            "Artropolis 2024",
-            "WE CUP 2024",
-            "Mawapres FILKOM UB 2025 (diselenggarakan 2024)",
-            "Champions Talk 2024",
-          ],
-          en: [
-            "Artropolis 2024",
-            "WE CUP 2024",
-            "Mawapres FILKOM UB 2025 (held in 2024)",
-            "Champions Talk 2024",
-          ],
+          id: ["Memimpin tim Desain, Dokumentasi, dan Multimedia Artropolis 2024."],
+          en: ["Led Design, Documentation, and Multimedia for Artropolis 2024."],
+        },
+      },
+      {
+        id: "ddm-wecup-2024",
+        role: {
+          id: "Ketua Divisi Desain, Dokumentasi, dan Multimedia",
+          en: "Head of Design, Documentation, and Multimedia",
+        },
+        organization: "WE CUP 2024",
+        initials: "WC",
+        accent: "#7C3AED",
+        points: {
+          id: ["Memimpin tim Desain, Dokumentasi, dan Multimedia WE CUP 2024."],
+          en: ["Led Design, Documentation, and Multimedia for WE CUP 2024."],
+        },
+      },
+      {
+        id: "ddm-mawapres-2025",
+        role: {
+          id: "Ketua Divisi Desain, Dokumentasi, dan Multimedia",
+          en: "Head of Design, Documentation, and Multimedia",
+        },
+        organization: "Mawapres FILKOM UB 2025 (diselenggarakan 2024)",
+        initials: "MW",
+        accent: "#6D28D9",
+        points: {
+          id: ["Memimpin tim Desain, Dokumentasi, dan Multimedia Mawapres FILKOM UB 2025."],
+          en: ["Led Design, Documentation, and Multimedia for Mawapres FILKOM UB 2025."],
+        },
+      },
+      {
+        id: "ddm-championstalk-2024",
+        role: {
+          id: "Ketua Divisi Desain, Dokumentasi, dan Multimedia",
+          en: "Head of Design, Documentation, and Multimedia",
+        },
+        organization: "Champions Talk 2024",
+        initials: "CT",
+        accent: "#9333EA",
+        points: {
+          id: ["Memimpin tim Desain, Dokumentasi, dan Multimedia Champions Talk 2024."],
+          en: ["Led Design, Documentation, and Multimedia for Champions Talk 2024."],
         },
       },
       {
@@ -345,6 +379,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
           en: "Facilitator Staff",
         },
         organization: "PKKMB & Startup Academy 2024",
+        logo: "/logos/pkkmb-2024.png",
         initials: "PK",
         accent: "#6D28D9",
         points: {
