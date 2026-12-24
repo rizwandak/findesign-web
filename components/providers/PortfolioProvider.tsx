@@ -9,6 +9,7 @@ import React, {
   useState,
 } from "react";
 import { MotionConfig } from "framer-motion";
+import Lenis from "lenis";
 import type { Locale } from "@/data/profile";
 import { TRANSLATIONS } from "@/data/translations";
 import { playUiSound, unlockAudio, type SoundKind } from "@/lib/sound";
@@ -61,6 +62,32 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
+
+  // Lightweight Lenis inertia smooth scroll (no GSAP overhead)
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const lenis = new Lenis({
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.2,
+    });
+
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = window.requestAnimationFrame(raf);
+    };
+    rafId = window.requestAnimationFrame(raf);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
 
   // Global soft click SFX on interactive elements when sound is enabled
   useEffect(() => {
