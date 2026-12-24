@@ -1,0 +1,53 @@
+"use client";
+
+import React from "react";
+import { SKILL_ITEMS } from "@/data/skills";
+import { usePortfolio } from "@/components/providers/PortfolioProvider";
+import { Container } from "@/components/ui/Container";
+
+export function SkillsMarquee() {
+  const { t } = usePortfolio();
+  const doubled = [...SKILL_ITEMS, ...SKILL_ITEMS];
+
+  return (
+    <section className="overflow-hidden border-b border-ink/8 bg-mist/60 py-14 sm:py-16">
+      <Container>
+        <div className="mb-8 text-center">
+          <p className="text-sm font-medium text-violet">{t.skills.eyebrow}</p>
+          <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            {t.skills.heading}
+          </h2>
+        </div>
+      </Container>
+
+      <div className="marquee-wrapper relative w-full overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#f8f6ff] to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#f8f6ff] to-transparent"
+        />
+
+        <div className="animate-marquee gap-4 py-2">
+          {doubled.map((skill, idx) => (
+            <div
+              key={`${skill.id}-${idx}`}
+              className="inline-flex min-h-[52px] shrink-0 items-center gap-3 rounded-full border border-ink/10 bg-white px-6 shadow-[0_6px_18px_-14px_rgba(22,10,43,0.4)]"
+            >
+              <span
+                aria-hidden="true"
+                className="h-3 w-3 rounded-full"
+                style={{ backgroundColor: skill.accent }}
+              />
+              <span className="font-display text-sm font-bold whitespace-nowrap text-ink sm:text-base">
+                {skill.name}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -66,7 +66,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     // TODO: Replace with actual screenshot at `/public/projects/filkom-merchandise.webp`
     image:
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1400&q=85",
+      "",
     imageTodo: "/public/projects/filkom-merchandise.webp",
     liveUrl: SOCIAL_LINKS.filkomMerch,
     githubUrl: SOCIAL_LINKS.github,
@@ -137,7 +137,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ["Web Application", "Barcode Scanner", "Inventory Management"],
     // TODO: Replace with actual screenshot at `/public/projects/barcode-inventory.webp`
     image:
-      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85",
+      "",
     imageTodo: "/public/projects/barcode-inventory.webp",
     githubUrl: SOCIAL_LINKS.github,
     caseStudy: {
@@ -203,7 +203,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ["Next.js", "Supabase", "Vercel", "Full-Stack Development"],
     // TODO: Replace with actual screenshot at `/public/projects/bem-monev.webp`
     image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85",
+      "",
     imageTodo: "/public/projects/bem-monev.webp",
     githubUrl: SOCIAL_LINKS.github,
     caseStudy: {
@@ -269,7 +269,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ["Frontend", "OBS", "vMix", "Broadcast Graphics"],
     // TODO: Replace with actual screenshot at `/public/projects/broadcast-overlay.webp`
     image:
-      "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1200&q=85",
+      "",
     imageTodo: "/public/projects/broadcast-overlay.webp",
     githubUrl: SOCIAL_LINKS.github,
     caseStudy: {
@@ -335,7 +335,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ["UI/UX Design", "Static Web", "Minimalist Interface"],
     // TODO: Replace with actual screenshot at `/public/projects/digital-notebook.webp`
     image:
-      "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1200&q=85",
+      "",
     imageTodo: "/public/projects/digital-notebook.webp",
     githubUrl: SOCIAL_LINKS.github,
     caseStudy: {

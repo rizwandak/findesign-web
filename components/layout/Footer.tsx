@@ -1,121 +1,154 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import React from "react";
+import Link from "next/link";
+import { MessageCircle } from "lucide-react";
+import { ASSETS, SOCIAL_LINKS, STUDIO } from "@/data/profile";
+import { SERVICES } from "@/data/services";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
-import { PROFILE, SOCIAL_LINKS } from "@/data/profile";
+import { Container } from "@/components/ui/Container";
+import { LanguageToggle } from "@/components/interactive/LanguageToggle";
+import { buildQuickWhatsAppUrl } from "@/lib/whatsapp";
 
 export function Footer() {
-  const { locale, t, scrollToSection } = usePortfolio();
-  const [currentYear, setCurrentYear] = useState(2026);
-
-  useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
-
-  const navLinks = [
-    { id: "about", label: t.nav.about },
-    { id: "experience", label: t.nav.experience },
-    { id: "projects", label: t.nav.projects },
-    { id: "design", label: t.nav.design },
-    { id: "services", label: t.nav.services },
-    { id: "contact", label: t.nav.letsTalk },
-  ];
-
-  const socialLinks = [
-    { label: "WhatsApp", href: SOCIAL_LINKS.whatsapp },
-    { label: "LinkedIn", href: SOCIAL_LINKS.linkedin },
-    { label: "GitHub", href: SOCIAL_LINKS.github },
-    { label: "Instagram (FinDesign)", href: SOCIAL_LINKS.instagram },
-  ];
+  const { locale, t, playSound } = usePortfolio();
 
   return (
-    <footer
-      data-xray="Footer"
-      className="border-t border-white/[0.08] bg-[#09090B] pt-16 pb-10"
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 pb-12 md:grid-cols-12">
-          {/* Brand column */}
-          <div className="md:col-span-5">
-            <button
-              type="button"
-              onClick={() => scrollToSection("top")}
-              className="font-mono text-base font-semibold tracking-tight text-[#FAFAFA] hover:text-white cursor-pointer"
-            >
-              {PROFILE.wordmark}
-            </button>
-            <p className="mt-3 text-lg font-medium text-[#FAFAFA]">
-              {PROFILE.name}
+    <footer className="bg-ink text-white">
+      <Container className="py-14 sm:py-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          {/* Brand Column */}
+          <div>
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={ASSETS.logo}
+                alt="Logo findesign.studios"
+                width={32}
+                height={32}
+                className="h-8 w-8 shrink-0"
+              />
+              <span className="font-display text-xl font-bold tracking-tight">
+                {STUDIO.name}
+              </span>
+            </Link>
+
+            <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-white/75">
+              {t.footer.tagline}
             </p>
-            <p className="mt-1 text-sm text-[#A1A1AA]">{PROFILE.role[locale]}</p>
-            <p className="mt-1 font-mono text-xs text-[#71717A]">
-              Founder of {PROFILE.brand}
-            </p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#71717A]">
-              &ldquo;{PROFILE.coreMessage[locale]}&rdquo;
-            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={buildQuickWhatsAppUrl(undefined, locale)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => playSound("primary")}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-violet px-5 text-sm font-semibold text-white transition-colors hover:bg-lilac hover:text-ink"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>{t.common.contact}</span>
+              </a>
+              <LanguageToggle tone="dark" />
+            </div>
           </div>
 
-          {/* Navigation */}
-          <div className="md:col-span-3">
-            <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-[#71717A]">
-              {t.footer.navigation}
+          {/* Services Column */}
+          <div>
+            <h3 className="font-display text-base font-bold text-white">
+              {t.footer.servicesCol}
             </h3>
-            <ul className="mt-4 space-y-2.5">
-              {navLinks.map((link) => (
-                <li key={link.id}>
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection(link.id)}
-                    className="text-sm text-[#A1A1AA] transition-colors hover:text-[#FAFAFA] cursor-pointer"
-                  >
-                    {link.label}
-                  </button>
+            <ul className="mt-4 space-y-2.5 text-sm text-white/75">
+              {SERVICES.filter((s) => s.hasPage || s.showInChips).map((s) => (
+                <li key={s.slug}>
+                  {s.hasPage ? (
+                    <Link
+                      href={`/layanan/${s.slug}`}
+                      className="transition-colors hover:text-lilac"
+                    >
+                      {s.name[locale]}
+                    </Link>
+                  ) : (
+                    <Link
+                      href="/#pesan"
+                      className="transition-colors hover:text-lilac"
+                    >
+                      {s.name[locale]}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Social */}
-          <div className="md:col-span-4">
-            <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-[#71717A]">
-              {t.footer.connect}
+          {/* Explore Column */}
+          <div>
+            <h3 className="font-display text-base font-bold text-white">
+              {t.footer.exploreCol}
             </h3>
-            <ul className="mt-4 space-y-2.5">
-              {socialLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1.5 text-sm text-[#A1A1AA] transition-colors hover:text-[#FAFAFA]"
-                  >
-                    <span>{link.label}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#71717A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FAFAFA]" />
-                  </a>
-                </li>
-              ))}
+            <ul className="mt-4 space-y-2.5 text-sm text-white/75">
+              <li>
+                <Link href="/#layanan" className="hover:text-lilac">
+                  {t.footer.links.home}
+                </Link>
+              </li>
+              <li>
+                <Link href="/#founder" className="hover:text-lilac">
+                  {t.footer.links.founder}
+                </Link>
+              </li>
+              <li>
+                <Link href="/#pengalaman" className="hover:text-lilac">
+                  {t.footer.links.experience}
+                </Link>
+              </li>
+              <li>
+                <Link href="/#cara-pesan" className="hover:text-lilac">
+                  {t.footer.links.process}
+                </Link>
+              </li>
+              <li>
+                <Link href="/#pesan" className="hover:text-lilac">
+                  {t.footer.links.order}
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact Column */}
+          <div>
+            <h3 className="font-display text-base font-bold text-white">
+              {t.footer.contactCol}
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-white/75">
+              <li>
+                <a
+                  href={SOCIAL_LINKS.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-lilac"
+                >
+                  WhatsApp: +62 851-5656-3724
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SOCIAL_LINKS.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-lilac"
+                >
+                  @findesign.studios
+                </a>
+              </li>
+              <li>{STUDIO.location}</li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center">
-          <p className="font-mono text-xs text-[#71717A]">
-            © {currentYear} {PROFILE.name}. {t.footer.rights}
-          </p>
-
-          <button
-            type="button"
-            onClick={() => scrollToSection("top")}
-            className="group inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#101014] px-3 py-1.5 font-mono text-xs text-[#A1A1AA] transition-colors hover:border-white/[0.16] hover:text-[#FAFAFA] cursor-pointer"
-          >
-            <span>{t.footer.backToTop}</span>
-            <ArrowUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" />
-          </button>
+        <div className="mt-12 border-t border-white/10 pt-6 text-center text-sm text-white/70">
+          {t.footer.madeWith}
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }

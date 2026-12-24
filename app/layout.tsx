@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { JetBrains_Mono, Outfit, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { PortfolioProvider } from "@/components/providers/PortfolioProvider";
-import { XRayMode } from "@/components/interactive/XRayMode";
+import { FloatingNavOrb } from "@/components/interactive/FloatingNavOrb";
+import { CustomCursor } from "@/components/interactive/CustomCursor";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
+  weight: ["700"],
+  display: "swap",
+});
+
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -17,46 +26,34 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rizwanda Keysha — Graphic Designer & Full-Stack Web Developer",
-  description:
-    "Explore the creative portfolio of Rizwanda Keysha, Graphic Designer, Full-Stack Web Developer, and Founder of FinDesign Studios.",
-  keywords: [
-    "Rizwanda Keysha",
-    "Graphic Designer",
-    "Full-Stack Web Developer",
-    "FinDesign Studios",
-    "UI/UX Designer",
-    "Universitas Brawijaya",
-    "FILKOM Merchandise",
-  ],
-  authors: [{ name: "Rizwanda Keysha" }],
-  openGraph: {
-    title: "Rizwanda Keysha — Graphic Designer & Full-Stack Web Developer",
-    description:
-      "Bridging visual creativity and technology to create meaningful digital experiences. Founder of FinDesign Studios.",
-    type: "website",
-    locale: "en_US",
-    alternateLocale: "id_ID",
-    siteName: "rizwanda.dev",
+  title: {
+    default: "findesign.studios — Studio Desain & Website di Malang",
+    template: "%s | findesign.studios",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Rizwanda Keysha — Graphic Designer & Full-Stack Web Developer",
+  description:
+    "Studio kreatif milik Rizwanda Keysha di Malang. Jasa desain X-Banner sidang, foto wisuda, feed Instagram, dan landing page untuk mahasiswa, panitia event, dan UMKM.",
+  openGraph: {
+    title: "findesign.studios — Studio Desain & Website di Malang",
     description:
-      "Explore the creative portfolio of Rizwanda Keysha, Graphic Designer, Full-Stack Web Developer, and Founder of FinDesign Studios.",
+      "Pilih jasa, lihat contoh dan harga, lalu pesan langsung lewat WhatsApp.",
+    type: "website",
+    locale: "id_ID",
+    alternateLocale: "en_US",
+    siteName: "findesign.studios",
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${plusJakarta.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
+      lang="id"
+      className={`${spaceGrotesk.variable} ${outfit.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#09090B] text-[#FAFAFA] selection:bg-[#3B82F6]/30 selection:text-white">
+      <body className="min-h-full bg-white text-ink">
         <PortfolioProvider>
           {children}
-          <XRayMode />
+          <FloatingNavOrb />
+          <CustomCursor />
         </PortfolioProvider>
       </body>
     </html>

@@ -1,27 +1,23 @@
-import { Navbar } from "@/components/layout/Navbar";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { ProofSection } from "@/components/sections/ProofSection";
+import { FounderSection } from "@/components/sections/FounderSection";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { SkillsMarquee } from "@/components/sections/SkillsMarquee";
+import { ProcessSection } from "@/components/sections/ProcessSection";
+import { ContactSection } from "@/components/sections/ContactSection";
 import { Footer } from "@/components/layout/Footer";
-import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Experience } from "@/components/sections/Experience";
-import { Skills } from "@/components/sections/Skills";
-import { Projects } from "@/components/sections/Projects";
-import { DesignGallery } from "@/components/sections/DesignGallery";
-import { Services } from "@/components/sections/Services";
-import { Contact } from "@/components/sections/Contact";
 
 export default function HomePage() {
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#09090B]">
-      <Navbar />
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-white">
       <main id="main-content" className="flex-1">
-        <Hero />
-        <About />
-        <Experience />
-        <Skills />
-        <Projects />
-        <DesignGallery />
-        <Services />
-        <Contact />
+        <HeroSection />
+        <ProofSection />
+        <FounderSection />
+        <ExperienceSection />
+        <SkillsMarquee />
+        <ProcessSection />
+        <ContactSection />
       </main>
       <Footer />
     </div>

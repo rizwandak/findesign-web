@@ -6,48 +6,51 @@ import React, {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
-import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { MotionConfig } from "framer-motion";
 import type { Locale } from "@/data/profile";
 import { TRANSLATIONS } from "@/data/translations";
-
-gsap.registerPlugin(ScrollTrigger);
+import { playUiSound, type SoundKind } from "@/lib/sound";
 
 interface PortfolioContextValue {
   locale: Locale;
   setLocale: (next: Locale) => void;
   toggleLocale: () => void;
   t: (typeof TRANSLATIONS)[Locale];
+  soundEnabled: boolean;
+  toggleSound: () => void;
+  playSound: (kind: SoundKind) => void;
+  selectedServiceSlug: string | null;
+  setSelectedServiceSlug: (slug: string | null) => void;
   xrayMode: boolean;
   setXrayMode: (enabled: boolean) => void;
   toggleXrayMode: () => void;
-  scrollToSection: (targetId: string) => void;
-  selectedServiceCategory: string | null;
-  setSelectedServiceCategory: (cat: string | null) => void;
 }
 
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
 
-const LOCALE_STORAGE_KEY = "rizwanda_portfolio_locale";
+const LOCALE_STORAGE_KEY = "findesign_locale";
+const SOUND_STORAGE_KEY = "findesign_sound_enabled";
 
 export function PortfolioProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
+  const [locale, setLocaleState] = useState<Locale>("id");
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [selectedServiceSlug, setSelectedServiceSlug] = useState<string | null>(
+    null
+  );
   const [xrayMode, setXrayModeState] = useState(false);
-  const [selectedServiceCategory, setSelectedServiceCategory] = useState<
-    string | null
-  >(null);
-  const lenisRef = useRef<Lenis | null>(null);
 
-  // Hydrate persisted locale
+  // Hydrate persisted preferences (default ID, sound OFF)
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-      if (saved === "id" || saved === "en") {
-        setLocaleState(saved);
+      const savedLocale = window.localStorage.getItem(LOCALE_STORAGE_KEY);
+      if (savedLocale === "id" || savedLocale === "en") {
+        setLocaleState(savedLocale);
+      }
+      const savedSound = window.localStorage.getItem(SOUND_STORAGE_KEY);
+      if (savedSound === "true") {
+        setSoundEnabled(true);
       }
     } catch {
       // ignore storage errors
@@ -59,60 +62,48 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  // Sync body class for X-Ray Mode
-  useEffect(() => {
-    document.body.classList.toggle("xray-active", xrayMode);
-    return () => {
-      document.body.classList.remove("xray-active");
-    };
-  }, [xrayMode]);
-
-  // Lenis smooth scroll + GSAP ScrollTrigger synchronization
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReducedMotion) {
-      return;
-    }
-
-    const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.4,
-    });
-
-    lenisRef.current = lenis;
-    lenis.on("scroll", ScrollTrigger.update);
-
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, []);
-
-  const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next);
-    try {
-      window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
+  const setLocale = useCallback(
+    (next: Locale) => {
+      setLocaleState(next);
+      try {
+        window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
+      } catch {
+        // ignore storage errors
+      }
+      if (soundEnabled) {
+        playUiSound("language");
+      }
+    },
+    [soundEnabled]
+  );
 
   const toggleLocale = useCallback(() => {
-    setLocale(locale === "en" ? "id" : "en");
+    setLocale(locale === "id" ? "en" : "id");
   }, [locale, setLocale]);
+
+  const toggleSound = useCallback(() => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(SOUND_STORAGE_KEY, String(next));
+      } catch {
+        // ignore storage errors
+      }
+      if (next) {
+        playUiSound("primary");
+      }
+      return next;
+    });
+  }, []);
+
+  const playSound = useCallback(
+    (kind: SoundKind) => {
+      if (soundEnabled) {
+        playUiSound(kind);
+      }
+    },
+    [soundEnabled]
+  );
 
   const setXrayMode = useCallback((enabled: boolean) => {
     setXrayModeState(enabled);
@@ -122,57 +113,41 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     setXrayModeState((prev) => !prev);
   }, []);
 
-  const scrollToSection = useCallback((targetId: string) => {
-    const cleanId = targetId.replace(/^#/, "");
-    if (cleanId === "top") {
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(0, { duration: 1.0 });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-      return;
-    }
-
-    const el = document.getElementById(cleanId);
-    if (!el) return;
-
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, { offset: -76, duration: 1.0 });
-    } else {
-      const top = el.getBoundingClientRect().top + window.scrollY - 76;
-      window.scrollTo({ top, behavior: "smooth" });
-    }
-  }, []);
-
   const value = useMemo<PortfolioContextValue>(
     () => ({
       locale,
       setLocale,
       toggleLocale,
       t: TRANSLATIONS[locale],
+      soundEnabled,
+      toggleSound,
+      playSound,
+      selectedServiceSlug,
+      setSelectedServiceSlug,
       xrayMode,
       setXrayMode,
       toggleXrayMode,
-      scrollToSection,
-      selectedServiceCategory,
-      setSelectedServiceCategory,
     }),
     [
       locale,
       setLocale,
       toggleLocale,
+      soundEnabled,
+      toggleSound,
+      playSound,
+      selectedServiceSlug,
       xrayMode,
       setXrayMode,
       toggleXrayMode,
-      scrollToSection,
-      selectedServiceCategory,
     ]
   );
 
   return (
-    <PortfolioContext.Provider value={value}>
-      {children}
-    </PortfolioContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <PortfolioContext.Provider value={value}>
+        {children}
+      </PortfolioContext.Provider>
+    </MotionConfig>
   );
 }
 

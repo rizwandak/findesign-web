@@ -1,71 +1,60 @@
 import { SOCIAL_LINKS } from "@/data/profile";
 
 export interface InquiryPayload {
-  fullName: string;
-  whatsapp: string;
-  category: string;
-  budget: string;
-  description: string;
+  name: string;
+  service: string;
+  deadline: string;
+  story: string;
 }
 
 export function buildWhatsAppInquiryUrl(
   payload: InquiryPayload,
-  locale: "en" | "id" = "en"
+  locale: "id" | "en" = "id"
 ): string {
-  const { fullName, whatsapp, category, budget, description } = payload;
+  const { name, service, deadline, story } = payload;
 
   const message =
     locale === "id"
       ? [
-          "Halo Rizwanda!",
+          "Halo findesign.studios!",
           "",
-          "Saya ingin mendiskusikan sebuah proyek.",
+          `Nama: ${name.trim()}`,
+          `Jasa: ${service}`,
+          `Tenggat: ${deadline.trim() || "Fleksibel"}`,
           "",
-          `Nama: ${fullName.trim()}`,
-          `WhatsApp: ${whatsapp.trim()}`,
-          `Kategori: ${category}`,
-          `Estimasi Budget: ${budget}`,
-          "",
-          "Detail Proyek:",
-          description.trim(),
-          "",
-          "Saya tunggu diskusinya lebih lanjut!",
+          "Cerita singkat:",
+          story.trim(),
         ].join("\n")
       : [
-          "Hello Rizwanda!",
+          "Hello findesign.studios!",
           "",
-          "I would like to discuss a project.",
+          `Name: ${name.trim()}`,
+          `Service: ${service}`,
+          `Deadline: ${deadline.trim() || "Flexible"}`,
           "",
-          `Name: ${fullName.trim()}`,
-          `WhatsApp: ${whatsapp.trim()}`,
-          `Category: ${category}`,
-          `Budget: ${budget}`,
-          "",
-          "Project Details:",
-          description.trim(),
-          "",
-          "Looking forward to discussing this further!",
+          "Short brief:",
+          story.trim(),
         ].join("\n");
 
   return `${SOCIAL_LINKS.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
 export function buildQuickWhatsAppUrl(
-  serviceName?: string,
-  locale: "en" | "id" = "en"
+  context?: string,
+  locale: "id" | "en" = "id"
 ): string {
-  if (!serviceName) {
+  if (!context) {
     const defaultMsg =
       locale === "id"
-        ? "Halo Rizwanda! Saya tertarik untuk berkolaborasi atau mendiskusikan sebuah proyek."
-        : "Hello Rizwanda! I would like to collaborate or discuss a project.";
+        ? "Halo findesign.studios! Aku mau tanya-tanya soal jasa desain atau website."
+        : "Hello findesign.studios! I would like to ask about your design or website services.";
     return `${SOCIAL_LINKS.whatsapp}?text=${encodeURIComponent(defaultMsg)}`;
   }
 
   const msg =
     locale === "id"
-      ? `Halo Rizwanda! Saya tertarik dengan layanan *${serviceName}* dan ingin berdiskusi lebih lanjut mengenai kebutuhan proyek saya.`
-      : `Hello Rizwanda! I am interested in your *${serviceName}* service and would love to discuss my project requirements.`;
+      ? `Halo findesign.studios! Aku tertarik dengan ${context}. Bisa info lebih lanjut?`
+      : `Hello findesign.studios! I'm interested in ${context}. Could you share more details?`;
 
   return `${SOCIAL_LINKS.whatsapp}?text=${encodeURIComponent(msg)}`;
 }

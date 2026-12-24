@@ -1,167 +1,492 @@
 import type { LocalizedText } from "./profile";
 
-export interface ServicePackage {
-  id: string;
-  number: string;
-  title: LocalizedText;
-  subtitle: LocalizedText;
-  priceLabel: LocalizedText;
-  priceValue: LocalizedText;
-  highlighted?: boolean;
-  badge?: LocalizedText;
-  features: {
-    en: string[];
-    id: string[];
-  };
-  cta: LocalizedText;
-  inquiryCategory: {
-    en: string;
-    id: string;
-  };
+export interface ServiceFaq {
+  question: LocalizedText;
+  answer: LocalizedText;
 }
 
-export const SERVICE_PACKAGES: ServicePackage[] = [
+export interface ServiceImage {
+  src: string;
+  alt: LocalizedText;
+  /** Temporary third-party sample image — MUST be replaced before launch */
+  sample?: boolean;
+}
+
+export interface ServiceItem {
+  slug: string;
+  chipLabel?: LocalizedText;
+  showInChips?: boolean;
+  hasPage: boolean;
+  name: LocalizedText;
+  shortDesc: LocalizedText;
+  price: LocalizedText;
+  priceNote?: LocalizedText;
+  synonyms: string[];
+  deliverables: {
+    id: string[];
+    en: string[];
+  };
+  revisions: LocalizedText;
+  turnaround: LocalizedText;
+  images: ServiceImage[];
+  faq: ServiceFaq[];
+}
+
+export const SERVICES: ServiceItem[] = [
   {
-    id: "graphic-design",
-    number: "01",
-    title: {
-      en: "Graphic Design",
-      id: "Desain Grafis",
+    slug: "x-banner-sidang",
+    chipLabel: { id: "Banner Sidang", en: "Defense Banner" },
+    showInChips: true,
+    hasPage: true,
+    name: {
+      id: "Desain X-Banner Sidang",
+      en: "Thesis Defense X-Banner Design",
     },
-    subtitle: {
-      en: "Polished visual communication assets tailored for UMKM, organizations, events, and personal brands.",
-      id: "Aset komunikasi visual yang rapi dan menarik untuk UMKM, organisasi, acara, maupun personal brand.",
+    shortDesc: {
+      id: "Desain X-Banner 60×160 cm yang rapi, siap cetak, dan cocok untuk suasana sidang atau wisuda.",
+      en: "Clean 60×160 cm print-ready X-Banner design crafted for thesis defense and graduation.",
     },
-    priceLabel: {
-      en: "Starting from",
-      id: "Mulai dari",
+    price: {
+      id: "Rp45.000 – Rp65.000",
+      en: "Rp45,000 – Rp65,000",
     },
-    priceValue: {
-      en: "Rp10.000",
-      id: "Rp10.000",
+    priceNote: {
+      id: "Harga awal (file desain siap cetak)",
+      en: "Starting price (print-ready design file)",
     },
-    features: {
-      en: [
-        "Posters & Event Key Visuals",
-        "Pamphlets & Flyers",
-        "Instagram Feeds & Carousels",
-        "Instagram Stories",
-        "Price Lists & Catalog Cards",
-        "Banners & Backdrops",
-        "Promotional Materials",
-      ],
+    synonyms: [
+      "banner",
+      "xbanner",
+      "x-banner",
+      "x banner",
+      "sidang",
+      "skripsi",
+      "sempro",
+      "semhas",
+      "wisuda banner",
+      "standing banner",
+      "defense",
+      "spanduk",
+    ],
+    deliverables: {
       id: [
-        "Poster & Visual Utama Acara",
-        "Pamflet & Selebaran",
-        "Feed & Carousel Instagram",
-        "Instagram Story",
-        "Daftar Harga & Katalog Produk",
-        "Banner & Spanduk",
-        "Materi Promosi Digital & Cetak",
+        "1 desain X-Banner ukuran 60×160 cm siap cetak",
+        "File akhir resolusi tinggi (PDF/PNG/JPG)",
+        "Penyesuaian warna dan foto supaya rapi saat dicetak",
+      ],
+      en: [
+        "1 print-ready 60×160 cm X-Banner design",
+        "High-resolution final files (PDF/PNG/JPG)",
+        "Color and photo balancing for clean print results",
       ],
     },
-    cta: {
-      en: "Discuss a Design Project",
-      id: "Diskusikan Proyek Desain",
+    revisions: {
+      id: "Hingga 2× revisi minor",
+      en: "Up to 2 minor revisions",
     },
-    inquiryCategory: {
-      en: "Graphic Design",
-      id: "Desain Grafis",
+    turnaround: {
+      id: "1–2 hari kerja",
+      en: "1–2 business days",
     },
+    images: [
+      {
+        src: "/layanan/x-banner-sidang/01.png",
+        alt: {
+          id: "Contoh sementara desain X-Banner sidang dan wisuda",
+          en: "Temporary sample of defense and graduation X-Banner design",
+        },
+        sample: true,
+      },
+    ],
+    faq: [
+      {
+        question: {
+          id: "Apakah harga sudah termasuk cetak?",
+          en: "Does the price include printing?",
+        },
+        answer: {
+          id: "Harga Rp45.000 – Rp65.000 khusus untuk file desain siap cetak. Kami bisa bantu cek ukuran agar aman di percetakan pilihanmu.",
+          en: "The Rp45,000 – Rp65,000 price covers the print-ready design file only. We make sure dimensions and resolution are safe for any print shop.",
+        },
+      },
+      {
+        question: {
+          id: "Bisa pesan mepet jadwal sidang?",
+          en: "Can I order close to my defense date?",
+        },
+        answer: {
+          id: "Bisa, silakan chat lewat WhatsApp dulu untuk memastikan antrean pengerjaan kami.",
+          en: "Yes, message us on WhatsApp first so we can check our current queue.",
+        },
+      },
+      {
+        question: {
+          id: "Data apa yang perlu dikirim?",
+          en: "What do I need to send?",
+        },
+        answer: {
+          id: "Nama lengkap dan gelar, foto pilihan, judul atau ucapan, serta referensi warna/gaya jika ada.",
+          en: "Full name and title, chosen photos, headline or message, and any color or style references.",
+        },
+      },
+    ],
   },
   {
-    id: "uiux-landing",
-    number: "02",
-    title: {
-      en: "UI/UX & Landing Page",
-      id: "UI/UX & Landing Page",
+    slug: "banner-foto-sidang-trial",
+    showInChips: false,
+    hasPage: false,
+    name: {
+      id: "Banner + Foto Sidang Trial",
+      en: "Banner + Defense Photo Trial",
     },
-    subtitle: {
-      en: "Modern, responsive interfaces and high-converting landing pages crafted in Figma and ready for the web.",
-      id: "Antarmuka modern yang responsif dan landing page profesional yang dirancang di Figma serta siap tayang di web.",
+    shortDesc: {
+      id: "Paket hemat desain X-Banner sidang plus dokumentasi foto sidang untuk 5 klien pertama.",
+      en: "Bundle of X-Banner design plus thesis defense photography for the first 5 clients.",
     },
-    priceLabel: {
-      en: "Starting from",
-      id: "Mulai dari",
+    price: {
+      id: "Rp125.000 – Rp150.000",
+      en: "Rp125,000 – Rp150,000",
     },
-    priceValue: {
-      en: "Rp150.000",
-      id: "Rp150.000",
+    priceNote: {
+      id: "Harga trial (5 klien pertama)",
+      en: "Trial rate (first 5 clients)",
     },
-    features: {
-      en: [
-        "Figma UI/UX Design",
-        "Landing Page Design & Build",
-        "Product Catalog Website",
-        "Responsive Website Design",
-        "Optional complete implementation with domain & hosting assistance",
-      ],
+    synonyms: [
+      "paket sidang",
+      "bundle sidang",
+      "banner foto",
+      "foto sidang",
+      "trial",
+      "hemat sidang",
+    ],
+    deliverables: {
       id: [
-        "Desain UI/UX di Figma",
-        "Landing Page Profesional",
-        "Website Katalog Produk",
-        "Desain Website Responsif",
-        "Opsi implementasi lengkap dengan bantuan domain & hosting",
+        "1 desain X-Banner sidang siap cetak",
+        "Dokumentasi foto sidang di area Malang",
+        "Seleksi dan edit foto dasar siap unggah",
+      ],
+      en: [
+        "1 print-ready defense X-Banner design",
+        "Defense day photo coverage in Malang",
+        "Curated and edited photos ready to post",
       ],
     },
-    cta: {
-      en: "Discuss a Website Project",
-      id: "Diskusikan Proyek Website",
+    revisions: {
+      id: "Revisi minor desain hingga 2×",
+      en: "Up to 2 minor design revisions",
     },
-    inquiryCategory: {
-      en: "Landing Page",
-      id: "Landing Page",
+    turnaround: {
+      id: "Banner 1–2 hari, foto 2–3 hari",
+      en: "Banner 1–2 days, photos 2–3 days",
     },
+    images: [
+      {
+        src: "/layanan/x-banner-sidang/01.png",
+        alt: {
+          id: "Contoh sementara paket banner dan foto sidang",
+          en: "Temporary sample for banner and defense photo bundle",
+        },
+        sample: true,
+      },
+    ],
+    faq: [],
   },
   {
-    id: "fullstack-dev",
-    number: "03",
-    title: {
-      en: "Full-Stack Development",
-      id: "Pengembangan Full-Stack",
+    slug: "foto-wisuda",
+    chipLabel: { id: "Foto Wisuda", en: "Graduation Photo" },
+    showInChips: true,
+    hasPage: true,
+    name: {
+      id: "Foto Wisuda / Grup Sidang",
+      en: "Graduation / Group Defense Photo",
     },
-    subtitle: {
-      en: "End-to-end digital products engineered for real-world business operations, scale, and reliability.",
-      id: "Produk digital menyeluruh yang dirancang untuk operasional bisnis nyata, skalabilitas, dan keandalan sistem.",
+    shortDesc: {
+      id: "Sesi foto santai 60 menit untuk wisuda atau grup sidang: 25 foto pilihan plus desain IG Story.",
+      en: "Relaxed 60-minute photo session for graduation or defense groups: 25 edited photos plus IG Story design.",
     },
-    priceLabel: {
-      en: "Pricing Model",
-      id: "Skema Harga",
+    price: {
+      id: "Rp199.000",
+      en: "Rp199,000",
     },
-    priceValue: {
-      en: "Custom / Negotiable",
-      id: "Kustom / Negosiasi",
+    priceNote: {
+      id: "60 menit • 25 foto • desain IG Story",
+      en: "60 minutes • 25 photos • IG Story design",
     },
-    highlighted: true,
-    badge: {
-      en: "Recommended for Businesses",
-      id: "Rekomendasi untuk Bisnis",
-    },
-    features: {
-      en: [
-        "Custom Web Applications",
-        "E-Commerce Systems",
-        "Inventory Management Systems",
-        "Administrative Dashboards",
-        "Business Digitalization",
-        "Custom Full-Stack Web Development",
-      ],
+    synonyms: [
+      "foto",
+      "wisuda",
+      "graduation",
+      "grup",
+      "group",
+      "potret",
+      "photo",
+      "dokumentasi",
+      "ub",
+      "filkom",
+    ],
+    deliverables: {
       id: [
-        "Aplikasi Web Kustom",
-        "Sistem E-Commerce Mandiri",
-        "Sistem Manajemen Inventaris",
-        "Dashboard Administrasi",
-        "Digitalisasi Proses Bisnis",
-        "Pengembangan Web Full-Stack Kustom",
+        "Sesi pemotretan 60 menit di lokasi pilihan area Malang",
+        "25 foto pilihan sudah diedit rapi",
+        "Bonus desain IG Story siap posting",
+        "Semua file dikirim lewat tautan cloud",
+      ],
+      en: [
+        "60-minute photo session at a Malang location of your choice",
+        "25 curated and neatly edited photos",
+        "Bonus ready-to-post IG Story design",
+        "All files delivered via cloud link",
       ],
     },
-    cta: {
-      en: "Build My Project",
-      id: "Bangun Proyek Saya",
+    revisions: {
+      id: "1× penyesuaian warna foto / desain story",
+      en: "1× photo color / story design adjustment",
     },
-    inquiryCategory: {
-      en: "Full-Stack Web Development",
-      id: "Pengembangan Web Full-Stack",
+    turnaround: {
+      id: "2–4 hari kerja setelah sesi",
+      en: "2–4 business days after session",
     },
+    images: [
+      {
+        src: "/layanan/foto-wisuda/01.png",
+        alt: {
+          id: "Contoh sementara paket foto wisuda",
+          en: "Temporary sample for graduation photo package",
+        },
+        sample: true,
+      },
+    ],
+    faq: [
+      {
+        question: {
+          id: "Lokasi fotonya di mana saja?",
+          en: "Where can the session take place?",
+        },
+        answer: {
+          id: "Area Universitas Brawijaya dan sekitarnya di Kota Malang. Jika di luar area itu, kita diskusikan lewat WhatsApp.",
+          en: "Around Universitas Brawijaya and Malang City. For locations outside that area, we can discuss via WhatsApp.",
+        },
+      },
+      {
+        question: {
+          id: "Bisa bareng teman atau keluarga?",
+          en: "Can friends or family join?",
+        },
+        answer: {
+          id: "Bisa banget, paket ini memang pas untuk foto wisuda maupun grup sidang.",
+          en: "Yes, this package is designed for both individual graduation and defense groups.",
+        },
+      },
+      {
+        question: {
+          id: "Kapan file foto dikirim?",
+          en: "When will I receive the photos?",
+        },
+        answer: {
+          id: "Estimasi 2–4 hari kerja setelah sesi selesai, dikirim lewat tautan yang mudah diunduh.",
+          en: "Around 2–4 business days after the session, delivered through an easy download link.",
+        },
+      },
+    ],
+  },
+  {
+    slug: "landing-page",
+    chipLabel: { id: "Website", en: "Website" },
+    showInChips: true,
+    hasPage: false,
+    name: {
+      id: "Landing Page / Website",
+      en: "Landing Page / Website",
+    },
+    shortDesc: {
+      id: "Website satu halaman responsif untuk usaha, event, kos, atau profil supaya lebih meyakinkan.",
+      en: "Responsive one-page website for businesses, events, boarding houses, or profiles.",
+    },
+    price: {
+      id: "Rp450.000 – Rp850.000",
+      en: "Rp450,000 – Rp850,000",
+    },
+    priceNote: {
+      id: "Tergantung kebutuhan fitur & jumlah bagian",
+      en: "Depends on scope and sections",
+    },
+    synonyms: [
+      "web",
+      "website",
+      "landing",
+      "landing page",
+      "situs",
+      "portofolio",
+      "kos",
+      "event",
+      "frontend",
+      "fullstack",
+      "katalog",
+    ],
+    deliverables: {
+      id: [
+        "Desain & implementasi responsif (HP & desktop)",
+        "Integrasi tombol pesan WhatsApp",
+        "Optimasi dasar kecepatan & SEO",
+      ],
+      en: [
+        "Responsive design & build (mobile & desktop)",
+        "WhatsApp order button integration",
+        "Basic speed and SEO setup",
+      ],
+    },
+    revisions: {
+      id: "Hingga 2× revisi minor",
+      en: "Up to 2 minor revisions",
+    },
+    turnaround: {
+      id: "5–10 hari kerja",
+      en: "5–10 business days",
+    },
+    images: [],
+    faq: [],
+  },
+  {
+    slug: "all-in-one-umkm",
+    showInChips: false,
+    hasPage: false,
+    name: {
+      id: "All-in-One UMKM",
+      en: "All-in-One SME Package",
+    },
+    shortDesc: {
+      id: "Paket lengkap branding visual, materi promosi, dan landing page siap pakai untuk UMKM.",
+      en: "Complete visual branding, promotional assets, and a ready-to-launch landing page for small businesses.",
+    },
+    price: {
+      id: "Rp1.100.000",
+      en: "Rp1,100,000",
+    },
+    priceNote: {
+      id: "Paket lengkap siap jalan",
+      en: "Complete launch-ready bundle",
+    },
+    synonyms: [
+      "umkm",
+      "bisnis",
+      "paket lengkap",
+      "all in one",
+      "branding",
+      "usaha",
+      "toko",
+      "sme",
+    ],
+    deliverables: {
+      id: [
+        "Kebutuhan visual inti untuk promosi UMKM",
+        "Landing page responsif dengan alur pesan ke WA",
+        "Pendampingan penyiapan konten awal",
+      ],
+      en: [
+        "Core promotional visual assets for your business",
+        "Responsive landing page with WhatsApp inquiry flow",
+        "Initial content setup guidance",
+      ],
+    },
+    revisions: {
+      id: "Disesuaikan di brief awal",
+      en: "Confirmed during kickoff brief",
+    },
+    turnaround: {
+      id: "10–14 hari kerja",
+      en: "10–14 business days",
+    },
+    images: [],
+    faq: [],
+  },
+  {
+    slug: "feed-instagram",
+    chipLabel: { id: "Feed IG", en: "IG Feed" },
+    showInChips: true,
+    hasPage: false,
+    name: {
+      id: "Desain Feed Instagram",
+      en: "Instagram Feed Design",
+    },
+    shortDesc: {
+      id: "Desain feed, carousel, atau story Instagram yang konsisten untuk UMKM, event, dan organisasi.",
+      en: "Consistent Instagram feed, carousel, and story designs for businesses, events, and organizations.",
+    },
+    price: {
+      id: "Tanya harga",
+      en: "Ask for price",
+    },
+    priceNote: {
+      id: "Disesuaikan jumlah slide & kebutuhan",
+      en: "Tailored to slide count and brief",
+    },
+    synonyms: [
+      "ig",
+      "instagram",
+      "feed",
+      "carousel",
+      "story",
+      "sosmed",
+      "social media",
+      "konten",
+      "poster",
+      "pamflet",
+    ],
+    deliverables: {
+      id: [
+        "Desain sesuai ukuran feed/carousel/story Instagram",
+        "Konsisten dengan warna dan identitas brand/event",
+        "File PNG siap unggah",
+      ],
+      en: [
+        "Sized for Instagram feed, carousel, or story",
+        "Consistent with brand or event visual identity",
+        "Ready-to-post PNG files",
+      ],
+    },
+    revisions: {
+      id: "Disesuaikan di brief awal",
+      en: "Confirmed during kickoff brief",
+    },
+    turnaround: {
+      id: "1–3 hari kerja",
+      en: "1–3 business days",
+    },
+    images: [],
+    faq: [],
   },
 ];
+
+export const CHIP_SERVICES = SERVICES.filter((s) => s.showInChips);
+export const PAGE_SERVICES = SERVICES.filter((s) => s.hasPage);
+
+export function getServiceBySlug(slug: string): ServiceItem | undefined {
+  return SERVICES.find((s) => s.slug === slug);
+}
+
+export function searchServices(query: string, locale: "id" | "en"): ServiceItem[] {
+  const normalized = query
+    .toLowerCase()
+    .trim()
+    .replace(/[^\w\s-]/g, "");
+  if (!normalized) return [];
+
+  const tokens = normalized.split(/\s+/).filter(Boolean);
+
+  return SERVICES.filter((service) => {
+    const haystack = [
+      service.slug,
+      service.name[locale],
+      service.name.id,
+      service.name.en,
+      service.shortDesc[locale],
+      service.chipLabel?.id ?? "",
+      service.chipLabel?.en ?? "",
+      ...service.synonyms,
+    ]
+      .join(" ")
+      .toLowerCase();
+
+    return tokens.every((token) => haystack.includes(token));
+  });
+}

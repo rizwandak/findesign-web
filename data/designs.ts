@@ -63,7 +63,7 @@ export const DESIGN_WORKS: DesignWorkItem[] = [
     },
     // TODO: Replace with `/designs/design-01.webp`
     image:
-      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=85",
+      "",
     targetPath: "/public/designs/design-01.webp",
     aspect: "portrait",
   },
@@ -81,7 +81,7 @@ export const DESIGN_WORKS: DesignWorkItem[] = [
     },
     // TODO: Replace with `/designs/design-02.webp`
     image:
-      "https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=1000&q=85",
+      "",
     targetPath: "/public/designs/design-02.webp",
     aspect: "square",
   },
@@ -99,7 +99,7 @@ export const DESIGN_WORKS: DesignWorkItem[] = [
     },
     // TODO: Replace with `/designs/design-03.webp`
     image:
-      "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1000&q=85",
+      "",
     targetPath: "/public/designs/design-03.webp",
     aspect: "square",
   },
@@ -117,7 +117,7 @@ export const DESIGN_WORKS: DesignWorkItem[] = [
     },
     // TODO: Replace with `/designs/design-04.webp`
     image:
-      "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1000&q=85",
+      "",
     targetPath: "/public/designs/design-04.webp",
     aspect: "portrait",
   },
@@ -135,7 +135,7 @@ export const DESIGN_WORKS: DesignWorkItem[] = [
     },
     // TODO: Replace with `/designs/design-05.webp`
     image:
-      "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1000&q=85",
+      "",
     targetPath: "/public/designs/design-05.webp",
     aspect: "landscape",
   },
@@ -153,7 +153,7 @@ export const DESIGN_WORKS: DesignWorkItem[] = [
     },
     // TODO: Replace with `/designs/design-06.webp`
     image:
-      "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=1000&q=85",
+      "",
     targetPath: "/public/designs/design-06.webp",
     aspect: "landscape",
   },

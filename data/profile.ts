@@ -1,154 +1,100 @@
-export type Locale = "en" | "id";
+export type Locale = "id" | "en";
 
 export interface LocalizedText {
-  en: string;
   id: string;
+  en: string;
 }
 
 export const SOCIAL_LINKS = {
   whatsappNumber: "6285156563724",
   whatsapp: "https://wa.me/6285156563724",
+  instagram: "https://instagram.com/findesign.studios",
   linkedin: "https://linkedin.com/in/rizwandakeysha",
   github: "https://github.com/rizwandakeysha",
-  instagram: "https://instagram.com/findesign.studios",
   filkomMerch: "https://filkommerch.com",
 } as const;
 
 export const ASSETS = {
-  // TODO: Replace temporary Unsplash portrait with local file `/profile.webp` (placed in `/public/profile.webp`)
-  portrait:
-    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85",
-  // TODO: Place actual CV PDF at `/public/cv-rizwanda.pdf`
-  cvPath: "/cv-rizwanda.pdf",
+  logo: "/brand/logo.svg",
+  founder1: "/founder/founder-1.webp",
+  founder2: "/founder/founder-2.webp",
+  cvPath: "/cv/cv-rizwanda-keysha.pdf",
 } as const;
 
-export const PROFILE = {
-  name: "Rizwanda Keysha",
-  wordmark: "rizwanda.dev",
-  brand: "FinDesign Studios",
-  role: {
-    en: "Graphic Designer & Full-Stack Web Developer",
-    id: "Graphic Designer & Full-Stack Web Developer",
+export const STUDIO = {
+  name: "findesign.studios",
+  founderName: "Rizwanda Keysha",
+  location: "Malang, Jawa Timur",
+  email: "findesign.studios@gmail.com",
+  founderRole: {
+    id: "Founder, Graphic Designer & Full-Stack Web Developer",
+    en: "Founder, Graphic Designer & Full-Stack Web Developer",
   },
-  coreMessage: {
-    en: "Bridging visual creativity and technology to create meaningful digital experiences.",
-    id: "Menjembatani kreativitas visual dan teknologi untuk menciptakan pengalaman digital yang bermakna.",
+  founderBio: {
+    id: "Mahasiswa Pendidikan Teknologi Informasi Universitas Brawijaya dan lulusan RPL SMK Telkom Malang. Saat ini memimpin pengembangan sistem di BEM FILKOM UB dan FILKOM Merchandise 2026 sambil membangun findesign.studios.",
+    en: "Information Technology Education student at Universitas Brawijaya and Software Engineering graduate from SMK Telkom Malang. Currently leading development at BEM FILKOM UB and FILKOM Merchandise 2026 while growing findesign.studios.",
   },
-  availability: {
-    en: "Available for Projects",
-    id: "Tersedia untuk Proyek",
-  },
-  location: "Malang, Indonesia",
-  credentials: [
-    {
-      en: "Founder of FinDesign Studios",
-      id: "Founder FinDesign Studios",
-    },
-    {
-      en: "Information Technology Education, Universitas Brawijaya",
-      id: "Pendidikan Teknologi Informasi, Universitas Brawijaya",
-    },
-    {
-      en: "Software Engineering, Telkom Malang Vocational High School",
-      id: "Rekayasa Perangkat Lunak, SMK Telkom Malang",
-    },
-  ],
-  heroAchievements: [
-    {
-      id: "years",
-      value: "7+ Years",
-      label: { en: "Design Journey", id: "Perjalanan Desain" },
-      accent: "blue" as const,
-    },
-    {
-      id: "revenue",
-      value: "Rp50M+",
-      label: { en: "FILKOM Merch Revenue", id: "Omzet FILKOM Merch" },
-      accent: "emerald" as const,
-    },
-    {
-      id: "projects",
-      value: "50+ Projects",
-      label: { en: "Creative Works", id: "Karya Kreatif" },
-      accent: "neutral" as const,
-    },
-    {
-      id: "hybrid",
-      value: "Design × Dev",
-      label: { en: "Design × Development", id: "Desain × Pengembangan" },
-      accent: "blue" as const,
-    },
-  ],
-  education: [
-    {
-      institution: "Universitas Brawijaya",
-      faculty: {
-        en: "Faculty of Computer Science (FILKOM)",
-        id: "Fakultas Ilmu Komputer (FILKOM)",
-      },
-      degree: {
-        en: "Information Technology Education — Final Year",
-        id: "Pendidikan Teknologi Informasi — Tingkat Akhir",
-      },
-      period: "2022 — Present",
-    },
-    {
-      institution: "SMK Telkom Malang",
-      faculty: {
-        en: "Telkom Malang Vocational High School",
-        id: "SMK Telkom Malang",
-      },
-      degree: {
-        en: "Software Engineering (RPL)",
-        id: "Rekayasa Perangkat Lunak (RPL)",
-      },
-      period: "2019 — 2022",
-    },
-  ],
-  journeyMilestones: [
-    {
-      year: "2019",
-      title: {
-        en: "First Steps in Visual Design & Code",
-        id: "Langkah Awal di Desain Visual & Pemrograman",
-      },
-      detail: {
-        en: "Began exploring graphic design alongside Software Engineering studies at Telkom Malang Vocational High School.",
-        id: "Mulai mengeksplorasi desain grafis bersamaan dengan studi Rekayasa Perangkat Lunak di SMK Telkom Malang.",
-      },
-    },
-    {
-      year: "2022",
-      title: {
-        en: "Entering FILKOM Universitas Brawijaya",
-        id: "Memasuki FILKOM Universitas Brawijaya",
-      },
-      detail: {
-        en: "Expanded visual communication skills into campus organizations, major events, and freelance creative work.",
-        id: "Mengembangkan keterampilan komunikasi visual di organisasi kampus, acara besar, dan proyek kreatif freelance.",
-      },
-    },
-    {
-      year: "2024",
-      title: {
-        en: "Creative Direction & Full-Stack Systems",
-        id: "Arahan Kreatif & Sistem Full-Stack",
-      },
-      detail: {
-        en: "Combined UI/UX design with frontend and backend web engineering while leading design and multimedia teams.",
-        id: "Menggabungkan desain UI/UX dengan pengembangan web frontend dan backend sembari memimpin tim desain dan multimedia.",
-      },
-    },
-    {
-      year: "2026",
-      title: {
-        en: "Leadership, Digital Products & FinDesign Studios",
-        id: "Kepemimpinan, Produk Digital & FinDesign Studios",
-      },
-      detail: {
-        en: "Serving as Director of Development (BoD) at BEM FILKOM UB, Technical Director of FILKOM Merchandise 2026, and growing FinDesign Studios.",
-        id: "Menjabat sebagai Director of Development (BoD) BEM FILKOM UB, Technical Director FILKOM Merchandise 2026, serta mengembangkan FinDesign Studios.",
-      },
-    },
-  ],
 } as const;
+
+export const PROOF_STATS = [
+  {
+    id: "transaksi",
+    value: { id: "Rp50 juta+", en: "Rp50M+" },
+    label: { id: "Transaksi dikelola", en: "Transactions handled" },
+    source: { id: "filkommerch.com", en: "filkommerch.com" },
+    href: SOCIAL_LINKS.filkomMerch,
+  },
+  {
+    id: "produk",
+    value: { id: "1.200+", en: "1,200+" },
+    label: { id: "Produk terjual", en: "Products sold" },
+    source: { id: "filkommerch.com", en: "filkommerch.com" },
+    href: SOCIAL_LINKS.filkomMerch,
+  },
+  {
+    id: "pengalaman",
+    value: { id: "±4 tahun", en: "±4 years" },
+    label: { id: "Pengalaman desain", en: "Design experience" },
+    source: { id: "Malang, UB/FILKOM", en: "Malang, UB/FILKOM" },
+    href: undefined,
+  },
+] as const;
+
+export const PROCESS_STEPS = [
+  {
+    step: "01",
+    id: "chat",
+    title: { id: "Chat", en: "Chat" },
+    desc: {
+      id: "Ceritakan kebutuhanmu lewat WhatsApp, kapan pun kamu siap.",
+      en: "Tell us what you need via WhatsApp whenever you are ready.",
+    },
+  },
+  {
+    step: "02",
+    id: "brief",
+    title: { id: "Brief & DP", en: "Brief & DP" },
+    desc: {
+      id: "Sepakati konsep, tenggat, harga, lalu DP untuk mulai pengerjaan.",
+      en: "Align on concept, deadline, and pricing, then pay DP to kick off.",
+    },
+  },
+  {
+    step: "03",
+    id: "revisi",
+    title: { id: "Revisi", en: "Revision" },
+    desc: {
+      id: "Cek draf pertama dan sampaikan bagian yang ingin disesuaikan.",
+      en: "Review the first draft and share anything you want refined.",
+    },
+  },
+  {
+    step: "04",
+    id: "jadi",
+    title: { id: "File jadi", en: "Final files" },
+    desc: {
+      id: "Pelunasan dan file siap cetak atau tayang langsung kami kirim.",
+      en: "Complete payment and receive print-ready or live files right away.",
+    },
+  },
+] as const;
