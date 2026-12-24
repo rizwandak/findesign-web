@@ -7,19 +7,34 @@ import { ProcessSection } from "@/components/sections/ProcessSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/interactive/ScrollProgress";
+import { SectionFocus } from "@/components/ui/SectionFocus";
 
 export default function HomePage() {
   return (
     <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#0B0516] text-white">
       <ScrollProgress />
       <main id="main-content" className="flex-1">
-        <HeroSection />
-        <FounderSection />
-        <ExperienceSection />
-        <ProofSection />
-        <SkillsMarquee />
-        <ProcessSection />
-        <ContactSection />
+        <SectionFocus isHero>
+          <HeroSection />
+        </SectionFocus>
+        <SectionFocus>
+          <FounderSection />
+        </SectionFocus>
+        <SectionFocus>
+          <ExperienceSection />
+        </SectionFocus>
+        <SectionFocus>
+          <ProofSection />
+        </SectionFocus>
+        <SectionFocus>
+          <SkillsMarquee />
+        </SectionFocus>
+        <SectionFocus>
+          <ProcessSection />
+        </SectionFocus>
+        <SectionFocus>
+          <ContactSection />
+        </SectionFocus>
       </main>
       <Footer />
     </div>

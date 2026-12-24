@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 
 export function CustomCursor() {
@@ -11,15 +10,9 @@ export function CustomCursor() {
   const [isInteractive, setIsInteractive] = useState(false);
   const [isNativeText, setIsNativeText] = useState(false);
 
-  const cursorX = useMotionValue(-300);
-  const cursorY = useMotionValue(-300);
-
-  const smoothX = useSpring(cursorX, { stiffness: 650, damping: 38, mass: 0.35 });
-  const smoothY = useSpring(cursorY, { stiffness: 650, damping: 38, mass: 0.35 });
-
-  // Slightly softer spring for the ambient light trail
-  const glowX = useSpring(cursorX, { stiffness: 220, damping: 30, mass: 0.55 });
-  const glowY = useSpring(cursorY, { stiffness: 220, damping: 30, mass: 0.55 });
+  const glowRef = useRef<HTMLDivElement>(null);
+  const pointerRef = useRef<HTMLDivElement>(null);
+  const visibleRef = useRef(false);
 
   useEffect(() => {
     const finePointer = window.matchMedia("(pointer: fine)").matches;
@@ -33,9 +26,21 @@ export function CustomCursor() {
     document.body.classList.add("custom-cursor-active");
 
     const onMove = (e: MouseEvent) => {
-      cursorX.set(e.clientX);
-      cursorY.set(e.clientY);
-      setVisible(true);
+      const x = e.clientX;
+      const y = e.clientY;
+
+      // Update transforms directly on DOM nodes — zero spring delay, zero React lag
+      if (glowRef.current) {
+        glowRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+      }
+      if (pointerRef.current) {
+        pointerRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-4px, -4px)`;
+      }
+
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setVisible(true);
+      }
 
       const target = e.target as HTMLElement | null;
       if (!target) return;
@@ -51,7 +56,10 @@ export function CustomCursor() {
       setIsInteractive(interactiveTarget);
     };
 
-    const onLeave = () => setVisible(false);
+    const onLeave = () => {
+      visibleRef.current = false;
+      setVisible(false);
+    };
 
     window.addEventListener("mousemove", onMove, { passive: true });
     document.addEventListener("mouseleave", onLeave);
@@ -61,57 +69,64 @@ export function CustomCursor() {
       window.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseleave", onLeave);
     };
-  }, [cursorX, cursorY]);
+  }, []);
 
-  if (!enabled || !visible) return null;
+  if (!enabled) return null;
 
   return (
     <>
-      {/* Always-visible glowing cursor spotlight blended over dark sections */}
-      <motion.div
+      {/* Instant glowing spotlight (no delay, visible over dark sections) */}
+      <div
+        ref={glowRef}
         aria-hidden="true"
-        style={{ x: glowX, y: glowY }}
-        className="pointer-events-none fixed top-0 left-0 z-[38] -translate-x-1/2 -translate-y-1/2 mix-blend-screen"
+        style={{
+          opacity: visible ? 1 : 0,
+          willChange: "transform",
+          transform: "translate3d(-400px, -400px, 0)",
+        }}
+        className="pointer-events-none fixed top-0 left-0 z-[38] mix-blend-screen"
       >
         <div
-          className="h-[380px] w-[380px] rounded-full"
+          className="h-[360px] w-[360px] rounded-full"
           style={{
             background:
               "radial-gradient(circle, rgba(196,181,253,0.34) 0%, rgba(109,40,217,0.2) 32%, rgba(56,189,248,0.08) 54%, transparent 72%)",
             filter: "blur(18px)",
           }}
         />
-      </motion.div>
+      </div>
 
-      {/* Multiplayer cursor pointer (reverts to native cursor over text/inputs) */}
-      {!isNativeText && (
-        <motion.div
-          aria-hidden="true"
-          style={{ x: smoothX, y: smoothY }}
-          className="pointer-events-none fixed top-0 left-0 z-[100] -translate-x-1 -translate-y-1"
+      {/* Instant multiplayer cursor pointer (no delay) */}
+      <div
+        ref={pointerRef}
+        aria-hidden="true"
+        style={{
+          opacity: visible && !isNativeText ? 1 : 0,
+          willChange: "transform",
+          transform: "translate3d(-100px, -100px, 0)",
+        }}
+        className="pointer-events-none fixed top-0 left-0 z-[100]"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          className="drop-shadow-[0_0_12px_rgba(196,181,253,0.9)] transition-transform duration-100"
+          style={{ transform: isInteractive ? "scale(1.22)" : "scale(1)" }}
         >
-          <motion.svg
-            animate={{ scale: isInteractive ? 1.25 : 1 }}
-            transition={{ duration: 0.14 }}
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            className="drop-shadow-[0_0_12px_rgba(196,181,253,0.9)]"
-          >
-            <path
-              d="M4 3L19 10.5L12.2 12.6L9.5 19.5L4 3Z"
-              fill="#6D28D9"
-              stroke="#FFFFFF"
-              strokeWidth="2"
-              strokeLinejoin="round"
-            />
-          </motion.svg>
-          <span className="ml-4 -mt-1 inline-block rounded-full bg-violet px-2.5 py-0.5 text-[11px] font-medium text-white shadow-[0_0_16px_rgba(196,181,253,0.55)]">
-            {locale === "id" ? "Kamu" : "You"}
-          </span>
-        </motion.div>
-      )}
+          <path
+            d="M4 3L19 10.5L12.2 12.6L9.5 19.5L4 3Z"
+            fill="#6D28D9"
+            stroke="#FFFFFF"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <span className="ml-4 -mt-1 inline-block rounded-full bg-violet px-2.5 py-0.5 text-[11px] font-medium text-white shadow-[0_0_16px_rgba(196,181,253,0.55)]">
+          {locale === "id" ? "Kamu" : "You"}
+        </span>
+      </div>
     </>
   );
 }
