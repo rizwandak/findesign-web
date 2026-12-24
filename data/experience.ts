@@ -119,8 +119,16 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       {
         src: "/pengalaman/contoh-dok.svg",
         alt: {
-          id: "Contoh slot foto dokumentasi kegiatan BEM FILKOM UB",
-          en: "Sample slot for BEM FILKOM UB event documentation photo",
+          id: "Contoh slot foto dokumentasi kegiatan 1",
+          en: "Sample documentation photo slot 1",
+        },
+        sample: true,
+      },
+      {
+        src: "/pengalaman/contoh-dok.svg",
+        alt: {
+          id: "Contoh slot foto dokumentasi kegiatan 2",
+          en: "Sample documentation photo slot 2",
         },
         sample: true,
       },
