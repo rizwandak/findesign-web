@@ -17,10 +17,10 @@ export const SOCIAL_LINKS = {
 
 export const ASSETS = {
   logo: "/brand/logo.svg",
-  founder1: "/founder/founder-1.webp",
-  founder2: "/founder/founder-2.webp",
-  founderCutout: "/founder/founder-cutout.webp",
-  founderCutout2: "/founder/founder-cutout-2.webp",
+  founder1: "/founder/founder-bem.webp",
+  founder2: "/founder/founder-ddm.webp",
+  founderCutout: "/founder/founder-bem.webp",
+  founderCutout2: "/founder/founder-ddm.webp",
   cvPath: "/cv/cv-rizwanda-keysha.pdf",
 } as const;
 

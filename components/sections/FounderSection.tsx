@@ -39,12 +39,12 @@ const FOUNDER_SLIDES = [
   {
     src: ASSETS.founderCutout,
     alt: "Rizwanda Keysha, BoD SGE FILKOM UB",
-    imgClass: "scale-[1.06] translate-y-[2%]",
+    imgClass: "",
   },
   {
     src: ASSETS.founderCutout2,
     alt: "Rizwanda Keysha, Wakadiv DDM PKKMB 2025",
-    imgClass: "scale-[1.0] translate-y-[1%]",
+    imgClass: "",
   },
 ];
 
