@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowUpRight,
   Briefcase,
   Globe,
   History,
@@ -14,16 +15,15 @@ import {
   VolumeX,
   X,
 } from "lucide-react";
+import { STUDIO } from "@/data/profile";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { buildQuickWhatsAppUrl } from "@/lib/whatsapp";
-import { ORB_SPRING, SATELLITE_SPRING } from "@/lib/motion";
+import { MOTION_EASE, ORB_SPRING } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const POS_STORAGE_KEY = "findesign_orb_pos";
 const HINT_STORAGE_KEY = "findesign_orb_hint_seen";
-
 const EDGE_MARGIN = 16;
-const RADIUS = 148;
 
 type OrbSide = "left" | "right";
 
@@ -122,9 +122,7 @@ export function FloatingNavOrb() {
 
   const orbSize = viewport.w < 640 ? 54 : 62;
   const orbX =
-    pos.side === "right"
-      ? viewport.w - orbSize - EDGE_MARGIN
-      : EDGE_MARGIN;
+    pos.side === "right" ? viewport.w - orbSize - EDGE_MARGIN : EDGE_MARGIN;
   const maxOrbY = Math.max(EDGE_MARGIN, viewport.h - orbSize - EDGE_MARGIN);
   const orbY = Math.min(
     maxOrbY,
@@ -165,14 +163,8 @@ export function FloatingNavOrb() {
       dragMovedRef.current = true;
       if (open) setOpen(false);
     }
-    const nextX = Math.min(
-      viewport.w - orbSize - 8,
-      Math.max(8, orbX + dx)
-    );
-    const nextY = Math.min(
-      viewport.h - orbSize - 8,
-      Math.max(8, orbY + dy)
-    );
+    const nextX = Math.min(viewport.w - orbSize - 8, Math.max(8, orbX + dx));
+    const nextY = Math.min(viewport.h - orbSize - 8, Math.max(8, orbY + dy));
     setDragOffset({ x: nextX, y: nextY });
   };
 
@@ -207,13 +199,12 @@ export function FloatingNavOrb() {
     setDragOffset(null);
   };
 
-  const satellites = [
+  const navLinks = [
     {
       id: "services",
       label: t.orb.items.services,
       icon: Briefcase,
       onClick: () => navigateToSection("layanan"),
-      href: undefined as string | undefined,
     },
     {
       id: "founder",
@@ -224,96 +215,151 @@ export function FloatingNavOrb() {
         setOpen(false);
         router.push("/founder");
       },
-      href: undefined as string | undefined,
     },
     {
       id: "experience",
       label: t.orb.items.experience,
       icon: History,
       onClick: () => navigateToSection("pengalaman"),
-      href: undefined as string | undefined,
     },
     {
       id: "order",
       label: t.orb.items.order,
       icon: Send,
       onClick: () => navigateToSection("pesan"),
-      href: undefined as string | undefined,
-    },
-    {
-      id: "wa",
-      label: t.orb.items.wa,
-      icon: MessageCircle,
-      onClick: () => {
-        playSound("primary");
-        setOpen(false);
-      },
-      href: buildQuickWhatsAppUrl(undefined, locale),
-    },
-    {
-      id: "lang",
-      label: locale === "id" ? "EN" : "ID",
-      icon: Globe,
-      onClick: () => {
-        toggleLocale();
-      },
-      href: undefined as string | undefined,
-    },
-    {
-      id: "sound",
-      label: soundEnabled ? "SFX On" : "SFX Off",
-      icon: soundEnabled ? Volume2 : VolumeX,
-      onClick: () => {
-        toggleSound();
-      },
-      href: undefined as string | undefined,
     },
   ];
-
-  // Compute safe arc angles depending on horizontal side & vertical space
-  const isNearTop = orbY < 165;
-  const isNearBottom = viewport.h - (orbY + orbSize) < 165;
-  const effectiveRadius = viewport.w < 430 ? 136 : RADIUS;
-
-  const getAngles = () => {
-    // Angles in degrees: 0 = right, 90 = down, 180 = left, 270 = up
-    if (pos.side === "right") {
-      if (isNearTop) return [92, 114, 136, 158, 180, 200, 220];
-      if (isNearBottom) return [166, 186, 206, 226, 246, 264, 282];
-      return [102, 126, 150, 174, 198, 222, 246];
-    } else {
-      if (isNearTop) return [88, 66, 44, 22, 0, -20, -40];
-      if (isNearBottom) return [14, -6, -26, -46, -66, -84, -102];
-      return [78, 54, 30, 6, -18, -42, -66];
-    }
-  };
-
-  const angles = getAngles();
 
   if (!mounted) return null;
 
   return (
     <>
-      {/* Backdrop fade when open */}
+      {/* Fullscreen dark overlay + clean navbar-style drawer panel */}
       <AnimatePresence>
         {open && (
-          <motion.div
-            key="orb-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => {
-              setOpen(false);
-              orbButtonRef.current?.focus();
-            }}
-            aria-hidden="true"
-            className="fixed inset-0 z-40 bg-ink/45 backdrop-blur-[2px]"
-          />
+          <>
+            <motion.div
+              key="orb-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              onClick={() => {
+                setOpen(false);
+                orbButtonRef.current?.focus();
+              }}
+              aria-hidden="true"
+              className="fixed inset-0 z-40 bg-[#080312]/80 backdrop-blur-lg"
+            />
+
+            <motion.nav
+              key="orb-panel"
+              aria-label={t.orb.label}
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 18, scale: 0.96 }}
+              transition={{ duration: 0.26, ease: MOTION_EASE }}
+              className="fixed inset-x-4 top-1/2 z-50 mx-auto max-w-sm -translate-y-1/2 overflow-hidden rounded-[26px] border border-white/15 bg-[#140A29]/95 p-5 text-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)]"
+            >
+              {/* Panel header */}
+              <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+                <span className="font-display text-lg font-bold tracking-tight text-white">
+                  {STUDIO.name}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    orbButtonRef.current?.focus();
+                  }}
+                  aria-label="Tutup menu"
+                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              {/* Navigation links */}
+              <div className="mt-3 space-y-1.5">
+                {navLinks.map((item, idx) => {
+                  const Icon = item.icon;
+                  return (
+                    <motion.button
+                      key={item.id}
+                      type="button"
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: idx * 0.035, duration: 0.2 }}
+                      onClick={item.onClick}
+                      className="flex min-h-[50px] w-full cursor-pointer items-center justify-between rounded-2xl px-4 text-left text-base font-medium text-white transition-colors hover:bg-white/10"
+                    >
+                      <span className="flex items-center gap-3">
+                        <Icon
+                          className="h-5 w-5 text-lilac"
+                          aria-hidden="true"
+                        />
+                        <span>{item.label}</span>
+                      </span>
+                      <ArrowUpRight
+                        className="h-4 w-4 text-white/40"
+                        aria-hidden="true"
+                      />
+                    </motion.button>
+                  );
+                })}
+              </div>
+
+              {/* WhatsApp primary button */}
+              <a
+                href={buildQuickWhatsAppUrl(undefined, locale)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => {
+                  playSound("primary");
+                  setOpen(false);
+                }}
+                className="mt-4 flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-violet px-5 text-sm font-semibold text-white shadow-[0_10px_28px_-10px_rgba(167,139,250,0.6)] transition-colors hover:bg-lilac hover:text-ink"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>{t.common.contact} (WhatsApp)</span>
+              </a>
+
+              {/* Bottom Controls: Language & Sound */}
+              <div className="mt-3.5 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-3.5">
+                <button
+                  type="button"
+                  onClick={() => toggleLocale()}
+                  className="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 text-sm font-medium text-white transition-colors hover:bg-white/12"
+                >
+                  <Globe className="h-4 w-4 text-lilac" aria-hidden="true" />
+                  <span>{locale === "id" ? "Bahasa: ID" : "Lang: EN"}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => toggleSound()}
+                  aria-pressed={soundEnabled}
+                  className={cn(
+                    "flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border px-3 text-sm font-medium transition-colors",
+                    soundEnabled
+                      ? "border-[#FACC15]/50 bg-[#FACC15]/15 text-[#FDE047]"
+                      : "border-white/15 bg-white/5 text-white/85 hover:bg-white/12"
+                  )}
+                >
+                  {soundEnabled ? (
+                    <Volume2 className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <VolumeX className="h-4 w-4" aria-hidden="true" />
+                  )}
+                  <span>{soundEnabled ? "SFX On" : "SFX Off"}</span>
+                </button>
+              </div>
+            </motion.nav>
+          </>
         )}
       </AnimatePresence>
 
-      {/* Fixed Orb Container */}
+      {/* Fixed Draggable Orb Trigger */}
       <div
         className="fixed z-50"
         style={{
@@ -327,96 +373,6 @@ export function FloatingNavOrb() {
             : "left 340ms cubic-bezier(0.22, 1, 0.36, 1), top 340ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
       >
-        {/* Satellite buttons */}
-        <AnimatePresence>
-          {open &&
-            satellites.map((item, idx) => {
-              const Icon = item.icon;
-              const rad = (angles[idx] * Math.PI) / 180;
-              const rawX = Math.cos(rad) * effectiveRadius;
-              const rawY = Math.sin(rad) * effectiveRadius;
-
-              // Clamp softly inside viewport so satellites never clip off-screen
-              const clampedX = Math.max(
-                -(orbX - 10),
-                Math.min(viewport.w - orbX - 66, rawX)
-              );
-              const clampedY = Math.max(
-                -(orbY - 12),
-                Math.min(viewport.h - orbY - 76, rawY)
-              );
-
-              const sharedClass =
-                "group flex h-14 w-14 flex-col items-center justify-center rounded-full border border-white/25 bg-plum text-white shadow-[0_14px_30px_-8px_rgba(22,10,43,0.65)] transition-colors hover:bg-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-select cursor-pointer";
-
-              return (
-                <motion.div
-                  key={item.id}
-                  style={{ willChange: "transform, opacity" }}
-                  initial={{ opacity: 0, x: 0, y: 0, scale: 0.45 }}
-                  animate={{
-                    opacity: 1,
-                    x: clampedX,
-                    y: clampedY,
-                    scale: 1,
-                    transition: {
-                      ...SATELLITE_SPRING,
-                      opacity: { duration: 0.18, delay: idx * 0.025 },
-                      delay: idx * 0.025,
-                    },
-                  }}
-                  exit={{
-                    opacity: 0,
-                    x: 0,
-                    y: 0,
-                    scale: 0.45,
-                    transition: {
-                      duration: 0.2,
-                      ease: [0.4, 0, 0.2, 1],
-                      delay: (satellites.length - 1 - idx) * 0.018,
-                    },
-                  }}
-                  className="absolute top-1.5 left-1.5 flex flex-col items-center"
-                >
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={item.onClick}
-                      aria-label={item.label}
-                      className={sharedClass}
-                    >
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={item.onClick}
-                      aria-label={item.label}
-                      className={sharedClass}
-                    >
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </button>
-                  )}
-                  <motion.span
-                    initial={{ opacity: 0, y: -4 }}
-                    animate={{
-                      opacity: 1,
-                      y: 0,
-                      transition: { duration: 0.15, delay: idx * 0.03 + 0.08 },
-                    }}
-                    exit={{ opacity: 0, transition: { duration: 0.08 } }}
-                    className="pointer-events-none mt-1.5 rounded-full bg-ink/90 px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap text-white shadow"
-                  >
-                    {item.label}
-                  </motion.span>
-                </motion.div>
-              );
-            })}
-        </AnimatePresence>
-
-        {/* Click me floating badge when closed */}
         <AnimatePresence>
           {!open && !isDragging && (
             <motion.span
@@ -433,7 +389,9 @@ export function FloatingNavOrb() {
               }}
               className={cn(
                 "pointer-events-none absolute top-1/2 -translate-y-1/2 rounded-full border border-[#FACC15]/60 bg-ink/90 px-3 py-1 text-[11px] font-semibold whitespace-nowrap text-[#FDE047] shadow-[0_0_16px_rgba(250,204,21,0.35)]",
-                pos.side === "right" ? "right-[calc(100%+10px)]" : "left-[calc(100%+10px)]"
+                pos.side === "right"
+                  ? "right-[calc(100%+10px)]"
+                  : "left-[calc(100%+10px)]"
               )}
             >
               {showHint ? t.orb.dragHint : "Click me"}
@@ -441,7 +399,6 @@ export function FloatingNavOrb() {
           )}
         </AnimatePresence>
 
-        {/* Main Orb Button */}
         <motion.button
           ref={orbButtonRef}
           type="button"
@@ -458,16 +415,11 @@ export function FloatingNavOrb() {
               setOpen((prev) => !prev);
             }
           }}
-          animate={{
-            scale: open ? 1.06 : isDragging ? 1.08 : 1,
-          }}
+          animate={{ scale: open ? 1.05 : isDragging ? 1.08 : 1 }}
           whileTap={{ scale: 0.94 }}
           transition={ORB_SPRING}
           style={{ touchAction: "none", width: orbSize, height: orbSize }}
-          className={cn(
-            "relative flex cursor-grab items-center justify-center rounded-full border-2 border-[#FACC15]/70 text-white shadow-[0_14px_34px_-10px_rgba(22,10,43,0.75),0_0_22px_rgba(250,204,21,0.32)] active:cursor-grabbing",
-            "bg-gradient-to-br from-violet via-plum to-ink"
-          )}
+          className="relative flex cursor-grab items-center justify-center rounded-full border-2 border-[#FACC15]/70 bg-gradient-to-br from-violet via-plum to-ink text-white shadow-[0_14px_34px_-10px_rgba(22,10,43,0.75),0_0_22px_rgba(250,204,21,0.32)] active:cursor-grabbing"
         >
           {!open && (
             <motion.span
@@ -478,7 +430,7 @@ export function FloatingNavOrb() {
             />
           )}
           <motion.span
-            animate={{ rotate: open ? 90 : 0, scale: open ? 0.92 : 1 }}
+            animate={{ rotate: open ? 90 : 0 }}
             transition={ORB_SPRING}
             className="flex items-center justify-center"
           >
