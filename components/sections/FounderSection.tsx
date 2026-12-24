@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -38,10 +38,43 @@ function VsCodeBadgeIcon() {
   );
 }
 
+const FOUNDER_SLIDES = [
+  {
+    src: ASSETS.founderCutout,
+    alt: "Rizwanda Keysha, BoD SGE FILKOM UB",
+    cutout: true,
+  },
+  {
+    src: ASSETS.founderCutout2,
+    alt: "Rizwanda Keysha, Wakadiv DDM PKKMB 2025",
+    cutout: true,
+  },
+  {
+    src: ASSETS.founderBlazer,
+    alt: "Rizwanda Keysha, Blazer PTI FILKOM UB",
+    cutout: false,
+  },
+  {
+    src: ASSETS.founderCamera,
+    alt: "Rizwanda Keysha sedang mengambil video",
+    cutout: false,
+  },
+];
+
 export function FounderSection() {
   const { locale, t, playSound } = usePortfolio();
   const [photoHovered, setPhotoHovered] = useState(false);
+  const [slideIdx, setSlideIdx] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % FOUNDER_SLIDES.length);
+    }, 3400);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const currentSlide = FOUNDER_SLIDES[slideIdx];
   const backTextRef = useRef<HTMLDivElement>(null);
   const cutoutRef = useRef<HTMLDivElement>(null);
   const figmaRef = useRef<HTMLDivElement>(null);
@@ -273,14 +306,39 @@ export function FounderSection() {
             }}
             className="relative z-20 mx-auto h-[340px] w-[200px] cursor-pointer sm:h-[420px] sm:w-[250px] md:h-[450px] md:w-[270px]"
           >
-            <Image
-              src={ASSETS.founderCutout}
-              alt={STUDIO.founderName}
-              fill
-              priority
-              sizes="(max-width: 640px) 200px, 270px"
-              className="object-contain object-bottom"
-            />
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentSlide.src}
+                initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 1.03, y: -6 }}
+                transition={{ duration: 0.45, ease: MOTION_EASE }}
+                className="relative h-full w-full"
+              >
+                {currentSlide.cutout ? (
+                  <Image
+                    src={currentSlide.src}
+                    alt={currentSlide.alt}
+                    fill
+                    priority
+                    sizes="(max-width: 640px) 200px, 270px"
+                    className="object-contain object-bottom"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center pb-8">
+                    <div className="relative h-[82%] w-full overflow-hidden rounded-[22px] border-2 border-white/25 bg-plum shadow-[0_22px_50px_-16px_rgba(0,0,0,0.8)]">
+                      <Image
+                        src={currentSlide.src}
+                        alt={currentSlide.alt}
+                        fill
+                        sizes="(max-width: 640px) 220px, 280px"
+                        className="object-cover object-top"
+                      />
+                    </div>
+                  </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
 
             {/* Animated bio popup card when hovering/tapping founder photo */}
             <AnimatePresence>
@@ -318,6 +376,29 @@ export function FounderSection() {
             <p className="mt-0.5 text-xs font-medium text-lilac sm:text-sm">
               {STUDIO.founderRole[locale]}
             </p>
+
+            {/* Manual photo selector dots */}
+            <div className="mt-3 flex items-center justify-center gap-2">
+              {FOUNDER_SLIDES.map((s, idx) => {
+                const active = idx === slideIdx;
+                return (
+                  <button
+                    key={s.src}
+                    type="button"
+                    aria-label={`Foto founder ${idx + 1}`}
+                    onClick={() => {
+                      playSound("service");
+                      setSlideIdx(idx);
+                    }}
+                    className={
+                      active
+                        ? "h-2 w-6 cursor-pointer rounded-full bg-lilac transition-all duration-200"
+                        : "h-2 w-2 cursor-pointer rounded-full bg-white/35 transition-all duration-200 hover:bg-white/70"
+                    }
+                  />
+                );
+              })}
+            </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
               <CvPreviewButton variant="light" />
