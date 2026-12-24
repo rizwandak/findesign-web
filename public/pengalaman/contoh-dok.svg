@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E1065"/>
+      <stop offset="100%" stop-color="#160A2B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="28" fill="url(#bg)"/>
+  <rect x="36" y="36" width="728" height="428" rx="18" stroke="#C4B5FD" stroke-opacity="0.28" stroke-dasharray="10 8" stroke-width="2"/>
+  <circle cx="290" cy="215" r="42" fill="#6D28D9" fill-opacity="0.45"/>
+  <path d="M180 350 L310 225 L410 310 L515 200 L620 350 Z" fill="#C4B5FD" fill-opacity="0.28"/>
+  <text x="400" y="405" text-anchor="middle" fill="#E9D5FF" font-family="sans-serif" font-size="24" font-weight="600">Contoh slot foto dokumentasi kegiatan</text>
+  <text x="400" y="438" text-anchor="middle" fill="#C4B5FD" fill-opacity="0.75" font-family="sans-serif" font-size="16">Ganti dengan foto asli di public/pengalaman/</text>
+</svg>

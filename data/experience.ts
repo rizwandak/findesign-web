@@ -3,6 +3,7 @@ import type { LocalizedText } from "./profile";
 export interface ExperienceMedia {
   src: string;
   alt: LocalizedText;
+  sample?: boolean;
 }
 
 export interface ExperienceItem {
@@ -44,6 +45,26 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
         "Coordinate across ministries to keep execution aligned.",
       ],
     },
+    docs: [
+      {
+        src: "/pengalaman/contoh-dok.svg",
+        alt: {
+          id: "Contoh slot foto dokumentasi kegiatan BEM FILKOM UB",
+          en: "Sample slot for BEM FILKOM UB event documentation photo",
+        },
+        sample: true,
+      },
+    ],
+    certificates: [
+      {
+        src: "/pengalaman/contoh-sertifikat.svg",
+        alt: {
+          id: "Contoh slot sertifikat pengalaman BEM FILKOM UB",
+          en: "Sample slot for BEM FILKOM UB experience certificate",
+        },
+        sample: true,
+      },
+    ],
     tag: { id: "Kepemimpinan", en: "Leadership" },
   },
   {

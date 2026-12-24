@@ -232,7 +232,7 @@ export function HeroSection() {
 
         {/* Center Hero Headline */}
         <div className="mx-auto mt-14 max-w-3xl text-center sm:mt-20">
-          <h1 className="font-display text-[clamp(2.35rem,6vw,4rem)] leading-[1.08] font-bold tracking-[-0.03em] text-white">
+          <h1 className="heading-glow font-display text-[clamp(2.35rem,6vw,4rem)] leading-[1.08] font-bold tracking-[-0.03em] text-white">
             {t.hero.titleLine1}{" "}
             <span className="relative inline-block border-2 border-select px-2.5 py-0.5 text-lilac">
               {/* Figma corner handles */}

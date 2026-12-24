@@ -19,10 +19,10 @@ function MarqueeGroup({
       {items.map((skill, idx) => (
         <div
           key={`${prefix}-${skill.id}-${idx}`}
-          className="inline-flex min-h-[54px] shrink-0 items-center gap-3 rounded-full border border-ink/10 bg-white px-5 shadow-[0_8px_20px_-16px_rgba(22,10,43,0.45)] transition-colors hover:border-violet/45"
+          className="inline-flex min-h-[54px] shrink-0 items-center gap-3 rounded-full border border-white/15 bg-[#1B0D36]/90 px-5 shadow-[0_10px_24px_-16px_rgba(0,0,0,0.65)] transition-colors hover:border-lilac/60"
         >
           <TechLogo id={skill.id} className="h-5 w-5 shrink-0" />
-          <span className="font-display text-sm font-bold whitespace-nowrap text-ink sm:text-base">
+          <span className="font-display text-sm font-bold whitespace-nowrap text-white sm:text-base">
             {skill.name}
           </span>
         </div>
@@ -64,12 +64,12 @@ export function SkillsMarquee() {
   return (
     <section
       id="skill"
-      className="overflow-hidden border-b border-ink/8 bg-mist/60 py-14 sm:py-16"
+      className="bg-elegant-dark overflow-hidden border-b border-white/10 py-14 text-white sm:py-16"
     >
       <Container>
         <ScrollReveal className="mb-8 text-center">
-          <p className="text-sm font-medium text-violet">{t.skills.eyebrow}</p>
-          <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          <p className="text-sm font-medium text-lilac">{t.skills.eyebrow}</p>
+          <h2 className="heading-glow mt-1 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
             {t.skills.heading}
           </h2>
         </ScrollReveal>
@@ -78,11 +78,11 @@ export function SkillsMarquee() {
       <div className="marquee-wrapper relative space-y-3.5 overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#f8f6ff] to-transparent sm:w-28"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#0D061B] to-transparent sm:w-28"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#f8f6ff] to-transparent sm:w-28"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#0D061B] to-transparent sm:w-28"
         />
 
         {/* Top row moves RIGHT */}

@@ -27,15 +27,15 @@
 }
 
 html {
-  background-color: var(--white);
-  color: var(--ink);
-  color-scheme: light;
+  background-color: #0B0516;
+  color: #F5F3FF;
+  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--white);
-  color: var(--ink);
+  background-color: #0B0516;
+  color: #F5F3FF;
   font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -72,10 +72,46 @@ h1, h2, h3, h4, .font-display {
   background-position: 0 0, -1px -1px, -1px -1px;
 }
 
-/* Dotted canvas pattern for light sections (22px spacing) */
+/* Elegant subtle architectural grid + diagonal shimmer pattern for dark sections */
+.bg-elegant-dark {
+  background-color: #0D061B;
+  background-image:
+    radial-gradient(60% 45% at 50% 0%, rgba(109, 40, 217, 0.16) 0%, transparent 65%),
+    linear-gradient(to right, rgba(196, 181, 253, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 181, 253, 0.045) 1px, transparent 1px),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.014) 0px,
+      rgba(255, 255, 255, 0.014) 1px,
+      transparent 1px,
+      transparent 36px
+    );
+  background-size: 100% 100%, 72px 72px, 72px 72px, auto;
+}
+
+.bg-elegant-alt {
+  background-color: #120826;
+  background-image:
+    radial-gradient(55% 50% at 80% 50%, rgba(109, 40, 217, 0.14) 0%, transparent 70%),
+    linear-gradient(to right, rgba(196, 181, 253, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 181, 253, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 88px 88px, 88px 88px;
+}
+
+/* Luminous soft drop shadow for standout bold headings */
+.heading-glow {
+  text-shadow:
+    0 0 28px rgba(196, 181, 253, 0.34),
+    0 2px 14px rgba(109, 40, 217, 0.42);
+}
+
+/* Keep .bg-dot-grid mapped to elegant dark pattern so subpages match seamlessly */
 .bg-dot-grid {
-  background-image: radial-gradient(rgba(22, 10, 43, 0.11) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-color: #0D061B;
+  background-image:
+    linear-gradient(to right, rgba(196, 181, 253, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 181, 253, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
 /* Liquid glass utility — ONLY for hero chips and hero result cards */
@@ -195,8 +231,8 @@ h1, h2, h3, h4, .font-display {
 
 /* Selection */
 ::selection {
-  background-color: rgba(109, 40, 217, 0.22);
-  color: var(--ink);
+  background-color: rgba(196, 181, 253, 0.32);
+  color: #FFFFFF;
 }
 
 /* Custom scrollbar */
@@ -205,14 +241,14 @@ h1, h2, h3, h4, .font-display {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--mist);
+  background: #0B0516;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(109, 40, 217, 0.35);
+  background: rgba(196, 181, 253, 0.3);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(109, 40, 217, 0.6);
+  background: rgba(196, 181, 253, 0.55);
 }
 
 /* Terminal cursor blink (kept for stage 2 /founder) */

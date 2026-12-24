@@ -66,31 +66,42 @@ export function CustomCursor() {
   if (!enabled || !visible || isNativeText) return null;
 
   return (
-    <motion.div
-      aria-hidden="true"
-      style={{ x: smoothX, y: smoothY }}
-      className="pointer-events-none fixed top-0 left-0 z-[100] -translate-x-1 -translate-y-1"
-    >
-      <motion.svg
-        animate={{ scale: isInteractive ? 1.25 : 1 }}
-        transition={{ duration: 0.14 }}
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        className="drop-shadow-[0_2px_6px_rgba(22,10,43,0.45)]"
+    <>
+      {/* Ambient glowing cursor spotlight */}
+      <motion.div
+        aria-hidden="true"
+        style={{ x: smoothX, y: smoothY }}
+        className="pointer-events-none fixed top-0 left-0 z-[5] -translate-x-1/2 -translate-y-1/2"
       >
-        <path
-          d="M4 3L19 10.5L12.2 12.6L9.5 19.5L4 3Z"
-          fill="#6D28D9"
-          stroke="#FFFFFF"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-      </motion.svg>
-      <span className="ml-4 -mt-1 inline-block rounded-full bg-violet px-2.5 py-0.5 text-[11px] font-medium text-white shadow">
-        {locale === "id" ? "Kamu" : "You"}
-      </span>
-    </motion.div>
+        <div className="h-[340px] w-[340px] rounded-full bg-[radial-gradient(circle,rgba(167,139,250,0.22)_0%,rgba(109,40,217,0.1)_40%,transparent_72%)] blur-2xl" />
+      </motion.div>
+
+      <motion.div
+        aria-hidden="true"
+        style={{ x: smoothX, y: smoothY }}
+        className="pointer-events-none fixed top-0 left-0 z-[100] -translate-x-1 -translate-y-1"
+      >
+        <motion.svg
+          animate={{ scale: isInteractive ? 1.25 : 1 }}
+          transition={{ duration: 0.14 }}
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          className="drop-shadow-[0_0_10px_rgba(196,181,253,0.75)]"
+        >
+          <path
+            d="M4 3L19 10.5L12.2 12.6L9.5 19.5L4 3Z"
+            fill="#6D28D9"
+            stroke="#FFFFFF"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+        </motion.svg>
+        <span className="ml-4 -mt-1 inline-block rounded-full bg-violet px-2.5 py-0.5 text-[11px] font-medium text-white shadow-[0_0_14px_rgba(196,181,253,0.45)]">
+          {locale === "id" ? "Kamu" : "You"}
+        </span>
+      </motion.div>
+    </>
   );
 }

@@ -5,9 +5,9 @@ import { motion, useScroll, useSpring } from "framer-motion";
 
 const SECTIONS = [
   { id: "layanan", label: "Hero" },
-  { id: "bukti", label: "Bukti" },
   { id: "founder", label: "Founder" },
   { id: "pengalaman", label: "Riwayat" },
+  { id: "bukti", label: "Bukti" },
   { id: "skill", label: "Skill" },
   { id: "cara-pesan", label: "Alur" },
   { id: "pesan", label: "Pesan" },
@@ -76,15 +76,15 @@ export function ScrollProgress() {
           {percent}%
         </span>
 
-        <div className="relative flex h-44 w-7 flex-col items-center justify-between rounded-full border border-ink/10 bg-white/80 py-2.5 shadow-sm backdrop-blur-sm">
+        <div className="relative flex h-44 w-7 flex-col items-center justify-between rounded-full border border-white/15 bg-[#160A2B]/80 py-2.5 shadow-lg backdrop-blur-md">
           {/* Ruler rail */}
           <div
             aria-hidden="true"
-            className="absolute top-2.5 bottom-2.5 left-1/2 w-[2px] -translate-x-1/2 rounded-full bg-lilac/40"
+            className="absolute top-2.5 bottom-2.5 left-1/2 w-[2px] -translate-x-1/2 rounded-full bg-white/15"
           >
             <motion.div
               style={{ scaleY: smoothProgress, transformOrigin: "50% 0%" }}
-              className="h-full w-full rounded-full bg-gradient-to-b from-select via-violet to-plum"
+              className="h-full w-full rounded-full bg-gradient-to-b from-select via-lilac to-violet"
             />
           </div>
 
@@ -102,8 +102,8 @@ export function ScrollProgress() {
                 <span
                   className={
                     isActive
-                      ? "h-2.5 w-2.5 rounded-full bg-select ring-2 ring-violet transition-transform scale-110"
-                      : "h-1.5 w-1.5 rounded-full bg-slate/45 transition-transform group-hover:scale-125 group-hover:bg-violet"
+                      ? "scale-110 h-2.5 w-2.5 rounded-full bg-select ring-2 ring-lilac/60 transition-transform"
+                      : "h-1.5 w-1.5 rounded-full bg-white/40 transition-transform group-hover:scale-125 group-hover:bg-lilac"
                   }
                 />
                 <span className="pointer-events-none absolute left-5 rounded-full bg-ink px-2 py-0.5 text-[10px] font-medium whitespace-nowrap text-white opacity-0 shadow transition-opacity group-hover:opacity-100">
