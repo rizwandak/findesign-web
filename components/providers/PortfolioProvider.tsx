@@ -35,7 +35,7 @@ const SOUND_STORAGE_KEY = "findesign_sound_enabled";
 
 export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("id");
-  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(true);
   const [selectedServiceSlug, setSelectedServiceSlug] = useState<string | null>(
     null
   );
@@ -66,6 +66,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!soundEnabled) return;
     const onGlobalClick = (e: MouseEvent) => {
+      unlockAudio();
       const target = e.target as HTMLElement | null;
       if (!target) return;
       if (target.closest("[data-sound-custom='true']")) return;

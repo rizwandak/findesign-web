@@ -6,23 +6,19 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   Briefcase,
-  Globe,
   History,
   MessageCircle,
   Send,
   User,
-  Volume2,
-  VolumeX,
   X,
 } from "lucide-react";
 import { STUDIO } from "@/data/profile";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
+import { LanguageToggle } from "@/components/interactive/LanguageToggle";
 import { buildQuickWhatsAppUrl } from "@/lib/whatsapp";
 import { MOTION_EASE, ORB_SPRING } from "@/lib/motion";
-import { cn } from "@/lib/utils";
 
 const POS_STORAGE_KEY = "findesign_orb_pos";
-const HINT_STORAGE_KEY = "findesign_orb_hint_seen";
 const EDGE_MARGIN = 16;
 
 type OrbSide = "left" | "right";
@@ -46,8 +42,7 @@ function FourPointStar({ className }: { className?: string }) {
 }
 
 export function FloatingNavOrb() {
-  const { locale, t, toggleLocale, soundEnabled, toggleSound, playSound } =
-    usePortfolio();
+  const { locale, t, playSound } = usePortfolio();
   const pathname = usePathname();
   const router = useRouter();
 
@@ -55,7 +50,6 @@ export function FloatingNavOrb() {
   const [open, setOpen] = useState(false);
   const [viewport, setViewport] = useState({ w: 1200, h: 800 });
   const [pos, setPos] = useState<OrbPosition>({ side: "right", yRatio: 0.84 });
-  const [showHint, setShowHint] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
   const orbButtonRef = useRef<HTMLButtonElement>(null);
@@ -87,9 +81,6 @@ export function FloatingNavOrb() {
           });
         }
       }
-      if (!window.localStorage.getItem(HINT_STORAGE_KEY)) {
-        setShowHint(true);
-      }
     } catch {
       // ignore storage errors
     }
@@ -108,17 +99,6 @@ export function FloatingNavOrb() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
-
-  const dismissHint = () => {
-    if (showHint) {
-      setShowHint(false);
-      try {
-        window.localStorage.setItem(HINT_STORAGE_KEY, "1");
-      } catch {
-        // ignore
-      }
-    }
-  };
 
   const orbSize = viewport.w < 640 ? 54 : 62;
   const orbX =
@@ -147,7 +127,6 @@ export function FloatingNavOrb() {
 
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (e.button !== 0) return;
-    dismissHint();
     dragMovedRef.current = false;
     dragStartRef.current = { x: e.clientX, y: e.clientY };
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -234,10 +213,10 @@ export function FloatingNavOrb() {
 
   return (
     <>
-      {/* Fullscreen dark overlay + clean navbar-style drawer panel */}
       <AnimatePresence>
         {open && (
           <>
+            {/* Dark backdrop 75% opacity */}
             <motion.div
               key="orb-backdrop"
               initial={{ opacity: 0 }}
@@ -250,13 +229,14 @@ export function FloatingNavOrb() {
               }}
               aria-hidden="true"
               style={{
-                backgroundColor: "rgba(8, 3, 18, 0.86)",
-                backdropFilter: "blur(14px)",
-                WebkitBackdropFilter: "blur(14px)",
+                backgroundColor: "rgba(8, 3, 18, 0.75)",
+                backdropFilter: "blur(8px)",
+                WebkitBackdropFilter: "blur(8px)",
               }}
               className="fixed inset-0 z-[75]"
             />
 
+            {/* Liquid glass panel 80% opacity */}
             <motion.nav
               key="orb-panel"
               aria-label={t.orb.label}
@@ -265,17 +245,21 @@ export function FloatingNavOrb() {
               exit={{ opacity: 0, scale: 0.94 }}
               transition={{ duration: 0.22, ease: MOTION_EASE }}
               style={{
-                backgroundColor: "#160A2B",
+                backgroundColor: "rgba(22, 10, 43, 0.80)",
+                backdropFilter: "blur(24px) saturate(155%)",
+                WebkitBackdropFilter: "blur(24px) saturate(155%)",
+                boxShadow:
+                  "inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 30px 90px -10px rgba(0, 0, 0, 0.85)",
                 width: "min(360px, calc(100vw - 32px))",
                 left: "50%",
                 top: "50%",
                 x: "-50%",
                 y: "-50%",
               }}
-              className="fixed z-[80] overflow-hidden rounded-[26px] border border-white/20 p-5 text-white shadow-[0_30px_90px_-10px_rgba(0,0,0,0.95)]"
+              className="fixed z-[80] overflow-hidden rounded-[26px] border border-white/25 p-5 text-white"
             >
-              {/* Panel header */}
-              <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+              {/* Header */}
+              <div className="flex items-center justify-between border-b border-white/15 pb-3.5">
                 <span className="font-display text-lg font-bold tracking-tight text-white">
                   {STUDIO.name}
                 </span>
@@ -314,7 +298,7 @@ export function FloatingNavOrb() {
                         <span>{item.label}</span>
                       </span>
                       <ArrowUpRight
-                        className="h-4 w-4 text-white/40"
+                        className="h-4 w-4 text-white/45"
                         aria-hidden="true"
                       />
                     </motion.button>
@@ -337,42 +321,16 @@ export function FloatingNavOrb() {
                 <span>{t.common.contact} (WhatsApp)</span>
               </a>
 
-              {/* Bottom Controls: Language & Sound */}
-              <div className="mt-3.5 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-3.5">
-                <button
-                  type="button"
-                  onClick={() => toggleLocale()}
-                  className="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 text-sm font-medium text-white transition-colors hover:bg-white/12"
-                >
-                  <Globe className="h-4 w-4 text-lilac" aria-hidden="true" />
-                  <span>{locale === "id" ? "Bahasa: ID" : "Lang: EN"}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => toggleSound()}
-                  aria-pressed={soundEnabled}
-                  className={cn(
-                    "flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border px-3 text-sm font-medium transition-colors",
-                    soundEnabled
-                      ? "border-[#FACC15]/50 bg-[#FACC15]/15 text-[#FDE047]"
-                      : "border-white/15 bg-white/5 text-white/85 hover:bg-white/12"
-                  )}
-                >
-                  {soundEnabled ? (
-                    <Volume2 className="h-4 w-4" aria-hidden="true" />
-                  ) : (
-                    <VolumeX className="h-4 w-4" aria-hidden="true" />
-                  )}
-                  <span>{soundEnabled ? "SFX On" : "SFX Off"}</span>
-                </button>
+              {/* Clean ID | EN Language Toggle */}
+              <div className="mt-4 flex justify-center border-t border-white/15 pt-4">
+                <LanguageToggle tone="glass" />
               </div>
             </motion.nav>
           </>
         )}
       </AnimatePresence>
 
-      {/* Fixed Draggable Orb Trigger */}
+      {/* Fixed Draggable Orb Trigger (outline pulse ring only, no "Click me" text) */}
       <div
         className="fixed z-[85]"
         style={{
@@ -386,32 +344,6 @@ export function FloatingNavOrb() {
             : "left 340ms cubic-bezier(0.22, 1, 0.36, 1), top 340ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
       >
-        <AnimatePresence>
-          {!open && !isDragging && (
-            <motion.span
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-                y: [0, -3, 0],
-              }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{
-                y: { duration: 1.8, repeat: Infinity, ease: "easeInOut" },
-                opacity: { duration: 0.2 },
-              }}
-              className={cn(
-                "pointer-events-none absolute top-1/2 -translate-y-1/2 rounded-full border border-[#FACC15]/60 bg-ink/90 px-3 py-1 text-[11px] font-semibold whitespace-nowrap text-[#FDE047] shadow-[0_0_16px_rgba(250,204,21,0.35)]",
-                pos.side === "right"
-                  ? "right-[calc(100%+10px)]"
-                  : "left-[calc(100%+10px)]"
-              )}
-            >
-              {showHint ? t.orb.dragHint : "Click me"}
-            </motion.span>
-          )}
-        </AnimatePresence>
-
         <motion.button
           ref={orbButtonRef}
           type="button"
@@ -423,7 +355,6 @@ export function FloatingNavOrb() {
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              dismissHint();
               playSound("primary");
               setOpen((prev) => !prev);
             }
@@ -437,9 +368,9 @@ export function FloatingNavOrb() {
           {!open && (
             <motion.span
               aria-hidden="true"
-              animate={{ scale: [1, 1.38], opacity: [0.55, 0] }}
+              animate={{ scale: [1, 1.4], opacity: [0.6, 0] }}
               transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
-              className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#FACC15]/70"
+              className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#FACC15]/75"
             />
           )}
           <motion.span

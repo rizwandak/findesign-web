@@ -103,16 +103,12 @@ export function FounderSection() {
             {/* Founder Copy */}
             <div>
               <p className="text-sm font-medium text-lilac">
-                {t.founder.eyebrow}
-              </p>
-              <h2 className="heading-glow mt-1 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 {t.founder.heading}
-              </h2>
-
-              <h3 className="mt-6 font-display text-2xl font-bold text-white">
+              </p>
+              <h2 className="heading-glow mt-1.5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 {STUDIO.founderName}
-              </h3>
-              <p className="mt-1 text-base font-medium text-lilac">
+              </h2>
+              <p className="mt-1.5 text-base font-medium text-lilac">
                 {STUDIO.founderRole[locale]}
               </p>
               <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-white/75">

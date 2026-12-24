@@ -7,8 +7,6 @@ import {
   ArrowRight,
   MessageCircle,
   Search,
-  Volume2,
-  VolumeX,
   X,
 } from "lucide-react";
 import { ASSETS, STUDIO } from "@/data/profile";
@@ -27,7 +25,7 @@ import { REVEAL_TRANSITION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 export function HeroSection() {
-  const { locale, t, soundEnabled, toggleSound, playSound } = usePortfolio();
+  const { locale, t, playSound } = usePortfolio();
   const [query, setQuery] = useState("");
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
   const [highlightIndex, setHighlightIndex] = useState(-1);
@@ -197,21 +195,6 @@ export function HeroSection() {
 
           <div className="hidden items-center gap-2 sm:flex">
             <LanguageToggle tone="glass" />
-
-            <button
-              type="button"
-              onClick={toggleSound}
-              aria-pressed={soundEnabled}
-              aria-label={soundEnabled ? t.common.soundOn : t.common.soundOff}
-              title={soundEnabled ? t.common.soundOn : t.common.soundOff}
-              className="liquid-glass inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-white transition-colors hover:bg-white/25"
-            >
-              {soundEnabled ? (
-                <Volume2 className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <VolumeX className="h-4 w-4 opacity-80" aria-hidden="true" />
-              )}
-            </button>
 
             <a
               href={buildQuickWhatsAppUrl(undefined, locale)}
