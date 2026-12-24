@@ -6,8 +6,8 @@ export interface LocalizedText {
 }
 
 export const SOCIAL_LINKS = {
-  whatsappNumber: "6285156563724",
-  whatsapp: "https://wa.me/6285156563724",
+  whatsappNumber: "6185174394713",
+  whatsapp: "https://wa.me/6185174394713",
   instagram: "https://instagram.com/findesign.studios",
   linkedin: "https://linkedin.com/in/rizwandakeysha",
   github: "https://github.com/rizwandakeysha",

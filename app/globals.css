@@ -132,7 +132,7 @@ h1, h2, h3, h4, .font-display {
 /* Skills marquee (dual opposite tracks) */
 @keyframes fd-marquee-left {
   0% {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0%, 0, 0);
   }
   100% {
     transform: translate3d(-50%, 0, 0);
@@ -144,28 +144,26 @@ h1, h2, h3, h4, .font-display {
     transform: translate3d(-50%, 0, 0);
   }
   100% {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0%, 0, 0);
   }
 }
 
-.animate-marquee-left {
-  display: flex;
+.fd-track-left {
   width: max-content;
   will-change: transform;
-  animation: fd-marquee-left 28s linear infinite;
+  animation: fd-marquee-left 26s linear infinite;
 }
 
-.animate-marquee-right {
-  display: flex;
+.fd-track-right {
   width: max-content;
   will-change: transform;
-  animation: fd-marquee-right 32s linear infinite;
+  animation: fd-marquee-right 30s linear infinite;
 }
 
-.marquee-wrapper:hover .animate-marquee-left,
-.marquee-wrapper:hover .animate-marquee-right,
-.marquee-wrapper:focus-within .animate-marquee-left,
-.marquee-wrapper:focus-within .animate-marquee-right {
+.marquee-wrapper:hover .fd-track-left,
+.marquee-wrapper:hover .fd-track-right,
+.marquee-wrapper:focus-within .fd-track-left,
+.marquee-wrapper:focus-within .fd-track-right {
   animation-play-state: paused;
 }
 
@@ -231,9 +229,9 @@ h1, h2, h3, h4, .font-display {
   html {
     scroll-behavior: auto;
   }
-  .animate-marquee-left,
-  .animate-marquee-right {
-    animation: none;
+  .fd-track-left,
+  .fd-track-right {
+    animation-duration: 90s;
   }
   .btn-ripple-circle {
     display: none;

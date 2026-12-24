@@ -7,6 +7,30 @@ import { Container } from "@/components/ui/Container";
 import { TechLogo } from "@/components/ui/TechLogo";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
+function MarqueeGroup({
+  items,
+  prefix,
+}: {
+  items: typeof SKILL_ITEMS;
+  prefix: string;
+}) {
+  return (
+    <div className="flex shrink-0 items-center gap-4 pr-4">
+      {items.map((skill, idx) => (
+        <div
+          key={`${prefix}-${skill.id}-${idx}`}
+          className="inline-flex min-h-[54px] shrink-0 items-center gap-3 rounded-full border border-ink/10 bg-white px-5 shadow-[0_8px_20px_-16px_rgba(22,10,43,0.45)] transition-colors hover:border-violet/45"
+        >
+          <TechLogo id={skill.id} className="h-5 w-5 shrink-0" />
+          <span className="font-display text-sm font-bold whitespace-nowrap text-ink sm:text-base">
+            {skill.name}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function MarqueeRow({
   items,
   direction,
@@ -14,28 +38,19 @@ function MarqueeRow({
   items: typeof SKILL_ITEMS;
   direction: "left" | "right";
 }) {
-  const track = [...items, ...items, ...items, ...items];
+  const repeated = [...items, ...items];
 
   return (
-    <div className="w-full overflow-hidden">
+    <div className="flex w-full overflow-hidden">
       <div
         className={
           direction === "right"
-            ? "animate-marquee-right gap-4 py-1.5"
-            : "animate-marquee-left gap-4 py-1.5"
+            ? "fd-track-right flex flex-nowrap py-1.5"
+            : "fd-track-left flex flex-nowrap py-1.5"
         }
       >
-        {track.map((skill, idx) => (
-          <div
-            key={`${skill.id}-${direction}-${idx}`}
-            className="inline-flex min-h-[54px] shrink-0 items-center gap-3 rounded-full border border-ink/10 bg-white px-5 shadow-[0_8px_20px_-16px_rgba(22,10,43,0.45)] transition-colors hover:border-violet/45"
-          >
-            <TechLogo id={skill.id} className="h-5 w-5 shrink-0" />
-            <span className="font-display text-sm font-bold whitespace-nowrap text-ink sm:text-base">
-              {skill.name}
-            </span>
-          </div>
-        ))}
+        <MarqueeGroup items={repeated} prefix={`${direction}-a`} />
+        <MarqueeGroup items={repeated} prefix={`${direction}-b`} />
       </div>
     </div>
   );
