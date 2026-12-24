@@ -38,23 +38,23 @@ export function ExperienceDetailModal({
     };
   }, [entry, onClose]);
 
+  const docs = entry?.item.docs ?? [];
+  const certs = entry?.item.certificates ?? [];
+
   return (
     <AnimatePresence>
       {entry && (
         <>
+          {/* Single lightweight backdrop (no double blur with dialog) */}
           <motion.div
             key="exp-modal-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: 0.16 }}
             onClick={onClose}
             aria-hidden="true"
-            style={{
-              backgroundColor: "rgba(8, 3, 18, 0.78)",
-              backdropFilter: "blur(8px)",
-              WebkitBackdropFilter: "blur(8px)",
-            }}
+            style={{ backgroundColor: "rgba(8, 3, 18, 0.8)" }}
             className="fixed inset-0 z-[90]"
           />
 
@@ -62,14 +62,12 @@ export function ExperienceDetailModal({
             key="exp-modal-dialog"
             role="dialog"
             aria-modal="true"
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.22, ease: MOTION_EASE }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.2, ease: MOTION_EASE }}
             style={{
-              backgroundColor: "rgba(22, 10, 43, 0.92)",
-              backdropFilter: "blur(20px)",
-              WebkitBackdropFilter: "blur(20px)",
+              backgroundColor: "#160A2B",
               width: "min(680px, calc(100vw - 24px))",
               maxHeight: "86vh",
               left: "50%",
@@ -77,7 +75,7 @@ export function ExperienceDetailModal({
               x: "-50%",
               y: "-50%",
             }}
-            className="fixed z-[95] flex flex-col overflow-hidden rounded-[24px] border border-white/20 text-white shadow-[0_32px_90px_-14px_rgba(0,0,0,0.9)]"
+            className="fixed z-[95] flex flex-col overflow-hidden rounded-[24px] border border-white/20 text-white shadow-[0_28px_80px_-14px_rgba(0,0,0,0.9)]"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-3 border-b border-white/15 px-5 py-4">
@@ -130,7 +128,7 @@ export function ExperienceDetailModal({
             {/* Body */}
             <div className="space-y-5 overflow-y-auto px-5 py-5">
               <div>
-                <p className="text-xs font-semibold text-lilac uppercase tracking-wide">
+                <p className="text-xs font-semibold tracking-wide text-lilac uppercase">
                   {entry.kind === "work"
                     ? locale === "id"
                       ? "Kontribusi"
@@ -152,55 +150,72 @@ export function ExperienceDetailModal({
                 </ul>
               </div>
 
-              {entry.kind === "work" &&
-                ((entry.item.docs && entry.item.docs.length > 0) ||
-                  (entry.item.certificates &&
-                    entry.item.certificates.length > 0)) && (
-                  <div className="space-y-4 border-t border-white/10 pt-4">
-                    {entry.item.docs && entry.item.docs.length > 0 && (
-                      <div>
-                        <p className="mb-2.5 text-xs font-semibold text-lilac">
-                          {locale === "id" ? "Dokumentasi" : "Documentation"} (
-                          {entry.item.docs.length})
-                        </p>
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                          {entry.item.docs.map((doc, idx) => (
-                            <AssetImage
-                              key={idx}
-                              src={doc.src}
-                              alt={doc.alt[locale]}
-                              aspectClass="aspect-[16/10]"
-                              sizes="320px"
-                              className="border border-white/15 bg-[#1B0D36]"
-                            />
-                          ))}
-                        </div>
-                      </div>
+              {/* Documentation & Certificate Preview Slots (always shown as clean sample slots) */}
+              <div className="space-y-4 border-t border-white/10 pt-4">
+                <div>
+                  <p className="mb-2.5 text-xs font-semibold text-lilac">
+                    {locale === "id" ? "Dokumentasi" : "Documentation"}
+                  </p>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {docs.length > 0 ? (
+                      docs.map((doc, idx) => (
+                        <AssetImage
+                          key={idx}
+                          src={doc.src}
+                          alt={doc.alt[locale]}
+                          aspectClass="aspect-[16/10]"
+                          sizes="320px"
+                          className="border border-white/15 bg-[#1B0D36]"
+                        />
+                      ))
+                    ) : (
+                      <AssetImage
+                        src="/pengalaman/contoh-dok.svg"
+                        alt={
+                          locale === "id"
+                            ? "Contoh slot dokumentasi"
+                            : "Sample documentation slot"
+                        }
+                        aspectClass="aspect-[16/10]"
+                        sizes="320px"
+                        className="border border-white/15 bg-[#1B0D36]"
+                      />
                     )}
-
-                    {entry.item.certificates &&
-                      entry.item.certificates.length > 0 && (
-                        <div>
-                          <p className="mb-2.5 text-xs font-semibold text-lilac">
-                            {locale === "id" ? "Sertifikat" : "Certificates"} (
-                            {entry.item.certificates.length})
-                          </p>
-                          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                            {entry.item.certificates.map((cert, idx) => (
-                              <AssetImage
-                                key={idx}
-                                src={cert.src}
-                                alt={cert.alt[locale]}
-                                aspectClass="aspect-[16/10]"
-                                sizes="320px"
-                                className="border border-white/15 bg-[#1B0D36]"
-                              />
-                            ))}
-                          </div>
-                        </div>
-                      )}
                   </div>
-                )}
+                </div>
+
+                <div>
+                  <p className="mb-2.5 text-xs font-semibold text-lilac">
+                    {locale === "id" ? "Sertifikat" : "Certificates"}
+                  </p>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {certs.length > 0 ? (
+                      certs.map((cert, idx) => (
+                        <AssetImage
+                          key={idx}
+                          src={cert.src}
+                          alt={cert.alt[locale]}
+                          aspectClass="aspect-[16/10]"
+                          sizes="320px"
+                          className="border border-white/15 bg-[#1B0D36]"
+                        />
+                      ))
+                    ) : (
+                      <AssetImage
+                        src="/pengalaman/contoh-sertifikat.svg"
+                        alt={
+                          locale === "id"
+                            ? "Contoh slot sertifikat"
+                            : "Sample certificate slot"
+                        }
+                        aspectClass="aspect-[16/10]"
+                        sizes="320px"
+                        className="border border-white/15 bg-[#1B0D36]"
+                      />
+                    )}
+                  </div>
+                </div>
+              </div>
             </div>
           </motion.div>
         </>

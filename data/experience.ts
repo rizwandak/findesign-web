@@ -38,6 +38,8 @@ export interface EducationItem {
     id: string[];
     en: string[];
   };
+  docs?: ExperienceMedia[];
+  certificates?: ExperienceMedia[];
 }
 
 export const EDUCATION_ITEMS: EducationItem[] = [

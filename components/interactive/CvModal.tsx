@@ -72,11 +72,7 @@ export function CvPreviewButton({
               transition={{ duration: 0.18 }}
               onClick={() => setOpen(false)}
               aria-hidden="true"
-              style={{
-                backgroundColor: "rgba(8, 3, 18, 0.78)",
-                backdropFilter: "blur(10px)",
-                WebkitBackdropFilter: "blur(10px)",
-              }}
+              style={{ backgroundColor: "rgba(8, 3, 18, 0.8)" }}
               className="fixed inset-0 z-[90]"
             />
 
@@ -91,9 +87,7 @@ export function CvPreviewButton({
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.22, ease: MOTION_EASE }}
               style={{
-                backgroundColor: "rgba(22, 10, 43, 0.92)",
-                backdropFilter: "blur(24px) saturate(145%)",
-                WebkitBackdropFilter: "blur(24px) saturate(145%)",
+                backgroundColor: "#160A2B",
                 width: "min(920px, calc(100vw - 24px))",
                 height: "min(86vh, 860px)",
                 left: "50%",
