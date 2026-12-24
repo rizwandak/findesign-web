@@ -58,23 +58,13 @@ h1, h2, h3, h4, .font-display {
   display: none;
 }
 
-/* Animated subtle Figma-style grid + dot pattern for hero depth */
-@keyframes fd-grid-drift {
-  0% {
-    background-position: 0px 0px, -1px -1px, -1px -1px;
-  }
-  100% {
-    background-position: 72px 72px, 71px 71px, 71px 71px;
-  }
-}
-
+/* Crisp static Figma-style grid + dot pattern (zero repaint cost) */
 .hero-pattern {
   background-image:
-    radial-gradient(rgba(196, 181, 253, 0.28) 1px, transparent 1px),
-    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    radial-gradient(rgba(196, 181, 253, 0.24) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 24px 24px, 72px 72px, 72px 72px;
-  animation: fd-grid-drift 18s linear infinite;
 }
 
 /* Flowing hero aurora blobs */
@@ -172,19 +162,19 @@ h1, h2, h3, h4, .font-display {
   background-size: 100% 100%, 68px 68px, 68px 68px;
 }
 
-/* Liquid glass utility — ONLY for hero chips and hero result cards */
+/* Liquid glass utility — lighter GPU blur, still crisp glass look */
 .liquid-glass {
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.18) 0%,
     rgba(255, 255, 255, 0.08) 100%
   );
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    0 12px 32px -12px rgba(22, 10, 43, 0.45);
+    0 10px 24px -12px rgba(22, 10, 43, 0.45);
 }
 
 .liquid-glass-card {
@@ -193,12 +183,12 @@ h1, h2, h3, h4, .font-display {
     rgba(255, 255, 255, 0.16) 0%,
     rgba(196, 181, 253, 0.08) 100%
   );
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.26);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 20px 44px -18px rgba(22, 10, 43, 0.55);
+    0 16px 34px -18px rgba(22, 10, 43, 0.55);
 }
 
 /* Custom button ripple */

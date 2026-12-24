@@ -210,18 +210,30 @@ export function HeroSection() {
       id="layanan"
       className="relative flex min-h-screen w-full flex-col overflow-hidden text-white"
     >
-      {/* Animated flowing aurora blobs for dynamic purple hero depth */}
+      {/* GPU-light radial aurora blobs (no heavy CSS blur filter!) */}
       <div
         aria-hidden="true"
-        className="hero-aurora-a pointer-events-none absolute -top-24 -left-24 z-0 h-[460px] w-[460px] rounded-full bg-[#A855F7]/35 blur-[95px] sm:h-[580px] sm:w-[580px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(168,85,247,0.34) 0%, rgba(168,85,247,0.08) 45%, transparent 70%)",
+        }}
+        className="hero-aurora-a pointer-events-none absolute -top-36 -left-36 z-0 h-[560px] w-[560px] rounded-full sm:h-[700px] sm:w-[700px]"
       />
       <div
         aria-hidden="true"
-        className="hero-aurora-b pointer-events-none absolute -right-28 -bottom-24 z-0 h-[460px] w-[460px] rounded-full bg-[#C4B5FD]/30 blur-[100px] sm:h-[600px] sm:w-[600px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(196,181,253,0.28) 0%, rgba(196,181,253,0.07) 45%, transparent 70%)",
+        }}
+        className="hero-aurora-b pointer-events-none absolute -right-40 -bottom-36 z-0 h-[560px] w-[560px] rounded-full sm:h-[720px] sm:w-[720px]"
       />
       <div
         aria-hidden="true"
-        className="hero-aurora-c pointer-events-none absolute top-1/2 left-1/3 z-0 h-[340px] w-[340px] rounded-full bg-[#38BDF8]/18 blur-[105px] sm:h-[420px] sm:w-[420px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(56,189,248,0.16) 0%, rgba(56,189,248,0.04) 48%, transparent 70%)",
+        }}
+        className="hero-aurora-c pointer-events-none absolute top-1/3 left-1/3 z-0 h-[420px] w-[420px] rounded-full sm:h-[520px] sm:w-[520px]"
       />
 
       <div

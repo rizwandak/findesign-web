@@ -25,7 +25,7 @@ export function CustomCursor() {
     const renderFrame = () => {
       rafId = 0;
       if (glowRef.current) {
-        glowRef.current.style.transform = `translate3d(${lastX - 80}px, ${lastY - 80}px, 0)`;
+        glowRef.current.style.transform = `translate3d(${lastX - 70}px, ${lastY - 70}px, 0)`;
         if (!isVisible) glowRef.current.style.opacity = "1";
       }
       if (pointerRef.current) {
@@ -40,7 +40,7 @@ export function CustomCursor() {
       lastY = e.clientY;
       // Direct sync update on pointer move for minimum latency
       if (glowRef.current) {
-        glowRef.current.style.transform = `translate3d(${lastX - 80}px, ${lastY - 80}px, 0)`;
+        glowRef.current.style.transform = `translate3d(${lastX - 70}px, ${lastY - 70}px, 0)`;
         glowRef.current.style.opacity = "1";
       }
       if (pointerRef.current) {
@@ -78,20 +78,20 @@ export function CustomCursor() {
 
   return (
     <>
-      {/* Zero-lag radial glow (no expensive CSS blur filter) */}
+      {/* Ultra-light radial glow (no blend mode readback, no blur filter) */}
       <div
         ref={glowRef}
         aria-hidden="true"
         style={{
           opacity: 0,
-          width: 160,
-          height: 160,
+          width: 140,
+          height: 140,
           willChange: "transform",
           transform: "translate3d(-300px, -300px, 0)",
           background:
-            "radial-gradient(circle, rgba(250,204,21,0.34) 0%, rgba(234,179,8,0.14) 38%, transparent 72%)",
+            "radial-gradient(circle, rgba(250,204,21,0.3) 0%, rgba(234,179,8,0.11) 42%, transparent 72%)",
         }}
-        className="pointer-events-none fixed top-0 left-0 z-[38] rounded-full mix-blend-screen"
+        className="pointer-events-none fixed top-0 left-0 z-[38] rounded-full"
       />
 
       {/* Clean illustrated website cursor — no label text, zero lag */}
@@ -111,10 +111,7 @@ export function CustomCursor() {
           height="22"
           viewBox="0 0 24 24"
           fill="none"
-          style={{
-            transformOrigin: "4px 3px",
-            filter: "drop-shadow(0 0 9px rgba(250,204,21,0.85))",
-          }}
+          style={{ transformOrigin: "4px 3px" }}
         >
           <path
             d="M4 3L19 10.5L12.2 12.6L9.5 19.5L4 3Z"
