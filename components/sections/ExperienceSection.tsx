@@ -65,7 +65,7 @@ export function ExperienceSection() {
   return (
     <section
       id="pengalaman"
-      className="bg-elegant-dark relative border-b border-white/10 py-16 text-white sm:py-24"
+      className="relative py-16 text-white sm:py-24"
     >
       <Container>
         <ScrollReveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -156,7 +156,7 @@ export function ExperienceSection() {
                       initial={{ opacity: 0, x: isLeft ? -34 : 34, y: 12 }}
                       whileInView={{ opacity: 1, x: 0, y: 0 }}
                       exit={{ opacity: 0, scale: 0.96 }}
-                      viewport={{ once: false, amount: 0.15 }}
+                      viewport={{ once: true, amount: 0.1 }}
                       transition={{ duration: 0.52, ease: MOTION_EASE }}
                       className="relative"
                     >

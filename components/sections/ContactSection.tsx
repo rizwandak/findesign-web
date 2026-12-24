@@ -48,7 +48,7 @@ export function ContactSection() {
   return (
     <section
       id="pesan"
-      className="bg-elegant-dark border-b border-white/10 py-16 text-white sm:py-24"
+      className="py-16 text-white sm:py-24"
     >
       <Container>
         <ScrollReveal>

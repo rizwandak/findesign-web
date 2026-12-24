@@ -1,19 +1,22 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 interface SectionFocusProps {
   children: React.ReactNode;
   isHero?: boolean;
-  /** Give section calm breathing room so one section feels focused on screen */
   fullFocus?: boolean;
+  /** Background class applied to the outer seamless container so there are never black gaps */
+  bgClassName?: string;
 }
 
 export function SectionFocus({
   children,
   isHero = false,
   fullFocus = false,
+  bgClassName,
 }: SectionFocusProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -22,35 +25,23 @@ export function SectionFocus({
     offset: isHero ? ["start start", "end start"] : ["start end", "end start"],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 26,
-    restDelta: 0.001,
-  });
-
+  // Smooth direct scroll-linked fade — no bounce/flicker, no auto-scroll
   const opacity = useTransform(
-    smoothProgress,
-    isHero ? [0, 0.55, 1] : [0, 0.24, 0.76, 1],
-    isHero ? [1, 0.68, 0.12] : [0.1, 1, 1, 0.1]
-  );
-
-  const y = useTransform(
-    smoothProgress,
-    isHero ? [0, 1] : [0, 0.24, 0.76, 1],
-    isHero ? [0, -28] : [28, 0, 0, -24]
+    scrollYProgress,
+    isHero ? [0, 0.55, 0.95] : [0, 0.25, 0.75, 1],
+    isHero ? [1, 0.65, 0] : [0, 1, 1, 0]
   );
 
   return (
     <div
       ref={ref}
-      className={fullFocus ? "snap-section relative" : "snap-section relative"}
+      className={cn(
+        "relative w-full border-b border-white/10",
+        fullFocus && "flex min-h-screen flex-col justify-center",
+        bgClassName
+      )}
     >
-      <motion.div
-        style={{ opacity, y, willChange: "opacity, transform" }}
-        className={
-          fullFocus ? "flex min-h-[88vh] flex-col justify-center" : undefined
-        }
-      >
+      <motion.div style={{ opacity, willChange: "opacity" }} className="w-full">
         {children}
       </motion.div>
     </div>

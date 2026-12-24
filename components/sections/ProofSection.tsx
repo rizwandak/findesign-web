@@ -13,7 +13,7 @@ export function ProofSection() {
   return (
     <section
       id="bukti"
-      className="bg-elegant-alt border-b border-white/10 py-16 text-white sm:py-20"
+      className="py-16 text-white sm:py-20"
     >
       <Container>
         <ScrollReveal className="mb-10 max-w-xl">

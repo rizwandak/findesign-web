@@ -217,16 +217,6 @@ h1, h2, h3, h4, .font-display {
   }
 }
 
-/* Gentle scroll focus snapping on larger screens */
-@media (min-width: 768px) {
-  html {
-    scroll-snap-type: y proximity;
-  }
-  .snap-section {
-    scroll-snap-align: start;
-  }
-}
-
 /* Selection */
 ::selection {
   background-color: rgba(196, 181, 253, 0.32);

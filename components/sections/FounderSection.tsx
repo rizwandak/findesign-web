@@ -41,7 +41,7 @@ export function FounderSection() {
   return (
     <section
       id="founder"
-      className="bg-elegant-alt relative border-b border-white/10 py-16 text-white sm:py-24"
+      className="relative py-16 text-white sm:py-24"
     >
       <Container>
         <ScrollReveal>
