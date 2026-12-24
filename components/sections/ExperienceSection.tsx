@@ -156,7 +156,7 @@ export function ExperienceSection() {
                       initial={{ opacity: 0, x: isLeft ? -34 : 34, y: 12 }}
                       whileInView={{ opacity: 1, x: 0, y: 0 }}
                       exit={{ opacity: 0, scale: 0.96 }}
-                      viewport={{ once: true, amount: 0.15 }}
+                      viewport={{ once: false, amount: 0.15 }}
                       transition={{ duration: 0.52, ease: MOTION_EASE }}
                       className="relative"
                     >
