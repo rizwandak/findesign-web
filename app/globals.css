@@ -263,8 +263,12 @@ h1, h2, h3, h4, .font-display {
 
 /* Custom cursor hiding rule when active on fine pointers */
 @media (pointer: fine) {
+  html:has(body.custom-cursor-active),
   body.custom-cursor-active,
-  body.custom-cursor-active * {
+  body.custom-cursor-active *,
+  body.custom-cursor-active *:hover,
+  body.custom-cursor-active *::before,
+  body.custom-cursor-active *::after {
     cursor: none !important;
   }
 }

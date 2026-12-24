@@ -229,9 +229,9 @@ export function FloatingNavOrb() {
               }}
               aria-hidden="true"
               style={{
-                backgroundColor: "rgba(8, 3, 18, 0.75)",
-                backdropFilter: "blur(8px)",
-                WebkitBackdropFilter: "blur(8px)",
+                backgroundColor: "rgba(8, 3, 18, 0.78)",
+                backdropFilter: "blur(6px)",
+                WebkitBackdropFilter: "blur(6px)",
               }}
               className="fixed inset-0 z-[75]"
             />
@@ -245,11 +245,9 @@ export function FloatingNavOrb() {
               exit={{ opacity: 0, scale: 0.94 }}
               transition={{ duration: 0.22, ease: MOTION_EASE }}
               style={{
-                backgroundColor: "rgba(22, 10, 43, 0.80)",
-                backdropFilter: "blur(24px) saturate(155%)",
-                WebkitBackdropFilter: "blur(24px) saturate(155%)",
+                backgroundColor: "rgba(22, 10, 43, 0.94)",
                 boxShadow:
-                  "inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 30px 90px -10px rgba(0, 0, 0, 0.85)",
+                  "inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 26px 80px -10px rgba(0, 0, 0, 0.85)",
                 width: "min(360px, calc(100vw - 32px))",
                 left: "50%",
                 top: "50%",

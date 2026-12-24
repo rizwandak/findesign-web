@@ -27,12 +27,12 @@ function VsCodeBadgeIcon() {
   return (
     <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden="true">
       <path
-        d="M17.5 2.5L21 4.2V19.8L17.5 21.5L7.5 12L17.5 2.5Z"
-        fill="#007ACC"
+        d="M17.5 2L22 4.1V19.9L17.5 22V2Z"
+        fill="#1F9CF0"
       />
       <path
-        d="M17.5 2.5L4.5 14.2L2.5 12.8L17.5 2.5ZM17.5 21.5L4.5 9.8L2.5 11.2L17.5 21.5Z"
-        fill="#24A0ED"
+        d="M17.5 2L8.4 10.6L4.2 7.4L2 8.7L6 12L2 15.3L4.2 16.6L8.4 13.4L17.5 22L17.5 17.6L11.2 12L17.5 6.4V2Z"
+        fill="#007ACC"
       />
     </svg>
   );
