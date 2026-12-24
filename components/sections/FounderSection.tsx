@@ -4,11 +4,11 @@ import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { FileText } from "lucide-react";
 import { ASSETS, STUDIO } from "@/data/profile";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { Container } from "@/components/ui/Container";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { CvPreviewButton } from "@/components/interactive/CvModal";
 
 export function FounderSection() {
   const { locale, t, playSound } = usePortfolio();
@@ -116,16 +116,7 @@ export function FounderSection() {
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                <a
-                  href={ASSETS.cvPath}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => playSound("primary")}
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-violet px-6 text-sm font-semibold text-white shadow-[0_12px_28px_-10px_rgba(167,139,250,0.5)] transition-all duration-150 hover:bg-lilac hover:text-ink active:scale-[0.97]"
-                >
-                  <FileText className="h-4 w-4" aria-hidden="true" />
-                  <span>{t.founder.viewCv}</span>
-                </a>
+                <CvPreviewButton variant="primary" />
                 <Link
                   href="/founder"
                   onClick={() => playSound("primary")}

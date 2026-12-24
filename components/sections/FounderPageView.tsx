@@ -3,12 +3,13 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowUpRight, FileText, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, MessageCircle } from "lucide-react";
 import { ASSETS, SOCIAL_LINKS, STUDIO } from "@/data/profile";
 import { EXPERIENCE_ITEMS } from "@/data/experience";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { Container } from "@/components/ui/Container";
 import { LanguageToggle } from "@/components/interactive/LanguageToggle";
+import { CvPreviewButton } from "@/components/interactive/CvModal";
 import { FounderTerminal } from "@/components/interactive/FounderTerminal";
 import {
   FounderXRayOverlay,
@@ -91,16 +92,7 @@ export function FounderPageView() {
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <a
-                  href={ASSETS.cvPath}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => playSound("primary")}
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-ink hover:bg-mist"
-                >
-                  <FileText className="h-4 w-4 text-violet" aria-hidden="true" />
-                  <span>{t.founder.viewCv}</span>
-                </a>
+                <CvPreviewButton variant="light" />
                 <a
                   href={buildQuickWhatsAppUrl(undefined, locale)}
                   target="_blank"
