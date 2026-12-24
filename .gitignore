@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# original unoptimized assets backup
+/aset-asli/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
