@@ -519,7 +519,7 @@ export function HeroSection() {
           </div>
 
           {/* Compact Liquid Glass Chips */}
-          <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
+          <div className="mx-auto mt-3.5 flex max-w-[740px] flex-wrap items-center justify-center gap-1.5 sm:gap-2">
             {CHIP_SERVICES.map((service) => {
               const isActive = activeSlug === service.slug;
               return (
@@ -529,7 +529,7 @@ export function HeroSection() {
                   aria-pressed={isActive}
                   onClick={() => handleSelectChip(service)}
                   className={cn(
-                    "min-h-[38px] cursor-pointer rounded-full px-4 text-xs font-medium transition-all duration-150 active:scale-[0.97] sm:text-sm",
+                    "min-h-[34px] cursor-pointer rounded-full px-3.5 text-xs font-medium transition-all duration-150 active:scale-[0.97] sm:min-h-[36px] sm:px-4 sm:text-[13px]",
                     isActive
                       ? "bg-white text-ink shadow-md"
                       : "liquid-glass text-white hover:bg-white/25"

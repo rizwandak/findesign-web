@@ -457,7 +457,8 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "ui-ux-design",
-    showInChips: false,
+    chipLabel: { id: "UI/UX", en: "UI/UX" },
+    showInChips: true,
     hasPage: true,
     name: {
       id: "Desain UI/UX",
@@ -515,7 +516,8 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "pdh-pdl-merchandise",
-    showInChips: false,
+    chipLabel: { id: "PDH/PDL & Merch", en: "PDH/PDL & Merch" },
+    showInChips: true,
     hasPage: true,
     name: {
       id: "Desain PDH, PDL & Merchandise",
@@ -574,7 +576,8 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "poster-flyer",
-    showInChips: false,
+    chipLabel: { id: "Poster & Flyer", en: "Poster & Flyer" },
+    showInChips: true,
     hasPage: true,
     name: {
       id: "Desain Poster & Flyer",
@@ -628,7 +631,8 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "logo-brand",
-    showInChips: false,
+    chipLabel: { id: "Logo", en: "Logo" },
+    showInChips: true,
     hasPage: true,
     name: {
       id: "Desain Logo",
@@ -680,7 +684,8 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "kartu-nama",
-    showInChips: false,
+    chipLabel: { id: "Kartu Nama", en: "Business Card" },
+    showInChips: true,
     hasPage: true,
     name: {
       id: "Desain Kartu Nama",
@@ -731,7 +736,8 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "packaging-produk",
-    showInChips: false,
+    chipLabel: { id: "Packaging", en: "Packaging" },
+    showInChips: true,
     hasPage: true,
     name: {
       id: "Desain Packaging Produk",
@@ -785,7 +791,8 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "brosur",
-    showInChips: false,
+    chipLabel: { id: "Brosur", en: "Brochure" },
+    showInChips: true,
     hasPage: true,
     name: {
       id: "Desain Brosur",
