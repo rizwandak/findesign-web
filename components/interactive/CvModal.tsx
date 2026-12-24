@@ -46,7 +46,7 @@ export function CvPreviewButton({
           "inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full px-6 text-sm font-semibold transition-all duration-150 active:scale-[0.97]",
           variant === "primary"
             ? "bg-violet text-white shadow-[0_12px_28px_-10px_rgba(167,139,250,0.5)] hover:bg-lilac hover:text-ink"
-            : "bg-white text-ink shadow-md hover:bg-mist",
+            : "frosted-glass text-ink hover:bg-white",
           className
         )}
       >

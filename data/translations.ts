@@ -30,7 +30,7 @@ export const TRANSLATIONS = {
     },
     founder: {
       eyebrow: "Founder",
-      heading: "Yuk, kenalan dengan founder",
+      heading: "Yuk, kenalan dengan founder!",
       sliderLabel: "Geser untuk mengubah ekspresi foto founder",
       dragHint: "Arahkan kursor, sentuh, atau geser slider",
       viewCv: "Lihat CV",

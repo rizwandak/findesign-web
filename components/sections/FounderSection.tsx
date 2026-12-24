@@ -323,7 +323,7 @@ export function FounderSection() {
             <Link
               href="/founder"
               onClick={() => playSound("primary")}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 text-sm font-medium text-white transition-colors hover:border-lilac hover:bg-white/20"
+              className="frosted-glass-btn inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 text-sm font-medium text-white transition-all hover:bg-white/25"
             >
               <span>
                 {locale === "id"

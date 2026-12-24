@@ -319,7 +319,7 @@ export function HeroSection() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playSound("primary")}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-ink shadow-md transition-all duration-150 hover:bg-mist active:scale-[0.97]"
+              className="frosted-glass inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-sm font-semibold text-ink transition-all duration-150 hover:bg-white active:scale-[0.97]"
             >
               <MessageCircle className="h-4 w-4 text-violet" aria-hidden="true" />
               <span>{t.common.contact}</span>
@@ -360,7 +360,7 @@ export function HeroSection() {
                 }}
                 onKeyDown={handleKeyDown}
                 placeholder={t.hero.searchPlaceholder}
-                className="h-[50px] w-full rounded-full bg-white pr-12 pl-11 text-sm text-ink shadow-[0_18px_40px_-14px_rgba(22,10,43,0.6)] placeholder:text-slate/75 focus:outline-none focus:ring-2 focus:ring-select sm:text-base"
+                className="frosted-glass-input h-[50px] w-full rounded-full pr-12 pl-11 text-sm text-ink placeholder:text-slate/80 focus:outline-none focus:ring-2 focus:ring-select sm:text-base"
               />
               {hasQuery && (
                 <button

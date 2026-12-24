@@ -227,7 +227,7 @@ export function FloatingNavOrb() {
               className="fixed inset-0 z-[75]"
             />
 
-            {/* True liquid glass panel (blur ONLY on this compact 360px card) */}
+            {/* Frosted glass white (~80%) panel with crisp glass edge */}
             <motion.nav
               key="orb-panel"
               aria-label={t.orb.label}
@@ -236,22 +236,16 @@ export function FloatingNavOrb() {
               exit={{ opacity: 0, scale: 0.94 }}
               transition={{ duration: 0.22, ease: MOTION_EASE }}
               style={{
-                background:
-                  "linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(196, 181, 253, 0.10) 45%, rgba(22, 10, 43, 0.58) 100%)",
-                backdropFilter: "blur(18px) saturate(160%)",
-                WebkitBackdropFilter: "blur(18px) saturate(160%)",
-                boxShadow:
-                  "inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 -1px 0 rgba(196, 181, 253, 0.18), 0 28px 80px -12px rgba(0, 0, 0, 0.8)",
                 width: "min(360px, calc(100vw - 32px))",
                 left: "50%",
                 top: "50%",
                 x: "-50%",
                 y: "-50%",
               }}
-              className="fixed z-[80] overflow-hidden rounded-[26px] border border-white/30 p-5 text-white"
+              className="frosted-glass fixed z-[80] overflow-hidden rounded-[26px] p-5 text-ink"
             >
               {/* Header with FinDesign Logo */}
-              <div className="flex items-center justify-between border-b border-white/20 pb-3.5">
+              <div className="flex items-center justify-between border-b border-ink/10 pb-3.5">
                 <div className="flex items-center gap-2.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -261,7 +255,7 @@ export function FloatingNavOrb() {
                     height={28}
                     className="h-7 w-7 shrink-0"
                   />
-                  <span className="font-display text-lg font-bold tracking-tight text-white">
+                  <span className="font-display text-lg font-bold tracking-tight text-ink">
                     {STUDIO.name}
                   </span>
                 </div>
@@ -272,14 +266,14 @@ export function FloatingNavOrb() {
                     orbButtonRef.current?.focus();
                   }}
                   aria-label="Tutup menu"
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-ink/10 bg-ink/5 text-ink transition-colors hover:bg-ink/10"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
 
               {/* Navigation links */}
-              <div className="mt-3 space-y-1.5">
+              <div className="mt-3 space-y-1">
                 {navLinks.map((item, idx) => {
                   const Icon = item.icon;
                   return (
@@ -290,17 +284,17 @@ export function FloatingNavOrb() {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: idx * 0.035, duration: 0.2 }}
                       onClick={item.onClick}
-                      className="flex min-h-[50px] w-full cursor-pointer items-center justify-between rounded-2xl px-4 text-left text-base font-medium text-white transition-colors hover:bg-white/10"
+                      className="flex min-h-[48px] w-full cursor-pointer items-center justify-between rounded-2xl px-4 text-left text-base font-semibold text-ink transition-colors hover:bg-violet/10"
                     >
                       <span className="flex items-center gap-3">
                         <Icon
-                          className="h-5 w-5 text-lilac"
+                          className="h-5 w-5 text-violet"
                           aria-hidden="true"
                         />
                         <span>{item.label}</span>
                       </span>
                       <ArrowUpRight
-                        className="h-4 w-4 text-white/45"
+                        className="h-4 w-4 text-slate"
                         aria-hidden="true"
                       />
                     </motion.button>
@@ -317,15 +311,15 @@ export function FloatingNavOrb() {
                   playSound("primary");
                   setOpen(false);
                 }}
-                className="mt-4 flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-violet px-5 text-sm font-semibold text-white shadow-[0_10px_28px_-10px_rgba(167,139,250,0.6)] transition-colors hover:bg-lilac hover:text-ink"
+                className="mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-white/40 bg-violet px-5 text-sm font-semibold text-white shadow-[0_12px_28px_-10px_rgba(109,40,217,0.6)] transition-colors hover:bg-plum"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>{t.common.contact} (WhatsApp)</span>
               </a>
 
               {/* Clean ID | EN Language Toggle */}
-              <div className="mt-4 flex justify-center border-t border-white/15 pt-4">
-                <LanguageToggle tone="glass" />
+              <div className="mt-4 flex justify-center border-t border-ink/10 pt-4">
+                <LanguageToggle tone="light" />
               </div>
             </motion.nav>
           </>
