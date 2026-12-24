@@ -27,6 +27,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   {
     slug: "filkom-merchandise",
     category: { id: "Web Development", en: "Web Development" },
+    image: "/study-case/filkommerch/cover.webp",
     title: {
       id: "FILKOM Merchandise",
       en: "FILKOM Merchandise",

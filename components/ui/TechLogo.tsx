@@ -103,6 +103,47 @@ export function TechLogo({ id, className }: { id: string; className?: string }) 
           <path d="M12 9V15.5M12 10.5L15 12" stroke="#FFFFFF" strokeWidth="1.4" />
         </svg>
       );
+    case "sony":
+      return (
+        <svg viewBox="0 0 24 24" className={base} aria-hidden="true">
+          <rect width="22" height="14" x="1" y="5" rx="3" fill="#18181B" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1" />
+          <text x="12" y="14.6" textAnchor="middle" fill="#FFFFFF" fontFamily="serif" fontWeight="700" fontSize="6.6" letterSpacing="0.8">
+            SONY
+          </text>
+        </svg>
+      );
+    case "canon":
+      return (
+        <svg viewBox="0 0 24 24" className={base} aria-hidden="true">
+          <rect width="22" height="14" x="1" y="5" rx="3" fill="#FFFFFF" />
+          <text x="12" y="14.4" textAnchor="middle" fill="#CC0000" fontFamily="serif" fontWeight="700" fontSize="6.1">
+            Canon
+          </text>
+        </svg>
+      );
+    case "godox":
+      return (
+        <svg viewBox="0 0 24 24" className={base} aria-hidden="true">
+          <rect width="20" height="20" x="2" y="2" rx="5" fill="#F97316" />
+          <path d="M13.5 4.5L7.5 13H12L10.5 19.5L16.5 11H12L13.5 4.5Z" fill="#FFFFFF" />
+        </svg>
+      );
+    case "lightroom":
+      return (
+        <svg viewBox="0 0 24 24" className={base} aria-hidden="true">
+          <rect width="20" height="20" x="2" y="2" rx="4.5" fill="#001E36" stroke="#31A8FF" strokeWidth="1.2" />
+          <text x="12" y="15.8" textAnchor="middle" fill="#31A8FF" fontFamily="sans-serif" fontWeight="700" fontSize="10.2">
+            Lr
+          </text>
+        </svg>
+      );
+    case "affinity":
+      return (
+        <svg viewBox="0 0 24 24" className={base} aria-hidden="true">
+          <rect width="20" height="20" x="2" y="2" rx="5" fill="#4E2A8E" />
+          <path d="M12.2 5L18.5 16.5H13.5L12 13.7L10.2 16.5H5.5L12.2 5Z" fill="#E9D5FF" />
+        </svg>
+      );
     default:
       return (
         <span

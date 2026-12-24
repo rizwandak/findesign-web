@@ -43,31 +43,31 @@ export function ContactSection() {
   };
 
   const inputClass =
-    "min-h-[48px] w-full rounded-[14px] border border-white/15 bg-[#0D061B] px-4 text-base text-white placeholder:text-white/40 transition-colors focus:border-lilac focus:outline-none focus:ring-2 focus:ring-select/40";
+    "min-h-[42px] w-full rounded-[12px] border border-white/15 bg-[#0D061B] px-3.5 text-sm text-white placeholder:text-white/40 transition-colors focus:border-lilac focus:outline-none focus:ring-2 focus:ring-select/40";
 
   return (
     <section
       id="pesan"
-      className="py-16 text-white sm:py-24"
+      className="py-10 text-white sm:py-12"
     >
       <Container>
         <ScrollReveal>
-          <div className="mx-auto max-w-[720px] rounded-[24px] border border-white/15 bg-[#160A2B]/85 p-6 shadow-[0_28px_70px_-30px_rgba(109,40,217,0.55)] backdrop-blur-sm sm:p-10">
+          <div className="mx-auto max-w-[640px] rounded-[22px] border border-white/15 bg-[#160A2B]/85 p-5 shadow-[0_24px_56px_-26px_rgba(109,40,217,0.55)] sm:p-7">
             <div className="text-center">
-              <h2 className="heading-glow font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              <h2 className="heading-glow font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 {t.contact.heading}
               </h2>
-              <p className="mx-auto mt-3 max-w-[52ch] text-base text-white/75">
+              <p className="mx-auto mt-1.5 max-w-[48ch] text-xs text-white/75 sm:text-sm">
                 {t.contact.subtitle}
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-4">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="order-name"
-                    className="mb-1.5 block text-sm font-medium text-white/90"
+                    className="mb-1 block text-xs font-medium text-white/90"
                   >
                     {t.contact.name} *
                   </label>
@@ -85,7 +85,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="order-deadline"
-                    className="mb-1.5 block text-sm font-medium text-white/90"
+                    className="mb-1 block text-xs font-medium text-white/90"
                   >
                     {t.contact.deadline}
                   </label>
@@ -103,7 +103,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="order-service"
-                  className="mb-1.5 block text-sm font-medium text-white/90"
+                  className="mb-1 block text-xs font-medium text-white/90"
                 >
                   {t.contact.service}
                 </label>
@@ -128,18 +128,18 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="order-story"
-                  className="mb-1.5 block text-sm font-medium text-white/90"
+                  className="mb-1 block text-xs font-medium text-white/90"
                 >
                   {t.contact.story} *
                 </label>
                 <textarea
                   id="order-story"
-                  rows={4}
+                  rows={2}
                   required
                   value={story}
                   onChange={(e) => setStory(e.target.value)}
                   placeholder={t.contact.storyPlaceholder}
-                  className={`${inputClass} py-3 resize-y`}
+                  className={`${inputClass} py-2.5 resize-y`}
                 />
               </div>
 

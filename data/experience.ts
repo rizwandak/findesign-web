@@ -78,34 +78,6 @@ export interface AwardItem {
 
 export const WORK_ITEMS: ExperienceItem[] = [
   {
-    id: "findesign-founder",
-    period: "2022 – Sekarang",
-    dateRange: "2022 – Sekarang",
-    role: {
-      id: "Founder",
-      en: "Founder",
-    },
-    organization: "findesign.studios",
-    logo: "/brand/logo.svg",
-    initials: "FD",
-    accent: "#6D28D9",
-    summary: {
-      id: "Studio kreatif di bidang desain grafis, pengembangan web, dan fotografi.",
-      en: "Creative studio specializing in graphic design, web development, and photography.",
-    },
-    points: {
-      id: [
-        "Melayani lebih dari 100+ klien yang puas dengan hasilnya.",
-        "Menangani desain grafis, website, serta dokumentasi untuk mahasiswa, event, dan UMKM.",
-      ],
-      en: [
-        "Served 100+ satisfied clients.",
-        "Delivered graphic design, websites, and photography for students, events, and SMEs.",
-      ],
-    },
-    tag: { id: "Studio", en: "Studio" },
-  },
-  {
     id: "filkom-merch-work",
     period: "2026",
     dateRange: "April – Desember 2026",
@@ -188,6 +160,34 @@ export const WORK_ITEMS: ExperienceItem[] = [
       ],
     },
     tag: { id: "Industri", en: "Industry" },
+  },
+  {
+    id: "findesign-founder",
+    period: "2022 – Sekarang",
+    dateRange: "2022 – Sekarang",
+    role: {
+      id: "Founder",
+      en: "Founder",
+    },
+    organization: "findesign.studios",
+    logo: "/brand/logo.svg",
+    initials: "FD",
+    accent: "#6D28D9",
+    summary: {
+      id: "Studio kreatif di bidang desain grafis, pengembangan web, dan fotografi.",
+      en: "Creative studio specializing in graphic design, web development, and photography.",
+    },
+    points: {
+      id: [
+        "Melayani lebih dari 100+ klien yang puas dengan hasilnya.",
+        "Menangani desain grafis, website, serta dokumentasi untuk mahasiswa, event, dan UMKM.",
+      ],
+      en: [
+        "Served 100+ satisfied clients.",
+        "Delivered graphic design, websites, and photography for students, events, and SMEs.",
+      ],
+    },
+    tag: { id: "Studio", en: "Studio" },
   },
 ];
 
@@ -373,6 +373,34 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     tag: { id: "Kabinet", en: "Cabinet" },
   },
   {
+    id: "inescom-2025",
+    period: "2025",
+    dateRange: "September – Oktober 2025",
+    role: {
+      id: "Panitia Divisi Acara",
+      en: "Event Division Committee",
+    },
+    organization: "INESCOM · International Essay Competition (FILKOM UB)",
+    logo: "/logos/inescom.png",
+    initials: "IN",
+    accent: "#0284C7",
+    summary: {
+      id: "Kompetisi esai internasional di FILKOM UB dengan peserta dari 20+ negara.",
+      en: "International essay competition at FILKOM UB with participants from 20+ countries.",
+    },
+    points: {
+      id: [
+        "Terlibat dalam perencanaan dan pelaksanaan divisi acara.",
+        "Diikuti peserta dari 20+ negara (di luar struktur SGE).",
+      ],
+      en: [
+        "Contributed to event planning and execution.",
+        "Welcomed participants from 20+ countries (outside SGE).",
+      ],
+    },
+    tag: { id: "Event", en: "Event" },
+  },
+  {
     id: "sge-2025",
     period: "2025",
     dateRange: "Februari – Desember 2025",
@@ -449,34 +477,6 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       },
     ],
     tag: { id: "Kabinet", en: "Cabinet" },
-  },
-  {
-    id: "inescom-2025",
-    period: "2025",
-    dateRange: "September – Oktober 2025",
-    role: {
-      id: "Panitia Divisi Acara",
-      en: "Event Division Committee",
-    },
-    organization: "INESCOM · International Essay Competition (FILKOM UB)",
-    logo: "/logos/inescom.png",
-    initials: "IN",
-    accent: "#0284C7",
-    summary: {
-      id: "Kompetisi esai internasional di FILKOM UB dengan peserta dari 20+ negara.",
-      en: "International essay competition at FILKOM UB with participants from 20+ countries.",
-    },
-    points: {
-      id: [
-        "Terlibat dalam perencanaan dan pelaksanaan divisi acara.",
-        "Diikuti peserta dari 20+ negara (di luar struktur SGE).",
-      ],
-      en: [
-        "Contributed to event planning and execution.",
-        "Welcomed participants from 20+ countries (outside SGE).",
-      ],
-    },
-    tag: { id: "Event", en: "Event" },
   },
   {
     id: "bem-2024",
