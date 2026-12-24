@@ -21,8 +21,6 @@ export const ASSETS = {
   founder2: "/founder/founder-2.webp",
   founderCutout: "/founder/founder-cutout.webp",
   founderCutout2: "/founder/founder-cutout-2.webp",
-  founderBlazer: "/founder/founder-blazer.webp",
-  founderCamera: "/founder/founder-camera.webp",
   cvPath: "/cv/cv-rizwanda-keysha.pdf",
 } as const;
 

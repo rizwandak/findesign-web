@@ -42,22 +42,13 @@ const FOUNDER_SLIDES = [
   {
     src: ASSETS.founderCutout,
     alt: "Rizwanda Keysha, BoD SGE FILKOM UB",
-    cutout: true,
+    // Normalized scale/offset so head size & eye line match slide 2
+    imgClass: "scale-[1.06] translate-y-[2%]",
   },
   {
     src: ASSETS.founderCutout2,
     alt: "Rizwanda Keysha, Wakadiv DDM PKKMB 2025",
-    cutout: true,
-  },
-  {
-    src: ASSETS.founderBlazer,
-    alt: "Rizwanda Keysha, Blazer PTI FILKOM UB",
-    cutout: false,
-  },
-  {
-    src: ASSETS.founderCamera,
-    alt: "Rizwanda Keysha sedang mengambil video",
-    cutout: false,
+    imgClass: "scale-[1.0] translate-y-[1%]",
   },
 ];
 
@@ -65,12 +56,14 @@ export function FounderSection() {
   const { locale, t, playSound } = usePortfolio();
   const [photoHovered, setPhotoHovered] = useState(false);
   const [slideIdx, setSlideIdx] = useState(0);
+  const [scanKey, setScanKey] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
       setSlideIdx((prev) => (prev + 1) % FOUNDER_SLIDES.length);
-    }, 3400);
+      setScanKey((k) => k + 1);
+    }, 3600);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -309,36 +302,44 @@ export function FounderSection() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentSlide.src}
-                initial={{ opacity: 0, scale: 0.96, y: 8 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 1.03, y: -6 }}
-                transition={{ duration: 0.45, ease: MOTION_EASE }}
+                initial={{
+                  opacity: 0,
+                  filter: "brightness(1.35) saturate(1.4) hue-rotate(18deg)",
+                  clipPath: "inset(0% 0% 18% 0%)",
+                }}
+                animate={{
+                  opacity: 1,
+                  filter: "brightness(1) saturate(1) hue-rotate(0deg)",
+                  clipPath: "inset(0% 0% 0% 0%)",
+                }}
+                exit={{
+                  opacity: 0,
+                  filter: "brightness(1.4) hue-rotate(-18deg)",
+                  clipPath: "inset(16% 0% 0% 0%)",
+                }}
+                transition={{ duration: 0.42, ease: MOTION_EASE }}
                 className="relative h-full w-full"
               >
-                {currentSlide.cutout ? (
-                  <Image
-                    src={currentSlide.src}
-                    alt={currentSlide.alt}
-                    fill
-                    priority
-                    sizes="(max-width: 640px) 200px, 270px"
-                    className="object-contain object-bottom"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center pb-8">
-                    <div className="relative h-[82%] w-full overflow-hidden rounded-[22px] border-2 border-white/25 bg-plum shadow-[0_22px_50px_-16px_rgba(0,0,0,0.8)]">
-                      <Image
-                        src={currentSlide.src}
-                        alt={currentSlide.alt}
-                        fill
-                        sizes="(max-width: 640px) 220px, 280px"
-                        className="object-cover object-top"
-                      />
-                    </div>
-                  </div>
-                )}
+                <Image
+                  src={currentSlide.src}
+                  alt={currentSlide.alt}
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 220px, 280px"
+                  className={`object-contain object-bottom ${currentSlide.imgClass}`}
+                />
               </motion.div>
             </AnimatePresence>
+
+            {/* Hologram scanline beam sweeping down on each transition */}
+            <motion.div
+              key={`scan-${scanKey}`}
+              aria-hidden="true"
+              initial={{ top: "-8%", opacity: 0.9 }}
+              animate={{ top: "108%", opacity: 0 }}
+              transition={{ duration: 0.65, ease: "easeOut" }}
+              className="pointer-events-none absolute inset-x-0 z-30 h-[4px] bg-gradient-to-r from-transparent via-select to-transparent shadow-[0_0_16px_rgba(56,189,248,0.95)]"
+            />
 
             {/* Animated bio popup card when hovering/tapping founder photo */}
             <AnimatePresence>
@@ -389,6 +390,7 @@ export function FounderSection() {
                     onClick={() => {
                       playSound("service");
                       setSlideIdx(idx);
+                      setScanKey((k) => k + 1);
                     }}
                     className={
                       active
