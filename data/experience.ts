@@ -141,6 +141,7 @@ export const WORK_ITEMS: ExperienceItem[] = [
       en: "IT Support (Industrial Internship)",
     },
     organization: "Harian Jogja",
+    logo: "/logos/harianjogja.png",
     initials: "HJ",
     accent: "#2563EB",
     summary: {
