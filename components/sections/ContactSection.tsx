@@ -6,6 +6,7 @@ import { SERVICES } from "@/data/services";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { buildWhatsAppInquiryUrl } from "@/lib/whatsapp";
 
 export function ContactSection() {
@@ -50,6 +51,7 @@ export function ContactSection() {
       className="bg-mist/80 py-16 sm:py-24"
     >
       <Container>
+        <ScrollReveal>
         <div className="mx-auto max-w-[720px] rounded-[24px] border border-ink/10 bg-white p-6 shadow-[0_24px_60px_-30px_rgba(22,10,43,0.4)] sm:p-10">
           <div className="text-center">
             <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -163,6 +165,7 @@ export function ContactSection() {
             </div>
           </form>
         </div>
+        </ScrollReveal>
       </Container>
     </section>
   );

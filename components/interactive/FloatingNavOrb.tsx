@@ -309,9 +309,10 @@ export function FloatingNavOrb() {
           top: displayY,
           width: ORB_SIZE,
           height: ORB_SIZE,
+          willChange: "transform",
           transition: isDragging
             ? "none"
-            : "left 280ms cubic-bezier(0.22, 1, 0.36, 1), top 280ms cubic-bezier(0.22, 1, 0.36, 1)",
+            : "left 340ms cubic-bezier(0.22, 1, 0.36, 1), top 340ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
       >
         {/* Satellite buttons */}
@@ -339,7 +340,8 @@ export function FloatingNavOrb() {
               return (
                 <motion.div
                   key={item.id}
-                  initial={{ opacity: 0, x: 0, y: 0, scale: 0.35 }}
+                  style={{ willChange: "transform, opacity" }}
+                  initial={{ opacity: 0, x: 0, y: 0, scale: 0.45 }}
                   animate={{
                     opacity: 1,
                     x: clampedX,
@@ -347,17 +349,19 @@ export function FloatingNavOrb() {
                     scale: 1,
                     transition: {
                       ...SATELLITE_SPRING,
-                      delay: idx * 0.03,
+                      opacity: { duration: 0.18, delay: idx * 0.025 },
+                      delay: idx * 0.025,
                     },
                   }}
                   exit={{
                     opacity: 0,
                     x: 0,
                     y: 0,
-                    scale: 0.35,
+                    scale: 0.45,
                     transition: {
-                      duration: 0.16,
-                      delay: (satellites.length - 1 - idx) * 0.025,
+                      duration: 0.2,
+                      ease: [0.4, 0, 0.2, 1],
+                      delay: (satellites.length - 1 - idx) * 0.018,
                     },
                   }}
                   className="absolute top-1.5 left-1.5 flex flex-col items-center"

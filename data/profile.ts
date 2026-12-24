@@ -12,6 +12,7 @@ export const SOCIAL_LINKS = {
   linkedin: "https://linkedin.com/in/rizwandakeysha",
   github: "https://github.com/rizwandakeysha",
   filkomMerch: "https://filkommerch.com",
+  maps: "https://maps.app.goo.gl/k33mDJ77XqdqRii38",
 } as const;
 
 export const ASSETS = {
@@ -25,6 +26,10 @@ export const STUDIO = {
   name: "findesign.studios",
   founderName: "Rizwanda Keysha",
   location: "Malang, Jawa Timur",
+  address:
+    "Jl. Gadang Gg. VIII, Kav. Sawah, Blok Melati C-18, Kel. Gadang, Kec. Sukun, Kota Malang",
+  mapsEmbedQuery:
+    "Jl. Gadang Gg. VIII, Kav. Sawah, Blok Melati C-18, Kel. Gadang, Kec. Sukun, Kota Malang",
   email: "findesign.studios@gmail.com",
   founderRole: {
     id: "Founder, Graphic Designer & Full-Stack Web Developer",

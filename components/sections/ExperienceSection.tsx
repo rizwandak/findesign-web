@@ -7,6 +7,7 @@ import { EXPERIENCE_ITEMS } from "@/data/experience";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { Container } from "@/components/ui/Container";
 import { AssetImage } from "@/components/ui/AssetImage";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { REVEAL_TRANSITION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -24,7 +25,7 @@ export function ExperienceSection() {
       className="bg-dot-grid border-b border-ink/8 bg-white py-16 sm:py-24"
     >
       <Container>
-        <div className="mb-12 max-w-2xl">
+        <ScrollReveal className="mb-12 max-w-2xl">
           <p className="text-sm font-medium text-violet">
             {t.experience.eyebrow}
           </p>
@@ -32,7 +33,7 @@ export function ExperienceSection() {
             {t.experience.heading}
           </h2>
           <p className="mt-3 text-base text-slate">{t.experience.subtitle}</p>
-        </div>
+        </ScrollReveal>
 
         <div className="relative pl-7 sm:pl-9">
           {/* Vertical timeline line */}

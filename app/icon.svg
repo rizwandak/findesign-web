@@ -1,6 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#09090B"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#FAFAFA" stroke-opacity="0.14" stroke-width="2"/>
-  <path d="M18 46V18H33.5C39.2 18 43 21.3 43 26.5C43 30.5 40.6 33.4 36.7 34.4L44 46H37.2L30.8 35.3H23.8V46H18ZM23.8 30.4H32.6C35.5 30.4 37.2 28.9 37.2 26.5C37.2 24.1 35.5 22.7 32.6 22.7H23.8V30.4Z" fill="#FAFAFA"/>
-  <circle cx="48" cy="44" r="4" fill="#10B981"/>
+<svg width="267" height="267" viewBox="0 0 267 267" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fd_grad" x1="0" y1="0" x2="267" y2="267" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8C5FC"/>
+      <stop offset="35%" stop-color="#8F65D3"/>
+      <stop offset="68%" stop-color="#7526B2"/>
+      <stop offset="100%" stop-color="#5C0EA0"/>
+    </linearGradient>
+    <mask id="fd_mask" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="267" height="267">
+      <g opacity="1">
+        <path d="M102.528 213.6L139.51 213.6L140.976 267H102.528V213.6Z" fill="white"/>
+        <mask id="fd_circle" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="24" y="0" width="243" height="267">
+          <path d="M267 133.5C267 207.23 212.664 267 145.636 267C78.6089 267 24.2725 207.23 24.2725 133.5C24.2725 59.77 78.6089 0 145.636 0C212.664 0 267 59.77 267 133.5Z" fill="white"/>
+        </mask>
+        <g mask="url(#fd_circle)">
+          <path d="M117.479 213.6H266.999V267H117.479V213.6Z" fill="white"/>
+          <path d="M72.8174 106.8H266.999V160.2H72.8174V106.8Z" fill="white"/>
+          <path d="M72.8174 0H266.999V53.4H72.8174V0Z" fill="white"/>
+        </g>
+        <path d="M22.3311 0.00012207H145.151L237.873 53.4001H22.3311V0.00012207Z" fill="white"/>
+        <path d="M0 106.8L146.607 106.8L242.727 160.2H0V106.8Z" fill="white"/>
+        <path d="M0 16.0504C0 7.18607 7.18594 0.00012207 16.0502 0.00012207H48.5455V267H16.0502C7.18592 267 0 259.814 0 250.95V16.0504Z" fill="white"/>
+      </g>
+    </mask>
+  </defs>
+  <rect width="267" height="267" fill="url(#fd_grad)" mask="url(#fd_mask)"/>
 </svg>

@@ -50,9 +50,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
+      suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${outfit.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-white text-ink">
+      <body suppressHydrationWarning className="min-h-full bg-white text-ink">
         <PortfolioProvider>
           {children}
           <FloatingNavOrb />

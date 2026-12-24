@@ -11,7 +11,7 @@ import React, {
 import { MotionConfig } from "framer-motion";
 import type { Locale } from "@/data/profile";
 import { TRANSLATIONS } from "@/data/translations";
-import { playUiSound, type SoundKind } from "@/lib/sound";
+import { playUiSound, unlockAudio, type SoundKind } from "@/lib/sound";
 
 interface PortfolioContextValue {
   locale: Locale;
@@ -62,6 +62,23 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = locale;
   }, [locale]);
 
+  // Global soft click SFX on interactive elements when sound is enabled
+  useEffect(() => {
+    if (!soundEnabled) return;
+    const onGlobalClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (target.closest("[data-sound-custom='true']")) return;
+      if (target.closest("button, a, summary, [role='option']")) {
+        playUiSound("primary");
+      }
+    };
+    window.addEventListener("click", onGlobalClick, { capture: true });
+    return () => {
+      window.removeEventListener("click", onGlobalClick, { capture: true });
+    };
+  }, [soundEnabled]);
+
   const setLocale = useCallback(
     (next: Locale) => {
       setLocaleState(next);
@@ -82,6 +99,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   }, [locale, setLocale]);
 
   const toggleSound = useCallback(() => {
+    unlockAudio();
     setSoundEnabled((prev) => {
       const next = !prev;
       try {
@@ -90,7 +108,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
         // ignore storage errors
       }
       if (next) {
-        playUiSound("primary");
+        playUiSound("service");
       }
       return next;
     });

@@ -108,10 +108,18 @@ export function HeroSection() {
       id="layanan"
       className="bg-hero-gradient relative overflow-hidden text-white"
     >
-      {/* Static grain texture behind text */}
+      {/* Static denser grain + Figma grid/dot pattern behind text */}
+      <div
+        aria-hidden="true"
+        className="hero-pattern pointer-events-none absolute inset-0 z-0 opacity-75"
+      />
       <div
         aria-hidden="true"
         className="hero-grain pointer-events-none absolute inset-0 z-0"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/3 left-1/2 z-0 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-lilac/15 blur-[110px]"
       />
 
       {/* Transparent rings & Figma pen-tool decorative shapes */}

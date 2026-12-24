@@ -16,14 +16,14 @@ export const REVEAL_TRANSITION: Transition = {
 
 export const ORB_SPRING: Transition = {
   type: "spring",
-  stiffness: 380,
+  stiffness: 300,
   damping: 26,
-  mass: 0.8,
+  mass: 0.7,
 };
 
 export const SATELLITE_SPRING: Transition = {
   type: "spring",
-  stiffness: 420,
+  stiffness: 290,
   damping: 24,
-  mass: 0.7,
+  mass: 0.65,
 };

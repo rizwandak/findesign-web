@@ -7,6 +7,7 @@ import { FileText } from "lucide-react";
 import { ASSETS, STUDIO } from "@/data/profile";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { Container } from "@/components/ui/Container";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export function FounderSection() {
   const { locale, t, playSound } = usePortfolio();
@@ -42,6 +43,7 @@ export function FounderSection() {
       className="border-b border-ink/8 bg-mist/65 py-16 sm:py-24"
     >
       <Container>
+        <ScrollReveal>
         <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[360px_1fr] md:gap-14">
           {/* Lenticular Founder Photo */}
           <div>
@@ -139,6 +141,7 @@ export function FounderSection() {
             </div>
           </div>
         </div>
+        </ScrollReveal>
       </Container>
     </section>
   );

@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { MessageCircle } from "lucide-react";
+import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import { ASSETS, SOCIAL_LINKS, STUDIO } from "@/data/profile";
 import { SERVICES } from "@/data/services";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
@@ -145,8 +145,43 @@ export function Footer() {
                   @findesign.studios
                 </a>
               </li>
-              <li>{STUDIO.location}</li>
+              <li className="flex items-start gap-2 text-white/75">
+                <MapPin
+                  className="mt-0.5 h-4 w-4 shrink-0 text-lilac"
+                  aria-hidden="true"
+                />
+                <span>{STUDIO.address}</span>
+              </li>
+              <li>
+                <a
+                  href={SOCIAL_LINKS.maps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-lilac underline decoration-lilac/40 underline-offset-4 hover:decoration-lilac"
+                >
+                  <span>
+                    {locale === "id"
+                      ? "Buka di Google Maps"
+                      : "Open in Google Maps"}
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
             </ul>
+
+            <div className="mt-4 overflow-hidden rounded-2xl border border-white/15 bg-plum/50">
+              <iframe
+                title={
+                  locale === "id"
+                    ? "Peta lokasi findesign.studios"
+                    : "findesign.studios location map"
+                }
+                src={`https://www.google.com/maps?q=${encodeURIComponent(STUDIO.mapsEmbedQuery)}&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-32 w-full border-0"
+              />
+            </div>
           </div>
         </div>
 
