@@ -214,28 +214,6 @@ export const EDUCATION_ITEMS: EducationItem[] = [
 
 export const AWARD_ITEMS: AwardItem[] = [
   {
-    id: "bpi-2023",
-    period: "2023",
-    dateRange: "2023",
-    title: {
-      id: "Awardee Beasiswa Pendidikan Indonesia (BPI)",
-      en: "Indonesia Education Scholarship (BPI) Awardee",
-    },
-    issuer: "Kemendikbud RI · Skema Calon Guru SMK",
-    initials: "BP",
-    accent: "#CA8A04",
-    points: {
-      id: [
-        "Penerima Beasiswa Pendidikan Indonesia (BPI) LPDP Kemendikbud RI tahun 2023.",
-        "Skema Calon Guru SMK.",
-      ],
-      en: [
-        "2023 recipient of the BPI LPDP Kemendikbud RI scholarship.",
-        "Vocational School Teacher Scheme.",
-      ],
-    },
-  },
-  {
     id: "komfest-2025",
     period: "2025",
     dateRange: "3 Maret – 16 Juni 2025",
@@ -255,6 +233,28 @@ export const AWARD_ITEMS: AwardItem[] = [
       en: [
         "Held nationally from March 3 to June 16, 2025.",
         'Entry title: "Belajaria: Media Interaktif, Belajar Atraktif, Media Pembelajaran Geometri Bangun Ruang Berbasis Moodle dengan Animasi 3D dan Augmented Reality".',
+      ],
+    },
+  },
+  {
+    id: "bpi-2023",
+    period: "2023",
+    dateRange: "2023",
+    title: {
+      id: "Awardee Beasiswa Pendidikan Indonesia (BPI)",
+      en: "Indonesia Education Scholarship (BPI) Awardee",
+    },
+    issuer: "Kemendikbud RI · Skema Calon Guru SMK",
+    initials: "BP",
+    accent: "#CA8A04",
+    points: {
+      id: [
+        "Penerima Beasiswa Pendidikan Indonesia (BPI) LPDP Kemendikbud RI tahun 2023.",
+        "Skema Calon Guru SMK.",
+      ],
+      en: [
+        "2023 recipient of the BPI LPDP Kemendikbud RI scholarship.",
+        "Vocational School Teacher Scheme.",
       ],
     },
   },
