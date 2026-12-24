@@ -1,14 +1,9 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowRight,
-  MessageCircle,
-  Search,
-  X,
-} from "lucide-react";
+import { ArrowRight, MessageCircle, Search, X } from "lucide-react";
 import { ASSETS, STUDIO } from "@/data/profile";
 import {
   CHIP_SERVICES,
@@ -21,14 +16,150 @@ import { Container } from "@/components/ui/Container";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { LanguageToggle } from "@/components/interactive/LanguageToggle";
 import { buildQuickWhatsAppUrl } from "@/lib/whatsapp";
-import { REVEAL_TRANSITION } from "@/lib/motion";
+import { MOTION_EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+
+const TYPEWRITER_PHRASES = ["findesign.studios.", "Rizwanda's Portfolio."];
+
+function TypewriterBrand() {
+  const [phraseIdx, setPhraseIdx] = useState(0);
+  const [text, setText] = useState(TYPEWRITER_PHRASES[0]);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const current = TYPEWRITER_PHRASES[phraseIdx];
+    let delay = deleting ? 45 : 75;
+
+    if (!deleting && text === current) {
+      delay = 2000;
+    } else if (deleting && text === "") {
+      delay = 320;
+    }
+
+    const timer = window.setTimeout(() => {
+      if (!deleting && text === current) {
+        setDeleting(true);
+      } else if (deleting && text === "") {
+        setDeleting(false);
+        setPhraseIdx((prev) => (prev + 1) % TYPEWRITER_PHRASES.length);
+      } else if (deleting) {
+        setText(current.slice(0, text.length - 1));
+      } else {
+        setText(current.slice(0, text.length + 1));
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [text, deleting, phraseIdx]);
+
+  return (
+    <span className="relative mx-auto mt-1.5 inline-flex max-w-full items-center border-2 border-select px-2.5 py-0.5 sm:px-3">
+      {/* Figma corner handles */}
+      <span
+        aria-hidden="true"
+        className="absolute -top-1.5 -left-1.5 h-2 w-2 border-2 border-select bg-white"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute -top-1.5 -right-1.5 h-2 w-2 border-2 border-select bg-white"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute -bottom-1.5 -left-1.5 h-2 w-2 border-2 border-select bg-white"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute -right-1.5 -bottom-1.5 h-2 w-2 border-2 border-select bg-white"
+      />
+      <span
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, #EDE9FE 0%, #D8B4FE 32%, #A855F7 68%, #C084FC 100%)",
+          WebkitBackgroundClip: "text",
+          backgroundClip: "text",
+          color: "transparent",
+          textShadow: "none",
+        }}
+        className="min-h-[1.15em] whitespace-nowrap"
+      >
+        {text}
+      </span>
+      <span
+        aria-hidden="true"
+        className="animate-cursor-blink ml-1 inline-block h-[0.9em] w-[2px] rounded-full bg-lilac"
+      />
+    </span>
+  );
+}
+
+function CompactServiceCard({
+  service,
+  locale,
+  orderLabel,
+  detailLabel,
+  onAction,
+}: {
+  service: ServiceItem;
+  locale: "id" | "en";
+  orderLabel: string;
+  detailLabel: string;
+  onAction: () => void;
+}) {
+  return (
+    <div className="liquid-glass-card flex items-center gap-3 rounded-[16px] p-2.5 text-left transition-transform duration-150 hover:-translate-y-0.5 sm:p-3">
+      <div className="h-16 w-16 shrink-0 overflow-hidden rounded-[12px] sm:h-[72px] sm:w-[72px]">
+        <AssetImage
+          src={service.images[0]?.src}
+          alt={service.images[0]?.alt[locale] ?? service.name[locale]}
+          sample={service.images[0]?.sample}
+          aspectClass="aspect-square"
+          sizes="80px"
+          className="h-full w-full rounded-[12px]"
+        />
+      </div>
+
+      <div className="min-w-0 flex-1">
+        <div className="flex items-start justify-between gap-2">
+          <h2 className="truncate font-display text-sm font-bold text-white sm:text-base">
+            {service.name[locale]}
+          </h2>
+        </div>
+        <p className="text-xs font-semibold text-lilac sm:text-sm">
+          {service.price[locale]}
+        </p>
+
+        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          <a
+            href={buildQuickWhatsAppUrl(service.name[locale], locale)}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onAction}
+            className="inline-flex min-h-[30px] items-center gap-1 rounded-full bg-white px-3 text-[11px] font-semibold text-ink transition-colors hover:bg-mist"
+          >
+            <MessageCircle className="h-3 w-3 text-violet" aria-hidden="true" />
+            <span>{orderLabel}</span>
+          </a>
+
+          {service.hasPage && (
+            <Link
+              href={`/layanan/${service.slug}`}
+              onClick={onAction}
+              className="inline-flex min-h-[30px] items-center gap-1 rounded-full border border-white/25 bg-white/10 px-3 text-[11px] font-medium text-white transition-colors hover:bg-white/20"
+            >
+              <span>{detailLabel}</span>
+              <ArrowRight className="h-3 w-3" aria-hidden="true" />
+            </Link>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function HeroSection() {
   const { locale, t, playSound } = usePortfolio();
   const [query, setQuery] = useState("");
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
-  const [highlightIndex, setHighlightIndex] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const searchResults = useMemo(() => {
@@ -37,19 +168,19 @@ export function HeroSection() {
     return searchServices(trimmed, locale);
   }, [query, locale]);
 
-  const activeService: ServiceItem | null = useMemo(() => {
+  const displayedServices: ServiceItem[] = useMemo(() => {
     if (activeSlug) {
-      return SERVICES.find((s) => s.slug === activeSlug) ?? null;
+      const found = SERVICES.find((s) => s.slug === activeSlug);
+      return found ? [found] : [];
     }
-    if (query.trim() && searchResults.length === 1) {
-      return searchResults[0];
+    if (query.trim()) {
+      return searchResults;
     }
-    return null;
+    return [];
   }, [activeSlug, query, searchResults]);
 
   const hasQuery = query.trim().length > 0;
-  const showNoResults = hasQuery && searchResults.length === 0 && !activeSlug;
-  const showResultsList = hasQuery && searchResults.length > 0 && !activeService;
+  const showNoResults = hasQuery && displayedServices.length === 0;
 
   const handleSelectChip = (service: ServiceItem) => {
     playSound("service");
@@ -60,44 +191,17 @@ export function HeroSection() {
     }
     setActiveSlug(service.slug);
     setQuery(service.chipLabel?.[locale] ?? service.name[locale]);
-    setHighlightIndex(-1);
-  };
-
-  const handleSelectResult = (service: ServiceItem) => {
-    playSound("service");
-    setActiveSlug(service.slug);
-    setQuery(service.name[locale]);
-    setHighlightIndex(-1);
   };
 
   const handleClear = () => {
     setQuery("");
     setActiveSlug(null);
-    setHighlightIndex(-1);
     inputRef.current?.focus();
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Escape") {
       handleClear();
-      return;
-    }
-    if (!searchResults.length) return;
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setActiveSlug(null);
-      setHighlightIndex((prev) => (prev + 1) % searchResults.length);
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setActiveSlug(null);
-      setHighlightIndex((prev) =>
-        prev <= 0 ? searchResults.length - 1 : prev - 1
-      );
-    } else if (e.key === "Enter") {
-      e.preventDefault();
-      const target =
-        highlightIndex >= 0 ? searchResults[highlightIndex] : searchResults[0];
-      if (target) handleSelectResult(target);
     }
   };
 
@@ -106,7 +210,6 @@ export function HeroSection() {
       id="layanan"
       className="relative flex min-h-screen w-full flex-col overflow-hidden text-white"
     >
-      {/* Static softer grain + Figma grid/dot pattern filling the entire hero */}
       <div
         aria-hidden="true"
         className="hero-pattern pointer-events-none absolute inset-0 z-0 opacity-65"
@@ -116,20 +219,20 @@ export function HeroSection() {
         className="hero-grain pointer-events-none absolute inset-0 z-0"
       />
 
-      {/* Transparent rings & Figma pen-tool decorative shapes */}
+      {/* Transparent rings & Figma pen-tool decorative curve */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 -right-24 z-0 h-[440px] w-[440px] rounded-full border border-white/12 sm:h-[560px] sm:w-[560px]"
+        className="pointer-events-none absolute -top-28 -right-24 z-0 h-[400px] w-[400px] rounded-full border border-white/12 sm:h-[520px] sm:w-[520px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-36 -left-24 z-0 h-[360px] w-[360px] rounded-full border border-lilac/15"
+        className="pointer-events-none absolute -bottom-36 -left-24 z-0 h-[340px] w-[340px] rounded-full border border-lilac/15"
       />
       <svg
         aria-hidden="true"
         viewBox="0 0 600 180"
         fill="none"
-        className="pointer-events-none absolute bottom-10 left-1/2 z-0 hidden w-[640px] -translate-x-1/2 opacity-25 md:block"
+        className="pointer-events-none absolute bottom-6 left-1/2 z-0 hidden w-[600px] -translate-x-1/2 opacity-20 md:block"
       >
         <path
           d="M20 150 C 180 10, 420 170, 580 30"
@@ -145,21 +248,11 @@ export function HeroSection() {
       <motion.div
         aria-hidden="true"
         initial={{ x: 0, y: 0 }}
-        animate={{ x: [0, 26, -12, 0], y: [0, -18, 12, 0] }}
-        transition={{
-          duration: 11,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="pointer-events-none absolute top-[28%] right-[12%] z-10 hidden md:flex items-start"
+        animate={{ x: [0, 22, -10, 0], y: [0, -14, 10, 0] }}
+        transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute top-[26%] right-[10%] z-10 hidden items-start md:flex"
       >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          className="drop-shadow"
-        >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
           <path
             d="M4 3L19 10.5L12.2 12.6L9.5 19.5L4 3Z"
             fill="#38BDF8"
@@ -173,35 +266,34 @@ export function HeroSection() {
         </span>
       </motion.div>
 
-      <Container className="relative z-10 flex flex-1 flex-col pt-7 pb-16 sm:pt-9 sm:pb-24">
-        {/* Top Hero Bar: centered logo on mobile; controls move to FloatingNavOrb on mobile */}
-        <div className="flex items-center justify-center sm:justify-between gap-3">
+      <Container className="relative z-10 flex flex-1 flex-col pt-5 pb-10 sm:pt-6 sm:pb-12">
+        {/* Top Hero Bar */}
+        <div className="flex items-center justify-center gap-3 sm:justify-between">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full text-white transition-opacity hover:opacity-90"
+            className="inline-flex min-h-[40px] items-center gap-2.5 rounded-full text-white transition-opacity hover:opacity-90"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={ASSETS.logo}
               alt="Logo FinDesign Studios"
-              width={32}
-              height={32}
-              className="h-8 w-8 shrink-0"
+              width={28}
+              height={28}
+              className="h-7 w-7 shrink-0"
             />
-            <span className="font-display text-lg font-bold tracking-tight sm:text-xl">
+            <span className="font-display text-lg font-bold tracking-tight">
               {STUDIO.name}
             </span>
           </Link>
 
           <div className="hidden items-center gap-2 sm:flex">
             <LanguageToggle tone="glass" />
-
             <a
               href={buildQuickWhatsAppUrl(undefined, locale)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playSound("primary")}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-ink shadow-md transition-all duration-150 hover:bg-mist active:scale-[0.97]"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-ink shadow-md transition-all duration-150 hover:bg-mist active:scale-[0.97]"
             >
               <MessageCircle className="h-4 w-4 text-violet" aria-hidden="true" />
               <span>{t.common.contact}</span>
@@ -209,126 +301,56 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Center Hero Headline */}
-        <div className="mx-auto my-auto w-full max-w-3xl pt-10 text-center sm:pt-14">
-          <h1 className="heading-glow mx-auto font-display text-[clamp(1.75rem,7.2vw,3.85rem)] leading-[1.15] font-bold tracking-[-0.03em] text-white">
+        {/* Center Hero Block — tightened so results fit above the fold */}
+        <div className="mx-auto my-auto w-full max-w-4xl pt-6 text-center sm:pt-8">
+          <h1 className="heading-glow mx-auto font-display text-[clamp(1.65rem,4.1vw,2.75rem)] leading-[1.15] font-bold tracking-[-0.025em] text-white">
             <span className="block">{t.hero.titleLine1}</span>
-            <span className="relative mx-auto mt-2 inline-block max-w-full border-2 border-select px-2.5 py-0.5 text-lilac sm:px-3">
-              {/* Figma corner handles */}
-              <span
-                aria-hidden="true"
-                className="absolute -top-1.5 -left-1.5 h-2.5 w-2.5 border-2 border-select bg-white"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute -top-1.5 -right-1.5 h-2.5 w-2.5 border-2 border-select bg-white"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-1.5 -left-1.5 h-2.5 w-2.5 border-2 border-select bg-white"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute -right-1.5 -bottom-1.5 h-2.5 w-2.5 border-2 border-select bg-white"
-              />
-              {t.hero.titleBrand}
-            </span>
-            <span className="mt-2.5 block">{t.hero.titleLine2}</span>
+            <TypewriterBrand />
+            <span className="mt-1.5 block">{t.hero.titleLine2}</span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-[60ch] text-base leading-relaxed text-white/85 sm:text-lg">
+          <p className="mx-auto mt-3 max-w-[56ch] text-sm leading-relaxed text-white/82 sm:text-base">
             {t.hero.subtitle}
           </p>
 
-          {/* Search Pill 60px */}
-          <div className="relative mx-auto mt-9 max-w-[640px]">
+          {/* Compact Search Pill */}
+          <div className="relative mx-auto mt-5 max-w-[580px]">
             <label htmlFor="service-search" className="sr-only">
               {t.hero.searchLabel}
             </label>
             <div className="relative flex items-center">
               <Search
                 aria-hidden="true"
-                className="pointer-events-none absolute left-5 h-5 w-5 text-slate"
+                className="pointer-events-none absolute left-4 h-4 w-4 text-slate"
               />
               <input
                 ref={inputRef}
                 id="service-search"
                 type="text"
-                role="combobox"
-                aria-expanded={showResultsList}
-                aria-controls="service-search-listbox"
-                aria-autocomplete="list"
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
                   setActiveSlug(null);
-                  setHighlightIndex(-1);
                 }}
                 onKeyDown={handleKeyDown}
                 placeholder={t.hero.searchPlaceholder}
-                className="h-[60px] w-full rounded-full bg-white pr-14 pl-13 text-base text-ink shadow-[0_22px_50px_-16px_rgba(22,10,43,0.6)] placeholder:text-slate/75 focus:outline-none focus:ring-2 focus:ring-select"
+                className="h-[50px] w-full rounded-full bg-white pr-12 pl-11 text-sm text-ink shadow-[0_18px_40px_-14px_rgba(22,10,43,0.6)] placeholder:text-slate/75 focus:outline-none focus:ring-2 focus:ring-select sm:text-base"
               />
               {hasQuery && (
                 <button
                   type="button"
                   onClick={handleClear}
                   aria-label={t.hero.clearSearch}
-                  className="absolute right-2.5 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-slate transition-colors hover:bg-mist hover:text-ink"
+                  className="absolute right-1.5 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-slate transition-colors hover:bg-mist hover:text-ink"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               )}
             </div>
-
-            {/* Search Dropdown Listbox */}
-            <AnimatePresence>
-              {showResultsList && (
-                <motion.ul
-                  id="service-search-listbox"
-                  role="listbox"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 4 }}
-                  transition={REVEAL_TRANSITION}
-                  className="mt-2.5 overflow-hidden rounded-[20px] bg-white p-2 text-left text-ink shadow-[0_24px_56px_-18px_rgba(22,10,43,0.65)]"
-                >
-                  {searchResults.map((service, idx) => (
-                    <li
-                      key={service.slug}
-                      role="option"
-                      aria-selected={idx === highlightIndex}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => handleSelectResult(service)}
-                        onMouseEnter={() => setHighlightIndex(idx)}
-                        className={cn(
-                          "flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-4 py-3 text-left transition-colors",
-                          idx === highlightIndex ? "bg-mist" : "hover:bg-mist/70"
-                        )}
-                      >
-                        <div>
-                          <p className="text-sm font-semibold text-ink">
-                            {service.name[locale]}
-                          </p>
-                          <p className="text-xs text-slate">
-                            {service.price[locale]}
-                          </p>
-                        </div>
-                        <ArrowRight
-                          className="h-4 w-4 shrink-0 text-violet"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </li>
-                  ))}
-                </motion.ul>
-              )}
-            </AnimatePresence>
           </div>
 
-          {/* Liquid Glass Chips */}
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+          {/* Compact Liquid Glass Chips */}
+          <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
             {CHIP_SERVICES.map((service) => {
               const isActive = activeSlug === service.slug;
               return (
@@ -338,9 +360,9 @@ export function HeroSection() {
                   aria-pressed={isActive}
                   onClick={() => handleSelectChip(service)}
                   className={cn(
-                    "min-h-[44px] cursor-pointer rounded-full px-5 text-sm font-medium transition-all duration-150 active:scale-[0.97]",
+                    "min-h-[38px] cursor-pointer rounded-full px-4 text-xs font-medium transition-all duration-150 active:scale-[0.97] sm:text-sm",
                     isActive
-                      ? "bg-white text-ink shadow-lg"
+                      ? "bg-white text-ink shadow-md"
                       : "liquid-glass text-white hover:bg-white/25"
                   )}
                 >
@@ -349,120 +371,65 @@ export function HeroSection() {
               );
             })}
           </div>
-        </div>
 
-        {/* Selected Service Result Panel (Liquid Glass Card) */}
-        <AnimatePresence mode="wait">
-          {activeService && (
-            <motion.div
-              key={activeService.slug}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 6 }}
-              transition={REVEAL_TRANSITION}
-              className="liquid-glass-card mx-auto mt-9 max-w-[780px] rounded-[22px] p-5 text-left sm:p-6"
-            >
-              <div className="grid grid-cols-1 items-center gap-5 sm:grid-cols-[220px_1fr]">
-                <AssetImage
-                  src={activeService.images[0]?.src}
-                  alt={
-                    activeService.images[0]?.alt[locale] ??
-                    activeService.name[locale]
-                  }
-                  sample={activeService.images[0]?.sample}
-                  aspectClass="aspect-square"
-                  sizes="240px"
-                />
+          {/* Compact Multi-Result Grid (fits 4+ results efficiently above the fold) */}
+          <AnimatePresence mode="wait">
+            {displayedServices.length > 0 && (
+              <motion.div
+                key={displayedServices.map((s) => s.slug).join("-")}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 6 }}
+                transition={{ duration: 0.24, ease: MOTION_EASE }}
+                className={cn(
+                  "mx-auto mt-5 grid gap-3",
+                  displayedServices.length === 1
+                    ? "max-w-[460px] grid-cols-1"
+                    : "max-w-[820px] grid-cols-1 sm:grid-cols-2"
+                )}
+              >
+                {displayedServices.map((service) => (
+                  <CompactServiceCard
+                    key={service.slug}
+                    service={service}
+                    locale={locale}
+                    orderLabel={t.common.orderWa}
+                    detailLabel={t.common.seeDetail}
+                    onAction={() => playSound("primary")}
+                  />
+                ))}
+              </motion.div>
+            )}
 
-                <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <h2 className="font-display text-2xl font-bold text-white">
-                        {activeService.name[locale]}
-                      </h2>
-                      <p className="mt-1 text-lg font-semibold text-lilac">
-                        {activeService.price[locale]}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleClear}
-                      aria-label={t.hero.clearSearch}
-                      className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/80 hover:bg-white/15 hover:text-white"
-                    >
-                      <X className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
-
-                  <p className="mt-2.5 text-sm leading-relaxed text-white/85">
-                    {activeService.shortDesc[locale]}
-                  </p>
-
-                  <div className="mt-5 flex flex-wrap items-center gap-2.5">
-                    <a
-                      href={buildQuickWhatsAppUrl(
-                        activeService.name[locale],
-                        locale
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => playSound("primary")}
-                      className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-ink shadow transition-all hover:bg-mist active:scale-[0.97]"
-                    >
-                      <MessageCircle
-                        className="h-4 w-4 text-violet"
-                        aria-hidden="true"
-                      />
-                      <span>{t.common.orderWa}</span>
-                    </a>
-
-                    {activeService.hasPage && (
-                      <Link
-                        href={`/layanan/${activeService.slug}`}
-                        onClick={() => playSound("primary")}
-                        className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 text-sm font-medium text-white transition-colors hover:bg-white/20"
-                      >
-                        <span>{t.common.seeDetail}</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-
-          {showNoResults && (
-            <motion.div
-              key="no-results"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 4 }}
-              transition={REVEAL_TRANSITION}
-              className="liquid-glass-card mx-auto mt-9 max-w-[560px] rounded-[22px] p-6 text-center"
-            >
-              <p className="font-display text-lg font-bold text-white">
-                {t.hero.noResultsTitle} “{query.trim()}”
-              </p>
-              <p className="mt-2 text-sm text-white/85">{t.hero.noResultsDesc}</p>
-              <div className="mt-4 flex flex-wrap justify-center gap-2.5">
+            {showNoResults && (
+              <motion.div
+                key="no-results"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 4 }}
+                transition={{ duration: 0.22, ease: MOTION_EASE }}
+                className="liquid-glass-card mx-auto mt-5 max-w-[480px] rounded-[18px] p-4 text-center"
+              >
+                <p className="font-display text-base font-bold text-white">
+                  {t.hero.noResultsTitle} “{query.trim()}”
+                </p>
+                <p className="mt-1 text-xs text-white/80 sm:text-sm">
+                  {t.hero.noResultsDesc}
+                </p>
                 <a
                   href={buildQuickWhatsAppUrl(`"${query.trim()}"`, locale)}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => playSound("primary")}
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-ink transition-colors hover:bg-mist"
+                  className="mt-3 inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-white px-5 text-xs font-semibold text-ink hover:bg-mist"
                 >
-                  <MessageCircle
-                    className="h-4 w-4 text-violet"
-                    aria-hidden="true"
-                  />
+                  <MessageCircle className="h-3.5 w-3.5 text-violet" aria-hidden="true" />
                   <span>{t.common.askWa}</span>
                 </a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </Container>
     </section>
   );
