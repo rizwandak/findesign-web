@@ -100,7 +100,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       en: "Director of Development (BoD)",
     },
     organization: "BEM FILKOM Universitas Brawijaya",
-    logo: "/logos/bem-filkom.png",
+    logo: "/logos/sge.png",
     initials: "BF",
     accent: "#6D28D9",
     summary: {
@@ -155,7 +155,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       en: "Technical Director",
     },
     organization: "FILKOM Merchandise 2026",
-    logo: "/logos/filkom-merch.png",
+    logo: "/logos/fm.jpg",
     initials: "FM",
     accent: "#0891B2",
     summary: {
@@ -182,7 +182,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       en: "Chief of Talent Growth Ministry",
     },
     organization: "BEM FILKOM Universitas Brawijaya",
-    logo: "/logos/bem-filkom.png",
+    logo: "/logos/sge.png",
     initials: "BF",
     accent: "#6D28D9",
     summary: {

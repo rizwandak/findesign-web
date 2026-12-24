@@ -153,10 +153,10 @@ export function ExperienceDetailModal({
               {/* Documentation & Certificate Preview Slots (always shown as clean sample slots) */}
               <div className="space-y-4 border-t border-white/10 pt-4">
                 <div>
-                  <p className="mb-2.5 text-xs font-semibold text-lilac">
+                  <p className="mb-2 text-xs font-semibold text-lilac">
                     {locale === "id" ? "Dokumentasi" : "Documentation"}
                   </p>
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                     {docs.length > 0 ? (
                       docs.map((doc, idx) => (
                         <AssetImage
@@ -164,8 +164,8 @@ export function ExperienceDetailModal({
                           src={doc.src}
                           alt={doc.alt[locale]}
                           aspectClass="aspect-[16/10]"
-                          sizes="320px"
-                          className="border border-white/15 bg-[#1B0D36]"
+                          sizes="200px"
+                          className="rounded-xl border border-white/15 bg-[#1B0D36]"
                         />
                       ))
                     ) : (
@@ -177,18 +177,18 @@ export function ExperienceDetailModal({
                             : "Sample documentation slot"
                         }
                         aspectClass="aspect-[16/10]"
-                        sizes="320px"
-                        className="border border-white/15 bg-[#1B0D36]"
+                        sizes="200px"
+                        className="rounded-xl border border-white/15 bg-[#1B0D36]"
                       />
                     )}
                   </div>
                 </div>
 
                 <div>
-                  <p className="mb-2.5 text-xs font-semibold text-lilac">
+                  <p className="mb-2 text-xs font-semibold text-lilac">
                     {locale === "id" ? "Sertifikat" : "Certificates"}
                   </p>
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                     {certs.length > 0 ? (
                       certs.map((cert, idx) => (
                         <AssetImage
@@ -196,8 +196,8 @@ export function ExperienceDetailModal({
                           src={cert.src}
                           alt={cert.alt[locale]}
                           aspectClass="aspect-[16/10]"
-                          sizes="320px"
-                          className="border border-white/15 bg-[#1B0D36]"
+                          sizes="200px"
+                          className="rounded-xl border border-white/15 bg-[#1B0D36]"
                         />
                       ))
                     ) : (
@@ -209,8 +209,8 @@ export function ExperienceDetailModal({
                             : "Sample certificate slot"
                         }
                         aspectClass="aspect-[16/10]"
-                        sizes="320px"
-                        className="border border-white/15 bg-[#1B0D36]"
+                        sizes="200px"
+                        className="rounded-xl border border-white/15 bg-[#1B0D36]"
                       />
                     )}
                   </div>
