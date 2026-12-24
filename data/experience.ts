@@ -106,6 +106,34 @@ export const WORK_ITEMS: ExperienceItem[] = [
     tag: { id: "Studio", en: "Studio" },
   },
   {
+    id: "filkom-merch-work",
+    period: "2026",
+    dateRange: "April – Desember 2026",
+    role: {
+      id: "Technical Director",
+      en: "Technical Director",
+    },
+    organization: "FILKOM Merchandise (filkommerch.com)",
+    logo: "/logos/fm.jpg",
+    initials: "FM",
+    accent: "#0891B2",
+    summary: {
+      id: "Membangun dan memimpin sisi teknis platform e-commerce FILKOM Merchandise.",
+      en: "Built and led the technical platform for FILKOM Merchandise.",
+    },
+    points: {
+      id: [
+        "Membangun sistem platform filkommerch.com dari nol hingga mencatatkan pendapatan Rp50 juta+.",
+        "Mengelola alur teknis penjualan dengan total 1.200+ produk terjual.",
+      ],
+      en: [
+        "Built the filkommerch.com system from scratch, reaching Rp50M+ in revenue.",
+        "Managed technical commerce flows with 1,200+ products sold.",
+      ],
+    },
+    tag: { id: "E-Commerce", en: "E-Commerce" },
+  },
+  {
     id: "smkn5-pkl",
     period: "2025 – 2026",
     dateRange: "November 2025 – Januari 2026",
@@ -323,7 +351,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
         id: "filkom-merch-2026",
         dateRange: "April – Desember 2026",
         role: {
-          id: "Direktur Teknis",
+          id: "Technical Director",
           en: "Technical Director",
         },
         organization: "FILKOM Merchandise (Creative Enterprise Ministry)",
