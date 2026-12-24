@@ -19,6 +19,7 @@ export const ASSETS = {
   logo: "/brand/logo.svg",
   founder1: "/founder/founder-1.webp",
   founder2: "/founder/founder-2.webp",
+  founderCutout: "/founder/founder-cutout.webp",
   cvPath: "/cv/cv-rizwanda-keysha.pdf",
 } as const;
 

@@ -1,30 +1,36 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Camera, PenTool } from "lucide-react";
 import { ASSETS, STUDIO } from "@/data/profile";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { Container } from "@/components/ui/Container";
 import { CvPreviewButton } from "@/components/interactive/CvModal";
 
-function StarburstIcon({
-  color,
-  className,
-}: {
-  color: string;
-  className?: string;
-}) {
+function FigmaBadgeIcon() {
   return (
-    <svg
-      viewBox="0 0 64 64"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
+    <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden="true">
+      <path d="M9 2H12V8H9C7.3 8 6 6.7 6 5C6 3.3 7.3 2 9 2Z" fill="#F24E1E" />
+      <path d="M12 2H15C16.7 2 18 3.3 18 5C18 6.7 16.7 8 15 8H12V2Z" fill="#FF7262" />
+      <path d="M9 8H12V14H9C7.3 14 6 12.7 6 11C6 9.3 7.3 8 9 8Z" fill="#A259FF" />
+      <circle cx="15" cy="11" r="3" fill="#1ABCFE" />
+      <path d="M9 14H12V17C12 18.7 10.7 20 9 20C7.3 20 6 18.7 6 17C6 15.3 7.3 14 9 14Z" fill="#0ACF83" />
+    </svg>
+  );
+}
+
+function VsCodeBadgeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" aria-hidden="true">
       <path
-        d="M32 2L37.5 22.5L56 12L43.5 29L62 32L43.5 35L56 52L37.5 41.5L32 62L26.5 41.5L8 52L20.5 35L2 32L20.5 29L8 12L26.5 22.5L32 2Z"
-        fill={color}
+        d="M17.5 2.5L21 4.2V19.8L17.5 21.5L7.5 12L17.5 2.5Z"
+        fill="#007ACC"
+      />
+      <path
+        d="M17.5 2.5L4.5 14.2L2.5 12.8L17.5 2.5ZM17.5 21.5L4.5 9.8L2.5 11.2L17.5 21.5Z"
+        fill="#24A0ED"
       />
     </svg>
   );
@@ -32,53 +38,51 @@ function StarburstIcon({
 
 export function FounderSection() {
   const { locale, t, playSound } = usePortfolio();
-  const [blend, setBlend] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
   const backTextRef = useRef<HTMLDivElement>(null);
-  const photoRef = useRef<HTMLDivElement>(null);
-  const decorLeftRef = useRef<HTMLDivElement>(null);
-  const decorRightRef = useRef<HTMLDivElement>(null);
+  const cutoutRef = useRef<HTMLDivElement>(null);
+  const figmaRef = useRef<HTMLDivElement>(null);
+  const vscodeRef = useRef<HTMLDivElement>(null);
+  const cameraRef = useRef<HTMLDivElement>(null);
+  const penRef = useRef<HTMLDivElement>(null);
 
-  // Zero-lag direct DOM parallax following mouse position
   const updateParallax = (clientX: number, clientY: number) => {
     const el = stageRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const nx = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-    const ny = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
-    const dx = (nx - 0.5) * 2; // -1 .. 1
-    const dy = (ny - 0.5) * 2;
+    const dx = ((clientX - rect.left) / rect.width - 0.5) * 2;
+    const dy = ((clientY - rect.top) / rect.height - 0.5) * 2;
 
     if (backTextRef.current) {
-      backTextRef.current.style.transform = `translate3d(${dx * -18}px, ${dy * -12}px, 0)`;
+      backTextRef.current.style.transform = `translate3d(${dx * -16}px, ${dy * -10}px, 0)`;
     }
-    if (photoRef.current) {
-      photoRef.current.style.transform = `perspective(900px) translate3d(${dx * 14}px, ${dy * 10}px, 0) rotateY(${dx * 6}deg) rotateX(${dy * -5}deg)`;
+    if (cutoutRef.current) {
+      cutoutRef.current.style.transform = `translate3d(${dx * 12}px, ${dy * 8}px, 0)`;
     }
-    if (decorLeftRef.current) {
-      decorLeftRef.current.style.transform = `translate3d(${dx * 28}px, ${dy * 22}px, 0) rotate(${dx * 16}deg)`;
+    if (figmaRef.current) {
+      figmaRef.current.style.transform = `translate3d(${dx * -28}px, ${dy * -20}px, 0) rotate(${dx * -10 - 8}deg)`;
     }
-    if (decorRightRef.current) {
-      decorRightRef.current.style.transform = `translate3d(${dx * -26}px, ${dy * 24}px, 0) rotate(${dx * -18}deg)`;
+    if (vscodeRef.current) {
+      vscodeRef.current.style.transform = `translate3d(${dx * 30}px, ${dy * -22}px, 0) rotate(${dx * 12 + 10}deg)`;
     }
-
-    setBlend(Math.round(nx * 100));
+    if (cameraRef.current) {
+      cameraRef.current.style.transform = `translate3d(${dx * -22}px, ${dy * 24}px, 0) rotate(${dx * 10 + 6}deg)`;
+    }
+    if (penRef.current) {
+      penRef.current.style.transform = `translate3d(${dx * 24}px, ${dy * 20}px, 0) rotate(${dx * -12 - 12}deg)`;
+    }
   };
 
   const resetParallax = () => {
-    if (backTextRef.current) {
-      backTextRef.current.style.transform = "translate3d(0, 0, 0)";
-    }
-    if (photoRef.current) {
-      photoRef.current.style.transform =
-        "perspective(900px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg)";
-    }
-    if (decorLeftRef.current) {
-      decorLeftRef.current.style.transform = "translate3d(0, 0, 0) rotate(0deg)";
-    }
-    if (decorRightRef.current) {
-      decorRightRef.current.style.transform = "translate3d(0, 0, 0) rotate(0deg)";
-    }
+    const reset = (el: HTMLDivElement | null, base: string) => {
+      if (el) el.style.transform = base;
+    };
+    reset(backTextRef.current, "translate3d(0, 0, 0)");
+    reset(cutoutRef.current, "translate3d(0, 0, 0)");
+    reset(figmaRef.current, "translate3d(0, 0, 0) rotate(-8deg)");
+    reset(vscodeRef.current, "translate3d(0, 0, 0) rotate(10deg)");
+    reset(cameraRef.current, "translate3d(0, 0, 0) rotate(6deg)");
+    reset(penRef.current, "translate3d(0, 0, 0) rotate(-12deg)");
   };
 
   const bigLines =
@@ -88,16 +92,15 @@ export function FounderSection() {
 
   const topRightNote =
     locale === "id"
-      ? "Aku Rizwanda Keysha — meramu desain grafis, antarmuka, dan kode web jadi karya yang hidup dan berkarakter."
-      : "I’m Rizwanda Keysha — blending graphic design, interfaces, and web engineering into bold digital work.";
+      ? "Aku Rizwanda Keysha — meramu desain grafis, antarmuka, fotografi, dan kode web jadi karya yang berkarakter."
+      : "I’m Rizwanda Keysha — blending graphic design, interfaces, photography, and web code into bold work.";
 
   return (
     <section
       id="founder"
-      className="relative overflow-hidden py-14 text-white sm:py-18"
+      className="relative overflow-hidden py-12 text-white sm:py-16"
     >
       <Container>
-        {/* Interactive Editorial Parallax Stage */}
         <div
           ref={stageRef}
           onMouseMove={(e) => updateParallax(e.clientX, e.clientY)}
@@ -106,131 +109,185 @@ export function FounderSection() {
             const touch = e.touches[0];
             if (touch) updateParallax(touch.clientX, touch.clientY);
           }}
-          className="relative flex min-h-[460px] flex-col items-center justify-center overflow-hidden rounded-[28px] border border-white/15 bg-gradient-to-b from-[#2A115A]/80 via-[#1B0D36]/90 to-[#14092B] px-5 py-10 sm:min-h-[540px] sm:px-8 sm:py-12"
+          className="relative flex min-h-[480px] flex-col items-center justify-end overflow-hidden rounded-[28px] border border-white/15 px-5 pt-10 pb-8 sm:min-h-[540px] sm:px-8 sm:pb-10"
+          style={{
+            background:
+              "radial-gradient(60% 55% at 50% 42%, rgba(139,92,246,0.34) 0%, transparent 65%), radial-gradient(45% 45% at 15% 85%, rgba(56,189,248,0.18) 0%, transparent 62%), linear-gradient(160deg, #24104D 0%, #160A30 55%, #0F0722 100%)",
+          }}
         >
-          {/* Corner editorial micro-copy */}
-          <p className="absolute top-5 left-5 z-30 hidden max-w-[200px] text-xs leading-relaxed text-white/75 sm:block">
-            Graphic Design, UI/UX,
-            <br />
-            Creative Direction &amp; Full-Stack Web
-          </p>
+          {/* Graphic-design canvas backdrop (bezier paths, artboard frames & color swatches) */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1000 560"
+            fill="none"
+            className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-35"
+          >
+            <path
+              d="M-20 420 C 200 100, 480 540, 1020 140"
+              stroke="#C4B5FD"
+              strokeWidth="1.5"
+              strokeDasharray="8 8"
+            />
+            <path
+              d="M-40 160 C 260 440, 680 60, 1040 360"
+              stroke="#38BDF8"
+              strokeWidth="1.2"
+              strokeDasharray="5 9"
+            />
+            <rect
+              x="70"
+              y="110"
+              width="140"
+              height="92"
+              rx="10"
+              stroke="#C4B5FD"
+              strokeOpacity="0.4"
+              strokeWidth="1.2"
+            />
+            <rect
+              x="790"
+              y="260"
+              width="130"
+              height="160"
+              rx="12"
+              stroke="#38BDF8"
+              strokeOpacity="0.35"
+              strokeWidth="1.2"
+            />
+            <circle cx="240" cy="240" r="5" fill="#38BDF8" />
+            <circle cx="760" cy="180" r="5" fill="#FDE047" />
+          </svg>
 
-          <p className="absolute top-5 right-5 z-30 hidden max-w-[250px] text-right text-xs leading-relaxed text-white/75 sm:block">
+          {/* Subtle color swatch bar top-left */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-5 left-5 z-30 hidden items-center gap-1.5 sm:flex"
+          >
+            {["#6D28D9", "#C4B5FD", "#38BDF8", "#FDE047"].map((hex) => (
+              <span
+                key={hex}
+                style={{ backgroundColor: hex }}
+                className="h-3 w-3 rounded-full border border-white/30"
+              />
+            ))}
+            <span className="ml-2 text-xs text-white/75">
+              Design · Code · Photo
+            </span>
+          </div>
+
+          <p className="absolute top-5 right-5 z-30 hidden max-w-[260px] text-right text-xs leading-relaxed text-white/78 sm:block">
             {topRightNote}
           </p>
 
-          <p className="absolute bottom-5 left-5 z-30 hidden text-xs font-medium text-lilac/80 sm:block">
+          <p className="absolute bottom-5 left-5 z-30 hidden text-xs font-medium text-lilac/85 sm:block">
             {t.founder.heading} —
           </p>
 
           <p className="absolute right-5 bottom-5 z-30 hidden text-xs text-white/65 sm:block">
-            {locale === "id"
-              ? "Dari Malang, Untuk Karya Nyata —"
-              : "From Malang, Built to Stand Out —"}
+            Malang, Indonesia —
           </p>
 
-          {/* Back Giant Bold Headline (Parallax Layer 1) */}
+          {/* Back Giant Bold Typography (Layer 1) */}
           <div
             ref={backTextRef}
             style={{
               willChange: "transform",
-              transition: "transform 180ms ease-out",
+              transition: "transform 160ms ease-out",
             }}
-            className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center text-center select-none"
+            className="pointer-events-none absolute inset-x-0 top-[44%] z-10 flex -translate-y-1/2 flex-col items-center text-center select-none"
           >
             {bigLines.map((line) => (
               <span
                 key={line}
-                className="font-display text-[clamp(2.5rem,9vw,6.4rem)] leading-[0.9] font-bold tracking-[-0.04em] text-white/90"
+                className="font-display text-[clamp(2.4rem,8.8vw,6.2rem)] leading-[0.9] font-bold tracking-[-0.04em] text-white/92"
               >
                 {line}
               </span>
             ))}
           </div>
 
-          {/* Floating playful starbursts (Parallax Layer 3) */}
+          {/* Floating Creative Tool Badges (Figma, VS Code, Camera, Pen Tool) */}
           <div
-            ref={decorLeftRef}
+            ref={figmaRef}
             style={{
+              transform: "translate3d(0, 0, 0) rotate(-8deg)",
               willChange: "transform",
-              transition: "transform 220ms ease-out",
+              transition: "transform 180ms ease-out",
             }}
-            className="pointer-events-none absolute bottom-[22%] left-[7%] z-30 hidden sm:block"
+            className="pointer-events-none absolute top-[24%] left-[9%] z-30 hidden h-14 w-14 items-center justify-center rounded-2xl border border-white/25 bg-[#1B0D36]/90 shadow-xl sm:flex"
           >
-            <StarburstIcon color="#A3E635" className="h-14 w-14 sm:h-16 sm:w-16" />
+            <FigmaBadgeIcon />
           </div>
 
           <div
-            ref={decorRightRef}
+            ref={vscodeRef}
             style={{
+              transform: "translate3d(0, 0, 0) rotate(10deg)",
               willChange: "transform",
-              transition: "transform 220ms ease-out",
+              transition: "transform 180ms ease-out",
             }}
-            className="pointer-events-none absolute top-[24%] right-[8%] z-30 hidden sm:block"
+            className="pointer-events-none absolute top-[24%] right-[9%] z-30 hidden h-14 w-14 items-center justify-center rounded-2xl border border-white/25 bg-[#1B0D36]/90 shadow-xl sm:flex"
           >
-            <StarburstIcon color="#FDE047" className="h-12 w-12 sm:h-16 sm:w-16" />
+            <VsCodeBadgeIcon />
           </div>
 
-          {/* Center Lenticular Founder Portrait (Parallax Layer 2) */}
           <div
-            ref={photoRef}
+            ref={cameraRef}
             style={{
+              transform: "translate3d(0, 0, 0) rotate(6deg)",
               willChange: "transform",
-              transition: "transform 140ms ease-out",
+              transition: "transform 180ms ease-out",
             }}
-            className="relative z-20 mx-auto w-[220px] sm:w-[270px] md:w-[290px]"
+            className="pointer-events-none absolute bottom-[26%] left-[13%] z-30 hidden h-13 w-13 items-center justify-center rounded-2xl border border-white/25 bg-[#1B0D36]/90 text-lilac shadow-xl sm:flex"
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[22px] border-2 border-white/25 bg-plum shadow-[0_26px_60px_-20px_rgba(0,0,0,0.75)]">
-              <Image
-                src={ASSETS.founder1}
-                alt={STUDIO.founderName}
-                fill
-                sizes="(max-width: 640px) 220px, 290px"
-                className="object-cover"
-              />
-              <Image
-                src={ASSETS.founder2}
-                alt=""
-                aria-hidden="true"
-                fill
-                sizes="(max-width: 640px) 220px, 290px"
-                className="object-cover transition-opacity duration-150"
-                style={{ opacity: blend / 100 }}
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#14092B]/80 to-transparent"
-              />
-            </div>
+            <Camera className="h-6 w-6" aria-hidden="true" />
           </div>
 
-          {/* Bottom bold tagline + compact controls */}
-          <div className="relative z-30 mt-5 text-center">
-            <p className="text-xs font-medium text-lilac sm:hidden">
-              {t.founder.heading}
-            </p>
-            <h2 className="heading-glow mt-0.5 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <div
+            ref={penRef}
+            style={{
+              transform: "translate3d(0, 0, 0) rotate(-12deg)",
+              willChange: "transform",
+              transition: "transform 180ms ease-out",
+            }}
+            className="pointer-events-none absolute right-[13%] bottom-[26%] z-30 hidden h-13 w-13 items-center justify-center rounded-2xl border border-white/25 bg-[#1B0D36]/90 text-select shadow-xl sm:flex"
+          >
+            <PenTool className="h-6 w-6" aria-hidden="true" />
+          </div>
+
+          {/* Transparent Cutout Founder Portrait standing IN FRONT of the giant text */}
+          <div
+            ref={cutoutRef}
+            style={{
+              willChange: "transform",
+              transition: "transform 120ms ease-out",
+            }}
+            className="pointer-events-none relative z-20 mx-auto h-[340px] w-[200px] sm:h-[420px] sm:w-[250px] md:h-[450px] md:w-[270px]"
+          >
+            <Image
+              src={ASSETS.founderCutout}
+              alt={STUDIO.founderName}
+              fill
+              priority
+              sizes="(max-width: 640px) 200px, 270px"
+              className="object-contain object-bottom"
+            />
+          </div>
+
+          {/* Soft bottom gradient fading the lower hem neatly into the caption */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-25 h-44 bg-gradient-to-t from-[#120826] via-[#120826]/90 to-transparent"
+          />
+
+          {/* Bottom Name + CTA */}
+          <div className="relative z-30 -mt-12 text-center">
+            <h2 className="heading-glow font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
               {STUDIO.founderName}
             </h2>
-            <p className="mt-0.5 text-xs font-medium text-white/80 sm:text-sm">
+            <p className="mt-0.5 text-xs font-medium text-lilac sm:text-sm">
               {STUDIO.founderRole[locale]}
             </p>
-
-            {/* Compact slider to flip lenticular expression on touch devices too */}
-            <div className="mx-auto mt-3 max-w-[180px]">
-              <label htmlFor="lenticular-slider" className="sr-only">
-                {t.founder.sliderLabel}
-              </label>
-              <input
-                id="lenticular-slider"
-                type="range"
-                min={0}
-                max={100}
-                value={blend}
-                onChange={(e) => setBlend(Number(e.target.value))}
-                className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/25 accent-lilac"
-              />
-            </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
               <CvPreviewButton variant="light" />
