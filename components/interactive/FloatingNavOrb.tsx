@@ -243,23 +243,36 @@ export function FloatingNavOrb() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.22 }}
+              transition={{ duration: 0.18 }}
               onClick={() => {
                 setOpen(false);
                 orbButtonRef.current?.focus();
               }}
               aria-hidden="true"
-              className="fixed inset-0 z-40 bg-[#080312]/80 backdrop-blur-lg"
+              style={{
+                backgroundColor: "rgba(8, 3, 18, 0.86)",
+                backdropFilter: "blur(14px)",
+                WebkitBackdropFilter: "blur(14px)",
+              }}
+              className="fixed inset-0 z-[75]"
             />
 
             <motion.nav
               key="orb-panel"
               aria-label={t.orb.label}
-              initial={{ opacity: 0, y: 24, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 18, scale: 0.96 }}
-              transition={{ duration: 0.26, ease: MOTION_EASE }}
-              className="fixed inset-x-4 top-1/2 z-50 mx-auto max-w-sm -translate-y-1/2 overflow-hidden rounded-[26px] border border-white/15 bg-[#140A29]/95 p-5 text-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)]"
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.94 }}
+              transition={{ duration: 0.22, ease: MOTION_EASE }}
+              style={{
+                backgroundColor: "#160A2B",
+                width: "min(360px, calc(100vw - 32px))",
+                left: "50%",
+                top: "50%",
+                x: "-50%",
+                y: "-50%",
+              }}
+              className="fixed z-[80] overflow-hidden rounded-[26px] border border-white/20 p-5 text-white shadow-[0_30px_90px_-10px_rgba(0,0,0,0.95)]"
             >
               {/* Panel header */}
               <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
@@ -361,7 +374,7 @@ export function FloatingNavOrb() {
 
       {/* Fixed Draggable Orb Trigger */}
       <div
-        className="fixed z-50"
+        className="fixed z-[85]"
         style={{
           left: displayX,
           top: displayY,

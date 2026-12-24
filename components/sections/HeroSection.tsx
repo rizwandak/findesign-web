@@ -117,11 +117,6 @@ export function HeroSection() {
         aria-hidden="true"
         className="hero-grain pointer-events-none absolute inset-0 z-0"
       />
-      {/* Subtle neon-yellow ambient light blended with purple hero */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 left-1/2 z-0 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FACC15]/12 blur-[120px]"
-      />
 
       {/* Transparent rings & Figma pen-tool decorative shapes */}
       <div

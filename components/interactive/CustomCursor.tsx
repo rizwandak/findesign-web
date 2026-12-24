@@ -25,7 +25,7 @@ export function CustomCursor() {
     const renderFrame = () => {
       rafId = 0;
       if (glowRef.current) {
-        glowRef.current.style.transform = `translate3d(${lastX - 170}px, ${lastY - 170}px, 0)`;
+        glowRef.current.style.transform = `translate3d(${lastX - 80}px, ${lastY - 80}px, 0)`;
         if (!isVisible) glowRef.current.style.opacity = "1";
       }
       if (pointerRef.current) {
@@ -40,7 +40,7 @@ export function CustomCursor() {
       lastY = e.clientY;
       // Direct sync update on pointer move for minimum latency
       if (glowRef.current) {
-        glowRef.current.style.transform = `translate3d(${lastX - 170}px, ${lastY - 170}px, 0)`;
+        glowRef.current.style.transform = `translate3d(${lastX - 80}px, ${lastY - 80}px, 0)`;
         glowRef.current.style.opacity = "1";
       }
       if (pointerRef.current) {
@@ -84,12 +84,12 @@ export function CustomCursor() {
         aria-hidden="true"
         style={{
           opacity: 0,
-          width: 340,
-          height: 340,
+          width: 160,
+          height: 160,
           willChange: "transform",
-          transform: "translate3d(-400px, -400px, 0)",
+          transform: "translate3d(-300px, -300px, 0)",
           background:
-            "radial-gradient(circle, rgba(250,204,21,0.28) 0%, rgba(234,179,8,0.14) 28%, rgba(109,40,217,0.1) 52%, transparent 72%)",
+            "radial-gradient(circle, rgba(250,204,21,0.34) 0%, rgba(234,179,8,0.14) 38%, transparent 72%)",
         }}
         className="pointer-events-none fixed top-0 left-0 z-[38] rounded-full mix-blend-screen"
       />
