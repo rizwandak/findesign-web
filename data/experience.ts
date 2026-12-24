@@ -6,20 +6,36 @@ export interface ExperienceMedia {
   sample?: boolean;
 }
 
-export interface ExperienceItem {
+export interface ExperienceSubItem {
   id: string;
-  period: string;
   role: LocalizedText;
   organization: string;
   logo?: string;
   initials: string;
   accent: string;
-  subItems?: string[];
+  points: {
+    id: string[];
+    en: string[];
+  };
+  docs?: ExperienceMedia[];
+  certificates?: ExperienceMedia[];
+}
+
+export interface ExperienceItem {
+  id: string;
+  period: string;
+  role: LocalizedText;
+  organization: string;
+  cabinet?: string;
+  logo?: string;
+  initials: string;
+  accent: string;
   summary: LocalizedText;
   points: {
     id: string[];
     en: string[];
   };
+  children?: ExperienceSubItem[];
   docs?: ExperienceMedia[];
   certificates?: ExperienceMedia[];
   tag: LocalizedText;
@@ -93,44 +109,45 @@ export const EDUCATION_ITEMS: EducationItem[] = [
 
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
-    id: "bod-bem-2026",
+    id: "sge-2026",
     period: "2026",
     role: {
-      id: "Director of Development (BoD)",
-      en: "Director of Development (BoD)",
+      id: "Director of Development (Menteri Koordinator Pengembangan)",
+      en: "Director of Development",
     },
-    organization: "BEM FILKOM Universitas Brawijaya",
+    organization: "SGE FILKOM UB 2026",
+    cabinet: "Kabinet Bumi Cakrawala",
     logo: "/logos/sge.png",
-    initials: "BF",
+    initials: "BC",
     accent: "#6D28D9",
     summary: {
-      id: "Mengarahkan strategi pengembangan dan koordinasi lintas kementerian di jajaran BoD.",
-      en: "Leading strategic development direction and cross-ministry coordination within the Board of Directors.",
+      id: "Membawahi 3 kementerian: Human Capital (PSDM), Talent Growth (MINBAK), dan Creative Enterprise (EKRAF).",
+      en: "Overseeing 3 ministries: Human Capital, Talent Growth, and Creative Enterprise.",
     },
     points: {
       id: [
-        "Mengawasi arah strategis pengembangan program organisasi.",
-        "Berkoordinasi lintas kementerian untuk keselarasan eksekusi.",
+        "Membawahi 3 kementerian: Human Capital Ministry (PSDM), Talent Growth Ministry (MINBAK), dan Creative Enterprise Ministry (EKRAF).",
+        "Mengarahkan pengembangan program dan koordinasi lintas kementerian.",
       ],
       en: [
-        "Oversee strategic direction for organizational development programs.",
-        "Coordinate across ministries to keep execution aligned.",
+        "Oversee 3 ministries: Human Capital, Talent Growth, and Creative Enterprise.",
+        "Align strategic development programs across ministries.",
       ],
     },
     docs: [
       {
         src: "/pengalaman/contoh-dok.svg",
         alt: {
-          id: "Contoh slot foto dokumentasi kegiatan 1",
-          en: "Sample documentation photo slot 1",
+          id: "Contoh slot dokumentasi SGE 2026 1",
+          en: "Sample SGE 2026 documentation 1",
         },
         sample: true,
       },
       {
         src: "/pengalaman/contoh-dok.svg",
         alt: {
-          id: "Contoh slot foto dokumentasi kegiatan 2",
-          en: "Sample documentation photo slot 2",
+          id: "Contoh slot dokumentasi SGE 2026 2",
+          en: "Sample SGE 2026 documentation 2",
         },
         sample: true,
       },
@@ -139,176 +156,231 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       {
         src: "/pengalaman/contoh-sertifikat.svg",
         alt: {
-          id: "Contoh slot sertifikat pengalaman BEM FILKOM UB",
-          en: "Sample slot for BEM FILKOM UB experience certificate",
+          id: "Contoh slot sertifikat SGE 2026",
+          en: "Sample SGE 2026 certificate",
         },
         sample: true,
       },
     ],
-    tag: { id: "Kepemimpinan", en: "Leadership" },
+    children: [
+      {
+        id: "filkom-merch-2026",
+        role: {
+          id: "Direktur Teknis",
+          en: "Technical Director",
+        },
+        organization: "FILKOM Merchandise (Creative Enterprise Ministry)",
+        logo: "/logos/fm.jpg",
+        initials: "FM",
+        accent: "#0891B2",
+        points: {
+          id: [
+            "Turun langsung menangani sisi teknis platform filkommerch.com.",
+            "Mendukung operasional dengan transaksi Rp50 juta+ dan 1.200+ produk terjual.",
+          ],
+          en: [
+            "Hands-on technical direction for filkommerch.com.",
+            "Supporting operations handling Rp50M+ in transactions and 1,200+ products sold.",
+          ],
+        },
+      },
+    ],
+    tag: { id: "Kabinet", en: "Cabinet" },
   },
   {
-    id: "tech-dir-merch-2026",
-    period: "2026",
-    role: {
-      id: "Technical Director",
-      en: "Technical Director",
-    },
-    organization: "FILKOM Merchandise 2026",
-    logo: "/logos/fm.jpg",
-    initials: "FM",
-    accent: "#0891B2",
-    summary: {
-      id: "Memimpin sisi teknis dan platform digital penjualan filkommerch.com.",
-      en: "Leading technical execution and the digital commerce platform behind filkommerch.com.",
-    },
-    points: {
-      id: [
-        "Mendukung operasional digital dengan transaksi Rp50 juta+ dan 1.200+ produk terjual.",
-        "Mengelola alur teknis website dan kebutuhan katalog daring.",
-      ],
-      en: [
-        "Support digital operations handling Rp50M+ in transactions and 1,200+ products sold.",
-        "Manage website technical workflows and online catalog needs.",
-      ],
-    },
-    tag: { id: "Teknis", en: "Technical" },
-  },
-  {
-    id: "chief-tg-2025",
+    id: "sge-2025",
     period: "2025",
     role: {
       id: "Chief of Talent Growth Ministry",
       en: "Chief of Talent Growth Ministry",
     },
-    organization: "BEM FILKOM Universitas Brawijaya",
-    logo: "/logos/sge.png",
-    initials: "BF",
-    accent: "#6D28D9",
-    summary: {
-      id: "Memimpin inisiatif kementerian dan program pengembangan talenta mahasiswa fakultas.",
-      en: "Led ministry initiatives and faculty-wide student talent growth programs.",
-    },
-    points: {
-      id: [
-        "Mengkoordinasikan tim dalam pelaksanaan program pengembangan mahasiswa.",
-        "Menjaga ritme kerja dan kolaborasi antar anggota kementerian.",
-      ],
-      en: [
-        "Coordinated the team across student development programs.",
-        "Maintained workflow rhythm and collaboration across ministry members.",
-      ],
-    },
-    tag: { id: "Kepemimpinan", en: "Leadership" },
-  },
-  {
-    id: "vice-coord-pkkmb-2025",
-    period: "2025",
-    role: {
-      id: "Vice Coordinator of DDM",
-      en: "Vice Coordinator of DDM",
-    },
-    organization: "PKKMB FILKOM 2025",
-    logo: "/logos/pkkmb.png",
-    initials: "PK",
+    organization: "SGE FILKOM UB 2025",
+    cabinet: "Kabinet Vox Aeterna",
+    logo: "/logos/voxa.png",
+    initials: "VA",
     accent: "#7C3AED",
     summary: {
-      id: "Turut mengarahkan desain, dokumentasi, dan multimedia untuk orientasi fakultas.",
-      en: "Co-led design, documentation, and multimedia for faculty orientation.",
+      id: "Memimpin Kementerian Pengembangan Talenta pada era perubahan nama dari BEM menjadi SGE.",
+      en: "Led the Talent Growth Ministry during the transition from BEM to SGE.",
     },
     points: {
       id: [
-        "Menjaga konsistensi arahan visual dan alur produksi multimedia.",
-        "Mendampingi koordinasi kreatif bersama panitia lintas divisi.",
+        "Memimpin Kementerian Talent Growth di SGE (Student Government Executive) FILKOM UB.",
+        "Mengawal 4 program kerja utama sebagai Steering Committee.",
       ],
       en: [
-        "Maintained visual consistency and multimedia production workflows.",
-        "Supported creative coordination across event divisions.",
+        "Led the Talent Growth Ministry at SGE FILKOM UB.",
+        "Guided 4 core ministry programs as Steering Committee.",
       ],
     },
-    tag: { id: "DDM", en: "DDM" },
+    children: [
+      {
+        id: "sc-2025",
+        role: {
+          id: "Steering Committee (4 Proker)",
+          en: "Steering Committee (4 Programs)",
+        },
+        organization:
+          "Artropolis 2025, House of Technology 8.0, MAWAPRES FILKOM UB 2026, Seeker Corner",
+        initials: "SC",
+        accent: "#4F46E5",
+        points: {
+          id: [
+            "Artropolis 2025",
+            "House of Technology 8.0",
+            "MAWAPRES FILKOM UB 2026",
+            "Seeker Corner",
+          ],
+          en: [
+            "Artropolis 2025",
+            "House of Technology 8.0",
+            "MAWAPRES FILKOM UB 2026",
+            "Seeker Corner",
+          ],
+        },
+      },
+      {
+        id: "pkkmb-2025",
+        role: {
+          id: "Wakil Ketua Divisi DDM",
+          en: "Vice Head of DDM Division",
+        },
+        organization: "PKKMB & Startup Academy 2025",
+        initials: "PK",
+        accent: "#6D28D9",
+        points: {
+          id: [
+            "Turut mengarahkan desain, dokumentasi, dan multimedia orientasi fakultas.",
+          ],
+          en: [
+            "Co-led design, documentation, and multimedia for faculty orientation.",
+          ],
+        },
+      },
+    ],
+    tag: { id: "Kabinet", en: "Cabinet" },
   },
   {
-    id: "sc-2025",
+    id: "inescom-2025",
     period: "2025",
     role: {
-      id: "Steering Committee",
-      en: "Steering Committee",
+      id: "Panitia Divisi Acara",
+      en: "Event Division Committee",
     },
-    organization: "HOLOGY 8.0, Artropolis 2025, Mawapres FILKOM UB 2026",
-    logo: "/logos/filkom-event.png",
-    initials: "SC",
-    accent: "#4F46E5",
-    subItems: ["HOLOGY 8.0", "Artropolis 2025", "Mawapres FILKOM UB 2026"],
+    organization: "INESCOM — International Essay Competition (FILKOM UB)",
+    initials: "IN",
+    accent: "#0284C7",
     summary: {
-      id: "Memberikan arahan strategis dan penyelarasan operasional untuk kegiatan besar fakultas.",
-      en: "Provided strategic guidance and operational alignment for major faculty events.",
+      id: "Kompetisi esai internasional di FILKOM UB dengan peserta dari 20+ negara.",
+      en: "International essay competition at FILKOM UB with participants from 20+ countries.",
     },
     points: {
       id: [
-        "Mendampingi pengambilan keputusan strategis panitia.",
-        "Membantu penyelarasan kebutuhan visual, teknis, dan operasional.",
+        "Terlibat dalam perencanaan dan pelaksanaan divisi acara.",
+        "Diikuti peserta dari 20+ negara (di luar struktur SGE).",
       ],
       en: [
-        "Advised committees on key strategic decisions.",
-        "Helped align visual, technical, and operational needs.",
+        "Contributed to event planning and execution.",
+        "Welcomed participants from 20+ countries (outside SGE).",
       ],
     },
-    tag: { id: "Pengarah", en: "Advisory" },
+    tag: { id: "Event", en: "Event" },
   },
   {
-    id: "coord-ddm-artropolis-2024",
+    id: "bem-2024",
     period: "2024",
     role: {
-      id: "Coordinator of DDM",
-      en: "Coordinator of DDM",
+      id: "Staff Kementerian Minat Bakat",
+      en: "Staff of Talent & Interest Ministry",
     },
-    organization: "Artropolis 2024",
-    logo: "/logos/artropolis.png",
-    initials: "AR",
+    organization: "BEM FILKOM UB 2024",
+    cabinet: "Kabinet Arthakara",
+    logo: "/logos/arthakara.png",
+    initials: "AK",
     accent: "#9333EA",
     summary: {
-      id: "Mengarahkan identitas visual, produksi desain, dan dokumentasi acara.",
-      en: "Directed visual identity, design production, and event documentation.",
+      id: "Berperan aktif dalam desain, dokumentasi, multimedia, event planning, dan mentoring.",
+      en: "Active across design, documentation, multimedia, event planning, and mentoring.",
     },
     points: {
       id: [
-        "Memimpin tim desain, dokumentasi, dan multimedia.",
-        "Menjaga kualitas dan konsistensi seluruh aset publikasi.",
+        "Staff Kementerian Minat Bakat BEM FILKOM UB Kabinet Arthakara.",
+        "Aktif di berbagai kepanitiaan proker kementerian & fakultas.",
       ],
       en: [
-        "Led the design, documentation, and multimedia team.",
-        "Ensured quality and consistency across publication assets.",
+        "Staff of Talent & Interest Ministry, BEM FILKOM UB Arthakara Cabinet.",
+        "Active across ministry and faculty-wide event committees.",
       ],
     },
-    tag: { id: "DDM", en: "DDM" },
-  },
-  {
-    id: "staff-ddm-2024",
-    period: "2024",
-    role: {
-      id: "Staff of Design, Documentation, and Multimedia",
-      en: "Staff of Design, Documentation, and Multimedia",
-    },
-    organization: "WE CUP, Champions Talk, Mawapres FILKOM UB 2025",
-    logo: "/logos/filkom-event.png",
-    initials: "DD",
-    accent: "#7E22CE",
-    subItems: ["WE CUP", "Champions Talk", "Mawapres FILKOM UB 2025"],
-    summary: {
-      id: "Memproduksi aset visual, dokumentasi, dan materi multimedia bersama panitia acara.",
-      en: "Produced visual assets, event coverage, and multimedia deliverables with committees.",
-    },
-    points: {
-      id: [
-        "Mengerjakan desain publikasi dan materi promosi acara.",
-        "Mendokumentasikan rangkaian kegiatan secara rapi.",
-      ],
-      en: [
-        "Created event publication graphics and promotional materials.",
-        "Documented event activities cleanly.",
-      ],
-    },
-    tag: { id: "Produksi", en: "Production" },
+    children: [
+      {
+        id: "ddm-lead-2024",
+        role: {
+          id: "Ketua Divisi DDM",
+          en: "Head of DDM Division",
+        },
+        organization:
+          "Artropolis 2024, WE CUP 2024, Mawapres FILKOM UB 2025, Champions Talk 2024",
+        initials: "DD",
+        accent: "#7E22CE",
+        points: {
+          id: [
+            "Artropolis 2024",
+            "WE CUP 2024",
+            "Mawapres FILKOM UB 2025 (diselenggarakan 2024)",
+            "Champions Talk 2024",
+          ],
+          en: [
+            "Artropolis 2024",
+            "WE CUP 2024",
+            "Mawapres FILKOM UB 2025 (held in 2024)",
+            "Champions Talk 2024",
+          ],
+        },
+      },
+      {
+        id: "pkkmb-2024",
+        role: {
+          id: "Staf Fasilitator",
+          en: "Facilitator Staff",
+        },
+        organization: "PKKMB & Startup Academy 2024",
+        initials: "PK",
+        accent: "#6D28D9",
+        points: {
+          id: ["Mendampingi mahasiswa baru selama rangkaian orientasi."],
+          en: ["Guided incoming students through orientation programs."],
+        },
+      },
+      {
+        id: "schotival-2024",
+        role: {
+          id: "Staf Event Planner",
+          en: "Event Planner Staff",
+        },
+        organization: "SCHOTIVAL 2024",
+        initials: "SC",
+        accent: "#4F46E5",
+        points: {
+          id: ["Menyusun konsep dan alur kegiatan SCHOTIVAL 2024."],
+          en: ["Planned event concept and rundowns for SCHOTIVAL 2024."],
+        },
+      },
+      {
+        id: "mentor-2024",
+        role: {
+          id: "Mentor Staf Muda",
+          en: "Junior Staff Mentor",
+        },
+        organization: "Kementerian Minat Bakat 2024",
+        initials: "MN",
+        accent: "#A855F7",
+        points: {
+          id: ["Membimbing staf muda Kementerian Minat Bakat 2024."],
+          en: ["Mentored junior staff of the Talent & Interest Ministry."],
+        },
+      },
+    ],
+    tag: { id: "Kabinet", en: "Cabinet" },
   },
 ];

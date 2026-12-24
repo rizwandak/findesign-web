@@ -26,7 +26,6 @@ import { cn } from "@/lib/utils";
 
 type TabId = "work" | "education";
 const ALL_YEAR = "all";
-const INITIAL_VISIBLE_COUNT = 3;
 
 function StackedMediaPreview({
   media,
@@ -38,10 +37,10 @@ function StackedMediaPreview({
   if (media.length === 0) return null;
 
   return (
-    <div className="relative flex h-[116px] w-[200px] items-center">
+    <div className="relative flex h-[110px] w-[196px] items-center">
       {media.slice(0, 3).map((m, i) => {
         const rotate = i === 0 ? -5 : i === 1 ? 3 : 8;
-        const offsetX = i * 24;
+        const offsetX = i * 22;
         const offsetY = i * -2;
         return (
           <div
@@ -52,7 +51,7 @@ function StackedMediaPreview({
               zIndex: 10 + i,
               transform: `rotate(${rotate}deg)`,
             }}
-            className="absolute w-[152px] overflow-hidden rounded-[12px] border border-white/25 bg-[#1B0D36] shadow-[0_14px_30px_-10px_rgba(0,0,0,0.8)]"
+            className="absolute w-[148px] overflow-hidden rounded-[12px] border border-white/25 bg-[#1B0D36] shadow-[0_14px_30px_-10px_rgba(0,0,0,0.8)]"
           >
             <AssetImage
               src={m.src}
@@ -63,11 +62,6 @@ function StackedMediaPreview({
           </div>
         );
       })}
-      {media.length > 3 && (
-        <span className="absolute right-0 bottom-0 z-30 rounded-full bg-violet px-2 py-0.5 text-[10px] font-bold text-white shadow">
-          +{media.length - 3}
-        </span>
-      )}
     </div>
   );
 }
@@ -76,7 +70,6 @@ export function ExperienceSection() {
   const { locale, t, playSound } = usePortfolio();
   const [activeTab, setActiveTab] = useState<TabId>("work");
   const [selectedYear, setSelectedYear] = useState<string>(ALL_YEAR);
-  const [showAll, setShowAll] = useState(false);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [modalEntry, setModalEntry] = useState<DetailModalEntry | null>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -90,14 +83,6 @@ export function ExperienceSection() {
     if (selectedYear === ALL_YEAR) return EXPERIENCE_ITEMS;
     return EXPERIENCE_ITEMS.filter((item) => item.period === selectedYear);
   }, [selectedYear]);
-
-  const hasHiddenItems =
-    selectedYear === ALL_YEAR && filteredItems.length > INITIAL_VISIBLE_COUNT;
-
-  const visibleItems =
-    hasHiddenItems && !showAll
-      ? filteredItems.slice(0, INITIAL_VISIBLE_COUNT)
-      : filteredItems;
 
   const { scrollYProgress } = useScroll({
     target: timelineRef,
@@ -124,7 +109,7 @@ export function ExperienceSection() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            {/* Primary Tabs: Pekerjaan | Pendidikan */}
+            {/* Tabs */}
             <div
               role="tablist"
               aria-label={
@@ -192,7 +177,6 @@ export function ExperienceSection() {
                       onClick={() => {
                         playSound("service");
                         setSelectedYear(year);
-                        if (year !== ALL_YEAR) setShowAll(true);
                       }}
                       aria-pressed={active}
                       className={cn(
@@ -216,7 +200,7 @@ export function ExperienceSection() {
           </div>
         </div>
 
-        {/* Shared Timeline Container */}
+        {/* Shared Timeline */}
         <div className="relative mt-7">
           <div ref={timelineRef} className="relative">
             <div
@@ -237,11 +221,11 @@ export function ExperienceSection() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.22, ease: MOTION_EASE }}
-                  className="space-y-3"
+                  className="space-y-4"
                 >
-                  {visibleItems.map((item, idx) => {
+                  {filteredItems.map((item, idx) => {
                     const isLeft = idx % 2 === 0;
-                    const prevYear = visibleItems[idx - 1]?.period;
+                    const prevYear = filteredItems[idx - 1]?.period;
                     const showYearBadge = item.period !== prevYear;
                     const media = [
                       ...(item.docs ?? []),
@@ -260,11 +244,11 @@ export function ExperienceSection() {
                           </div>
                         )}
 
-                        <div className="relative grid grid-cols-1 items-center md:grid-cols-2 md:gap-9">
+                        <div className="relative grid grid-cols-1 items-start md:grid-cols-2 md:gap-9">
                           <span
                             aria-hidden="true"
                             className={cn(
-                              "absolute top-5 left-[9px] z-10 h-3.5 w-3.5 rounded-full border-2 border-[#160A30] transition-transform duration-150 md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2",
+                              "absolute top-6 left-[9px] z-10 h-3.5 w-3.5 rounded-full border-2 border-[#160A30] transition-transform duration-150 md:left-1/2 md:-translate-x-1/2",
                               isHovered ? "scale-125 bg-select" : "bg-lilac"
                             )}
                           />
@@ -272,14 +256,15 @@ export function ExperienceSection() {
                           <span
                             aria-hidden="true"
                             className={cn(
-                              "pointer-events-none absolute top-1/2 hidden h-[2px] w-4 -translate-y-1/2 bg-lilac/40 md:block",
+                              "pointer-events-none absolute top-[30px] hidden h-[2px] w-4 bg-lilac/40 md:block",
                               isLeft ? "right-1/2 mr-1.5" : "left-1/2 ml-1.5"
                             )}
                           />
 
+                          {/* Parent cabinet card + indented children */}
                           <div
                             className={cn(
-                              "pl-10 md:pl-0",
+                              "space-y-2 pl-10 md:pl-0",
                               isLeft
                                 ? "md:col-start-1 md:row-start-1 md:pr-2"
                                 : "md:col-start-2 md:row-start-1 md:pl-2"
@@ -297,7 +282,7 @@ export function ExperienceSection() {
                                 "w-full cursor-pointer rounded-[16px] border bg-[#160A2B]/85 px-4 py-3 text-left transition-all duration-150",
                                 isHovered
                                   ? "border-select"
-                                  : "border-white/12 hover:border-select/80"
+                                  : "border-white/14 hover:border-select/80"
                               )}
                             >
                               <div className="flex items-start gap-3">
@@ -306,11 +291,11 @@ export function ExperienceSection() {
                                   alt={item.organization}
                                   initials={item.initials}
                                   accent={item.accent}
-                                  className="h-9 w-9 rounded-lg text-xs"
+                                  className="h-10 w-10 rounded-lg text-xs"
                                 />
                                 <div className="min-w-0 flex-1">
-                                  <div className="flex items-center justify-between gap-2">
-                                    <h3 className="truncate font-display text-sm font-bold text-white sm:text-base">
+                                  <div className="flex items-start justify-between gap-2">
+                                    <h3 className="font-display text-sm font-bold leading-snug text-white sm:text-base">
                                       {item.role[locale]}
                                     </h3>
                                     {hasMedia && (
@@ -323,29 +308,66 @@ export function ExperienceSection() {
                                       </span>
                                     )}
                                   </div>
-                                  <p className="truncate text-xs font-medium text-lilac/85">
+                                  <p className="mt-0.5 text-xs font-medium text-lilac/90">
                                     {item.organization}
+                                    {item.cabinet ? ` · ${item.cabinet}` : ""}
                                   </p>
-                                  <ul className="mt-2 space-y-1 text-xs leading-snug text-white/75">
-                                    {item.points[locale].map((pt, pIdx) => (
-                                      <li key={pIdx} className="flex gap-1.5">
-                                        <span
-                                          aria-hidden="true"
-                                          className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-lilac"
-                                        />
-                                        <span className="line-clamp-1">{pt}</span>
-                                      </li>
-                                    ))}
-                                  </ul>
                                 </div>
                               </div>
                             </button>
+
+                            {/* Indented nested programs/roles */}
+                            {item.children && item.children.length > 0 && (
+                              <div className="ml-5 space-y-1.5 border-l-2 border-lilac/25 pl-3">
+                                {item.children.map((sub) => (
+                                  <button
+                                    key={sub.id}
+                                    type="button"
+                                    onClick={() => {
+                                      playSound("primary");
+                                      setModalEntry({
+                                        kind: "work",
+                                        item: {
+                                          ...item,
+                                          id: sub.id,
+                                          role: sub.role,
+                                          organization: sub.organization,
+                                          logo: sub.logo ?? item.logo,
+                                          initials: sub.initials,
+                                          accent: sub.accent,
+                                          points: sub.points,
+                                          docs: sub.docs,
+                                          certificates: sub.certificates,
+                                        },
+                                      });
+                                    }}
+                                    className="flex w-full cursor-pointer items-center gap-2.5 rounded-[12px] border border-white/10 bg-[#1B0D36]/75 px-3 py-2 text-left transition-colors hover:border-select/70"
+                                  >
+                                    <OrgLogo
+                                      src={sub.logo}
+                                      alt={sub.organization}
+                                      initials={sub.initials}
+                                      accent={sub.accent}
+                                      className="h-7 w-7 rounded-md text-[10px]"
+                                    />
+                                    <div className="min-w-0 flex-1">
+                                      <p className="text-xs font-semibold leading-snug text-white">
+                                        {sub.role[locale]}
+                                      </p>
+                                      <p className="text-[11px] leading-snug text-white/65">
+                                        {sub.organization}
+                                      </p>
+                                    </div>
+                                  </button>
+                                ))}
+                              </div>
+                            )}
                           </div>
 
                           {/* Stacked hover media on opposite side (desktop) */}
                           <div
                             className={cn(
-                              "hidden md:row-start-1 md:flex",
+                              "hidden md:row-start-1 md:flex md:items-center",
                               isLeft
                                 ? "md:col-start-2 md:justify-start md:pl-2"
                                 : "md:col-start-1 md:justify-end md:pr-2"
@@ -382,7 +404,7 @@ export function ExperienceSection() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.22, ease: MOTION_EASE }}
-                  className="space-y-3"
+                  className="space-y-4"
                 >
                   {EDUCATION_ITEMS.map((edu, idx) => {
                     const isLeft = idx % 2 === 0;
@@ -400,7 +422,7 @@ export function ExperienceSection() {
                           <span
                             aria-hidden="true"
                             className={cn(
-                              "absolute top-5 left-[9px] z-10 h-3.5 w-3.5 rounded-full border-2 border-[#160A30] transition-transform duration-150 md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2",
+                              "absolute top-6 left-[9px] z-10 h-3.5 w-3.5 rounded-full border-2 border-[#160A30] transition-transform duration-150 md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2",
                               isHovered ? "scale-125 bg-select" : "bg-lilac"
                             )}
                           />
@@ -445,11 +467,11 @@ export function ExperienceSection() {
                                   alt={edu.institution}
                                   initials={edu.initials}
                                   accent={edu.accent}
-                                  className="h-9 w-9 rounded-lg text-xs"
+                                  className="h-10 w-10 rounded-lg text-xs"
                                 />
                                 <div className="min-w-0 flex-1">
                                   <div className="flex flex-wrap items-center justify-between gap-2">
-                                    <h3 className="truncate font-display text-sm font-bold text-white sm:text-base">
+                                    <h3 className="font-display text-sm font-bold leading-snug text-white sm:text-base">
                                       {edu.institution}
                                     </h3>
                                     <span className="shrink-0 rounded-full border border-select/40 bg-select/10 px-2 py-0.5 text-[10px] font-bold text-select">
@@ -482,36 +504,6 @@ export function ExperienceSection() {
               )}
             </AnimatePresence>
           </div>
-
-          {activeTab === "work" && hasHiddenItems && !showAll && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute right-0 bottom-0 left-0 z-20 h-24 bg-gradient-to-t from-[#160A30] via-[#160A30]/85 to-transparent"
-            />
-          )}
-
-          {activeTab === "work" && hasHiddenItems && (
-            <div className="relative z-30 mt-5 flex justify-center">
-              <button
-                type="button"
-                onClick={() => {
-                  playSound("primary");
-                  setShowAll((prev) => !prev);
-                }}
-                className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-lilac/40 bg-violet px-5 text-xs font-semibold text-white transition-all hover:bg-lilac hover:text-ink active:scale-[0.97] sm:text-sm"
-              >
-                <span>
-                  {showAll
-                    ? locale === "id"
-                      ? "Tampilkan lebih sedikit"
-                      : "Show less"
-                    : locale === "id"
-                      ? `Lihat selanjutnya (${filteredItems.length - INITIAL_VISIBLE_COUNT} lagi)`
-                      : `Show more (${filteredItems.length - INITIAL_VISIBLE_COUNT} more)`}
-                </span>
-              </button>
-            </div>
-          )}
         </div>
       </Container>
 
