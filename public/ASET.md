@@ -16,3 +16,20 @@ Status terakhir diperbarui saat persiapan MVP.
 | Dokumentasi pengalaman | `public/pengalaman/<id>/dok-01.webp` | ⏳ Belum ada | `<id>` sesuai `data/experience.ts` |
 | Sertifikat pengalaman | `public/pengalaman/<id>/sertifikat-01.webp` | ⏳ Belum ada | Pastikan NIM & nomor pribadi sudah disensor |
 | Logo skill | `public/skills/<nama>.svg` | ⏳ Belum ada | Fallback menggunakan ikon/teks bersih |
+
+## Studi Kasus FILKOM Merchandise (`/karya/filkom-merchandise`)
+
+| Aset | Path | Status | Catatan |
+| --- | --- | --- | --- |
+| Cover utama | `public/study-case/filkommerch/cover.webp` | ✅ Asli | Tampil di kartu showcase & hero ringkasan |
+| 01 Login & Harga Khusus UB | `public/study-case/filkommerch/screens/01-login.webp` | ⏳ Opsional | Isi properti `image` di `data/filkom-merchandise.ts` setelah file tersedia |
+| 02 Homepage | `public/study-case/filkommerch/screens/02-homepage.webp` | ⏳ Opsional | Isi properti `image` di `data/filkom-merchandise.ts` setelah file tersedia |
+| 03 Katalog Produk | `public/study-case/filkommerch/screens/03-katalog.webp` | ⏳ Opsional | Isi properti `image` di `data/filkom-merchandise.ts` setelah file tersedia |
+| 04 Detail Produk per Slug | `public/study-case/filkommerch/screens/04-produk-detail.webp` | ⏳ Opsional | Isi properti `image` di `data/filkom-merchandise.ts` setelah file tersedia |
+| 05 Checkout & QRIS Statis | `public/study-case/filkommerch/screens/05-checkout-qris.webp` | ⏳ Opsional | Isi properti `image` di `data/filkom-merchandise.ts` setelah file tersedia |
+| 06 Admin Dashboard | `public/study-case/filkommerch/screens/06-admin-dashboard.webp` | ⏳ Opsional | Isi properti `image` di `data/filkom-merchandise.ts` setelah file tersedia |
+| 07 Admin Transaksi | `public/study-case/filkommerch/screens/07-admin-transaksi.webp` | ⏳ Opsional | Isi properti `image` di `data/filkom-merchandise.ts` setelah file tersedia |
+| 08 Admin Produk | `public/study-case/filkommerch/screens/08-admin-produk.webp` | ⏳ Opsional | Isi properti `image` di `data/filkom-merchandise.ts` setelah file tersedia |
+| 09 Admin Kode Voucher | `public/study-case/filkommerch/screens/09-admin-voucher.webp` | ⏳ Opsional | Isi properti `image` di `data/filkom-merchandise.ts` setelah file tersedia |
+| 10 Admin Neraca Keuangan | `public/study-case/filkommerch/screens/10-admin-neraca.webp` | ⏳ Opsional | Isi properti `image` di `data/filkom-merchandise.ts` setelah file tersedia |
+

@@ -47,8 +47,8 @@ export const PROJECTS: ProjectItem[] = [
       id: "Platform E-Commerce Single-Store",
     },
     badge: {
-      en: "Rp50.000.000+ Revenue Milestone",
-      id: "Tonggak Omzet Rp50.000.000+",
+      en: "Rp55.000.000+ Revenue Milestone",
+      id: "Tonggak Omzet Rp55.000.000+",
     },
     description: {
       en: "An independent e-commerce platform developed for FILKOM Merchandise, enabling customers to explore products, manage shopping carts, place orders, and interact with an integrated administration system.",
@@ -76,8 +76,8 @@ export const PROJECTS: ProjectItem[] = [
         id: "FILKOM Merchandise membutuhkan toko online mandiri yang terdedikasi untuk menangani penjualan apparel dan merchandise resmi fakultas dengan identitas merek yang konsisten serta alur pemesanan terstruktur.",
       },
       businessContext: {
-        en: "Operating as a student-led merchandise unit at FILKOM Universitas Brawijaya, the business required reliable digital channels to support growing customer demand. The overall FILKOM Merchandise business has reached a total revenue milestone of over Rp50 million.",
-        id: "Beroperasi sebagai unit bisnis merchandise di FILKOM Universitas Brawijaya, bisnis ini membutuhkan kanal digital yang andal untuk mendukung permintaan pelanggan yang terus bertumbuh. Secara keseluruhan, bisnis FILKOM Merchandise telah mencapai tonggak omzet lebih dari Rp50 juta.",
+        en: "Operating as a student-led merchandise unit at FILKOM Universitas Brawijaya, the business required reliable digital channels to support growing customer demand. The overall FILKOM Merchandise business has reached a total revenue milestone of over Rp55 million.",
+        id: "Beroperasi sebagai unit bisnis merchandise di FILKOM Universitas Brawijaya, bisnis ini membutuhkan kanal digital yang andal untuk mendukung permintaan pelanggan yang terus bertumbuh. Secara keseluruhan, bisnis FILKOM Merchandise telah mencapai tonggak omzet lebih dari Rp55 juta.",
       },
       technicalContribution: {
         en: "As Technical Director of FILKOM Merchandise 2026, Rizwanda led the architecture and full-stack implementation of the storefront, shopping cart state, checkout flow, database integration, and integrated administrative dashboard.",
@@ -105,12 +105,12 @@ export const PROJECTS: ProjectItem[] = [
         en: [
           "Real-world business implementation supporting official merchandise operations",
           "Streamlined customer ordering and internal order administration",
-          "Contributed to a business that generated more than Rp50 million in total revenue",
+          "Contributed to a business that generated more than Rp55 million in total revenue",
         ],
         id: [
           "Implementasi bisnis nyata yang mendukung operasional penjualan merchandise resmi",
           "Mempermudah proses pemesanan pelanggan dan administrasi pesanan internal",
-          "Berkontribusi pada bisnis yang telah menghasilkan total omzet lebih dari Rp50 juta",
+          "Berkontribusi pada bisnis yang telah menghasilkan total omzet lebih dari Rp55 juta",
         ],
       },
     },

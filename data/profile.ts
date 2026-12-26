@@ -42,15 +42,15 @@ export const STUDIO = {
     en: "2023 BPI LPDP Kemendikbud RI Scholarship Awardee · Vocational Teacher Scheme",
   },
   founderBio: {
-    id: "Mahasiswa PTI FILKOM UB, alumni RPL SMK Telkom Malang, & Awardee BPI 2023. Berpengalaman 4+ tahun di desain grafis, web development, dan fotografi; ex-Director of Development BEM/SGE FILKOM UB & Technical Director FILKOM Merchandise (Rp50 juta+, 1.200+ produk terjual).",
-    en: "IT Education student at FILKOM UB, SMK Telkom Malang RPL alumnus, & 2023 BPI Scholarship Awardee. 4+ years in graphic design, web development, and photography; former Director of Development at BEM/SGE FILKOM UB & Technical Director of FILKOM Merchandise (Rp50M+, 1,200+ sold).",
+    id: "Mahasiswa PTI FILKOM UB, alumni RPL SMK Telkom Malang, & Awardee BPI 2023. Berpengalaman 4+ tahun di desain grafis, web development, dan fotografi; ex-Director of Development BEM/SGE FILKOM UB & Technical Director FILKOM Merchandise (Rp55 juta+, 1.200+ produk terjual).",
+    en: "IT Education student at FILKOM UB, SMK Telkom Malang RPL alumnus, & 2023 BPI Scholarship Awardee. 4+ years in graphic design, web development, and photography; former Director of Development at BEM/SGE FILKOM UB & Technical Director of FILKOM Merchandise (Rp55M+, 1,200+ sold).",
   },
 } as const;
 
 export const PROOF_STATS = [
   {
     id: "transaksi",
-    value: { id: "Rp50 juta+", en: "Rp50M+" },
+    value: { id: "Rp55 juta+", en: "Rp55M+" },
     label: { id: "Transaksi dikelola", en: "Transactions handled" },
     source: { id: "filkommerch.com", en: "filkommerch.com" },
     href: SOCIAL_LINKS.filkomMerch,

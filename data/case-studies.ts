@@ -1,8 +1,11 @@
 import type { LocalizedText } from "./profile";
 import { SOCIAL_LINKS } from "./profile";
 
+export type CaseStudyLayout = "filkom-merchandise" | "standard";
+
 export interface CaseStudyItem {
   slug: string;
+  layout?: CaseStudyLayout;
   category: LocalizedText;
   title: LocalizedText;
   year: string;
@@ -26,6 +29,7 @@ export interface CaseStudyItem {
 export const CASE_STUDIES: CaseStudyItem[] = [
   {
     slug: "filkom-merchandise",
+    layout: "filkom-merchandise",
     category: { id: "Web Development", en: "Web Development" },
     image: "/study-case/filkommerch/cover.webp",
     title: {
@@ -40,38 +44,42 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       en: "Technical Director",
     },
     summary: {
-      id: "Platform digital commerce filkommerch.com yang dibangun dari nol untuk penjualan resmi tingkat fakultas.",
-      en: "Digital commerce platform filkommerch.com built from scratch for official faculty merchandise.",
+      id: "Platform e-commerce & POS filkommerch.com — pendapatan kotor Rp55 juta+ dan 1.200+ produk terjual.",
+      en: "E-commerce & POS platform filkommerch.com — Rp55M+ gross revenue and 1,200+ products sold.",
     },
     problem: {
-      id: "Penjualan merchandise kampus membutuhkan alur katalog dan pencatatan pesanan yang rapi agar mampu menangani volume transaksi besar dengan minim kesalahan.",
-      en: "Campus merchandise sales needed a structured catalog and order workflow capable of handling high transaction volume reliably.",
+      id: "Sebelumnya pre-order mengandalkan Google Form dengan pengisian textarea manual, sehingga penulisan nama barang tidak seragam dan menyulitkan pembeli maupun admin saat rekap.",
+      en: "Previously, pre-orders relied on Google Forms with manual textarea input, causing inconsistent item names and slowing down both buyers and admins during recaps.",
     },
     process: {
       id: [
-        "Mengarahkan kebutuhan teknis platform web dan alur pemesanan.",
-        "Menyelaraskan tampilan katalog agar mudah dipakai mahasiswa melalui HP.",
-        "Mendukung koordinasi operasional antara tim teknis dan tim produksi/distribusi.",
+        "Merampungkan perencanaan daftar produk pre-order dan seluruh desain per produk.",
+        "Membangun website filkommerch.com dari nol sebelum PO Batch 2 dengan katalog terstruktur, harga UB vs umum, dan QRIS statis.",
+        "Menghubungkan e-commerce online dengan mode kasir POS untuk produk ready stock dan panel admin terpusat.",
       ],
       en: [
-        "Directed web platform technical requirements and ordering flow.",
-        "Aligned catalog presentation for smooth mobile browsing by students.",
-        "Supported operational coordination between technical and fulfillment teams.",
+        "Completed the pre-order product lineup plan and finished every product design.",
+        "Built filkommerch.com from scratch before PO Batch 2 with a structured catalog, UB vs general pricing, and static QRIS checkout.",
+        "Unified the online storefront with an in-store POS cashier mode and centralized admin panel.",
       ],
     },
     results: {
       id: [
-        "Rp50 juta+ transaksi dikelola melalui filkommerch.com.",
+        "Pendapatan kotor Rp55 juta+ (rekor terbaik sepanjang sejarah FM).",
         "1.200+ produk terjual.",
+        "Hasil usaha Rp25 juta+.",
+        "Hampir 75% transaksi pre-order berjalan melalui website di Batch 2.",
       ],
       en: [
-        "Rp50M+ in transactions handled through filkommerch.com.",
+        "Rp55M+ gross revenue (best record in FM history).",
         "1,200+ products sold.",
+        "Rp25M+ operating profit.",
+        "Nearly 75% of pre-order transactions ran through the website in Batch 2.",
       ],
     },
     usage: {
-      id: "Dipakai langsung oleh mahasiswa dan sivitas akademika FILKOM Universitas Brawijaya untuk memesan merchandise resmi.",
-      en: "Used directly by students and the FILKOM Universitas Brawijaya community to order official merchandise.",
+      id: "Dipakai langsung oleh mahasiswa dan sivitas akademika FILKOM Universitas Brawijaya untuk pre-order online, serta oleh tim toko sebagai kasir POS ready stock.",
+      en: "Used directly by students and the FILKOM Universitas Brawijaya community for online pre-orders, and by the store team as a ready-stock POS cashier.",
     },
   },
   {

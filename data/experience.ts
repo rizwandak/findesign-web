@@ -95,11 +95,11 @@ export const WORK_ITEMS: ExperienceItem[] = [
     },
     points: {
       id: [
-        "Membangun sistem platform filkommerch.com dari nol hingga mencatatkan pendapatan Rp50 juta+.",
+        "Membangun sistem platform filkommerch.com dari nol hingga mencatatkan pendapatan Rp55 juta+.",
         "Mengelola alur teknis penjualan dengan total 1.200+ produk terjual.",
       ],
       en: [
-        "Built the filkommerch.com system from scratch, reaching Rp50M+ in revenue.",
+        "Built the filkommerch.com system from scratch, reaching Rp55M+ in revenue.",
         "Managed technical commerce flows with 1,200+ products sold.",
       ],
     },
@@ -361,11 +361,11 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
         points: {
           id: [
             "Turun langsung menangani sisi teknis platform filkommerch.com.",
-            "Mendukung operasional dengan transaksi Rp50 juta+ dan 1.200+ produk terjual.",
+            "Mendukung operasional dengan transaksi Rp55 juta+ dan 1.200+ produk terjual.",
           ],
           en: [
             "Hands-on technical direction for filkommerch.com.",
-            "Supporting operations handling Rp50M+ in transactions and 1,200+ products sold.",
+            "Supporting operations handling Rp55M+ in transactions and 1,200+ products sold.",
           ],
         },
       },

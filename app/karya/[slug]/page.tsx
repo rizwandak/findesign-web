@@ -39,7 +39,7 @@ export default async function CaseStudyPage({
   if (!study) notFound();
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-white">
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#14092B] text-white">
       <main id="main-content" className="flex-1">
         <CaseStudyView study={study} />
       </main>
