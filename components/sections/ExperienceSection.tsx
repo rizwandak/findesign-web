@@ -1,12 +1,7 @@
 "use client";
 
 import React, { useMemo, useRef, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useScroll,
-  useSpring,
-} from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Award, Images } from "lucide-react";
 import {
   AWARD_ITEMS,
@@ -20,6 +15,10 @@ import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { Container } from "@/components/ui/Container";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { OrgLogo } from "@/components/ui/OrgLogo";
+import {
+  useSafeScrollProgress,
+  ViewportScrub,
+} from "@/components/ui/ScrollChoreography";
 import {
   ExperienceDetailModal,
   type DetailModalEntry,
@@ -87,16 +86,11 @@ export function ExperienceSection() {
     return EXPERIENCE_ITEMS.filter((item) => item.period === selectedYear);
   }, [selectedYear]);
 
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start 80%", "end 70%"],
-  });
-
-  const lineScale = useSpring(scrollYProgress, {
-    stiffness: 160,
-    damping: 26,
-    restDelta: 0.001,
-  });
+  // Safe direct scroll-scrubbed line (zero extra spring lag on top of Lenis!)
+  const scrollYProgress = useSafeScrollProgress(timelineRef, [
+    "start 82%",
+    "end 70%",
+  ]);
 
   const tabs: { id: TabId; label: string }[] = [
     { id: "work", label: locale === "id" ? "Pekerjaan" : "Work" },
@@ -121,11 +115,16 @@ export function ExperienceSection() {
         return (
           <div key={item.id} className="relative">
             {showYearBadge && (
-              <div className="mb-2 flex justify-start pl-10 md:justify-center md:pl-0">
+              <ViewportScrub
+                y={14}
+                scale={0.9}
+                offset={["start 95%", "start 78%"]}
+                className="mb-2 flex justify-start pl-10 md:justify-center md:pl-0"
+              >
                 <span className="relative z-10 inline-flex items-center rounded-full border border-lilac/40 bg-[#1B0D36] px-3.5 py-0.5 font-display text-xs font-bold text-lilac">
                   {item.period}
                 </span>
-              </div>
+              </ViewportScrub>
             )}
 
             <div className="relative grid grid-cols-1 items-start md:grid-cols-2 md:gap-9">
@@ -153,102 +152,116 @@ export function ExperienceSection() {
                     : "md:col-start-2 md:row-start-1 md:pl-2"
                 )}
               >
-                <button
-                  type="button"
-                  onClick={() => {
-                    playSound("primary");
-                    setModalEntry({ kind: "work", item });
-                  }}
-                  onMouseEnter={() => setHoveredId(item.id)}
-                  onMouseLeave={() => setHoveredId(null)}
-                  className={cn(
-                    "w-full cursor-pointer rounded-[16px] border bg-[#160A2B]/85 px-4 py-3 text-left transition-all duration-150",
-                    isHovered
-                      ? "border-select"
-                      : "border-white/14 hover:border-select/80"
-                  )}
+                <ViewportScrub
+                  y={28}
+                  x={isLeft ? -34 : 34}
+                  scale={0.94}
+                  offset={["start 95%", "start 70%"]}
                 >
-                  <div className="flex items-start gap-3">
-                    <OrgLogo
-                      src={item.logo}
-                      alt={item.organization}
-                      initials={item.initials}
-                      accent={item.accent}
-                      className="h-10 w-10 rounded-lg text-xs"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-display text-sm font-bold leading-snug text-white sm:text-base">
-                          {item.role[locale]}
-                        </h3>
-                        {hasMedia && (
-                          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-select/35 bg-select/10 px-2 py-0.5 text-[10px] font-medium text-select">
-                            <Images className="h-3 w-3" aria-hidden="true" />
-                            <span>{media.length}</span>
-                          </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSound("primary");
+                      setModalEntry({ kind: "work", item });
+                    }}
+                    onMouseEnter={() => setHoveredId(item.id)}
+                    onMouseLeave={() => setHoveredId(null)}
+                    className={cn(
+                      "w-full cursor-pointer rounded-[16px] border bg-[#160A2B]/85 px-4 py-3 text-left transition-all duration-150",
+                      isHovered
+                        ? "border-select"
+                        : "border-white/14 hover:border-select/80"
+                    )}
+                  >
+                    <div className="flex items-start gap-3">
+                      <OrgLogo
+                        src={item.logo}
+                        alt={item.organization}
+                        initials={item.initials}
+                        accent={item.accent}
+                        className="h-10 w-10 rounded-lg text-xs"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-start justify-between gap-2">
+                          <h3 className="font-display text-sm font-bold leading-snug text-white sm:text-base">
+                            {item.role[locale]}
+                          </h3>
+                          {hasMedia && (
+                            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-select/35 bg-select/10 px-2 py-0.5 text-[10px] font-medium text-select">
+                              <Images className="h-3 w-3" aria-hidden="true" />
+                              <span>{media.length}</span>
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-0.5 text-xs font-medium text-lilac/90">
+                          {item.organization}
+                          {item.cabinet ? ` · ${item.cabinet}` : ""}
+                        </p>
+                        {item.dateRange && (
+                          <p className="mt-0.5 text-[11px] text-white/60">
+                            {item.dateRange}
+                          </p>
                         )}
                       </div>
-                      <p className="mt-0.5 text-xs font-medium text-lilac/90">
-                        {item.organization}
-                        {item.cabinet ? ` · ${item.cabinet}` : ""}
-                      </p>
-                      {item.dateRange && (
-                        <p className="mt-0.5 text-[11px] text-white/60">
-                          {item.dateRange}
-                        </p>
-                      )}
                     </div>
-                  </div>
-                </button>
+                  </button>
+                </ViewportScrub>
 
                 {item.children && item.children.length > 0 && (
                   <div className="ml-5 space-y-1.5 border-l-2 border-lilac/25 pl-3">
                     {item.children.map((sub) => (
-                      <button
+                      <ViewportScrub
                         key={sub.id}
-                        type="button"
-                        onClick={() => {
-                          playSound("primary");
-                          setModalEntry({
-                            kind: "work",
-                            item: {
-                              ...item,
-                              id: sub.id,
-                              dateRange: sub.dateRange,
-                              role: sub.role,
-                              organization: sub.organization,
-                              logo: sub.logo ?? item.logo,
-                              initials: sub.initials,
-                              accent: sub.accent,
-                              points: sub.points,
-                              docs: sub.docs,
-                              certificates: sub.certificates,
-                            },
-                          });
-                        }}
-                        className="flex w-full cursor-pointer items-center gap-2.5 rounded-[12px] border border-white/10 bg-[#1B0D36]/75 px-3 py-2 text-left transition-colors hover:border-select/70"
+                        y={16}
+                        x={isLeft ? -14 : 14}
+                        scale={0.97}
+                        offset={["start 96%", "start 76%"]}
                       >
-                        <OrgLogo
-                          src={sub.logo}
-                          alt={sub.organization}
-                          initials={sub.initials}
-                          accent={sub.accent}
-                          className="h-7 w-7 rounded-md text-[10px]"
-                        />
-                        <div className="min-w-0 flex-1">
-                          <p className="text-xs font-semibold leading-snug text-white">
-                            {sub.role[locale]}
-                          </p>
-                          <p className="text-[11px] leading-snug text-white/65">
-                            {sub.organization}
-                          </p>
-                          {sub.dateRange && (
-                            <p className="text-[10px] text-lilac/70">
-                              {sub.dateRange}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            playSound("primary");
+                            setModalEntry({
+                              kind: "work",
+                              item: {
+                                ...item,
+                                id: sub.id,
+                                dateRange: sub.dateRange,
+                                role: sub.role,
+                                organization: sub.organization,
+                                logo: sub.logo ?? item.logo,
+                                initials: sub.initials,
+                                accent: sub.accent,
+                                points: sub.points,
+                                docs: sub.docs,
+                                certificates: sub.certificates,
+                              },
+                            });
+                          }}
+                          className="flex w-full cursor-pointer items-center gap-2.5 rounded-[12px] border border-white/10 bg-[#1B0D36]/75 px-3 py-2 text-left transition-colors hover:border-select/70"
+                        >
+                          <OrgLogo
+                            src={sub.logo}
+                            alt={sub.organization}
+                            initials={sub.initials}
+                            accent={sub.accent}
+                            className="h-7 w-7 rounded-md text-[10px]"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <p className="text-xs font-semibold leading-snug text-white">
+                              {sub.role[locale]}
                             </p>
-                          )}
-                        </div>
-                      </button>
+                            <p className="text-[11px] leading-snug text-white/65">
+                              {sub.organization}
+                            </p>
+                            {sub.dateRange && (
+                              <p className="text-[10px] text-lilac/70">
+                                {sub.dateRange}
+                              </p>
+                            )}
+                          </div>
+                        </button>
+                      </ViewportScrub>
                     ))}
                   </div>
                 )}
@@ -288,12 +301,26 @@ export function ExperienceSection() {
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div className="max-w-xl">
-              <p className="text-xs font-medium text-lilac sm:text-sm">
-                {t.experience.eyebrow}
-              </p>
-              <h2 className="heading-glow mt-0.5 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                {t.experience.heading}
-              </h2>
+              <ViewportScrub
+                y={12}
+                scale={1}
+                fromOpacity={0.6}
+                offset={["start 94%", "start 76%"]}
+              >
+                <p className="text-xs font-medium text-lilac sm:text-sm">
+                  {t.experience.eyebrow}
+                </p>
+              </ViewportScrub>
+              <ViewportScrub
+                y={18}
+                scale={0.98}
+                fromOpacity={0.55}
+                offset={["start 92%", "start 72%"]}
+              >
+                <h2 className="heading-glow mt-0.5 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                  {t.experience.heading}
+                </h2>
+              </ViewportScrub>
             </div>
 
             {activeTab === "org" && (
@@ -340,42 +367,49 @@ export function ExperienceSection() {
           </div>
 
           {/* 4 Tabs: Pekerjaan | Organisasi & Kepanitiaan | Pendidikan | Penghargaan */}
-          <div
-            role="tablist"
-            aria-label={
-              locale === "id" ? "Kategori riwayat" : "Experience category"
-            }
-            className="flex w-fit flex-wrap gap-1 rounded-2xl border border-white/15 bg-white/5 p-1 sm:rounded-full"
+          <ViewportScrub
+            y={14}
+            scale={0.98}
+            fromOpacity={0.55}
+            offset={["start 94%", "start 74%"]}
           >
-            {tabs.map((tab) => {
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => {
-                    playSound("service");
-                    setActiveTab(tab.id);
-                  }}
-                  className={cn(
-                    "relative min-h-[36px] cursor-pointer rounded-full px-3.5 text-xs font-semibold transition-colors sm:text-sm",
-                    active ? "text-ink" : "text-white/75 hover:text-white"
-                  )}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="exp-main-tab"
-                      transition={{ duration: 0.24, ease: MOTION_EASE }}
-                      className="absolute inset-0 rounded-full bg-white shadow"
-                    />
-                  )}
-                  <span className="relative z-10">{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
+            <div
+              role="tablist"
+              aria-label={
+                locale === "id" ? "Kategori riwayat" : "Experience category"
+              }
+              className="flex w-fit flex-wrap gap-1 rounded-2xl border border-white/15 bg-white/5 p-1 sm:rounded-full"
+            >
+              {tabs.map((tab) => {
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => {
+                      playSound("service");
+                      setActiveTab(tab.id);
+                    }}
+                    className={cn(
+                      "relative min-h-[36px] cursor-pointer rounded-full px-3.5 text-xs font-semibold transition-colors sm:text-sm",
+                      active ? "text-ink" : "text-white/75 hover:text-white"
+                    )}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="exp-main-tab"
+                        transition={{ duration: 0.24, ease: MOTION_EASE }}
+                        className="absolute inset-0 rounded-full bg-white shadow"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </ViewportScrub>
         </div>
 
         {/* Shared Timeline */}
@@ -386,7 +420,11 @@ export function ExperienceSection() {
               className="absolute top-2 bottom-2 left-4 w-[3px] rounded-full bg-white/15 md:left-1/2 md:-translate-x-1/2"
             >
               <motion.div
-                style={{ scaleY: lineScale, transformOrigin: "50% 0%" }}
+                style={{
+                  scaleY: scrollYProgress,
+                  transformOrigin: "50% 0%",
+                  willChange: "transform",
+                }}
                 className="h-full w-full rounded-full bg-gradient-to-b from-select via-lilac to-violet"
               />
             </div>
@@ -431,11 +469,16 @@ export function ExperienceSection() {
 
                     return (
                       <div key={edu.id} className="relative">
-                        <div className="mb-2 flex justify-start pl-10 md:justify-center md:pl-0">
+                        <ViewportScrub
+                          y={14}
+                          scale={0.9}
+                          offset={["start 95%", "start 78%"]}
+                          className="mb-2 flex justify-start pl-10 md:justify-center md:pl-0"
+                        >
                           <span className="relative z-10 inline-flex items-center rounded-full border border-lilac/40 bg-[#1B0D36] px-3.5 py-0.5 font-display text-xs font-bold text-lilac">
                             {edu.period}
                           </span>
-                        </div>
+                        </ViewportScrub>
 
                         <div className="relative grid grid-cols-1 items-center md:grid-cols-2 md:gap-9">
                           <span
@@ -462,58 +505,65 @@ export function ExperienceSection() {
                                 : "md:col-start-2 md:row-start-1 md:pl-2"
                             )}
                           >
-                            <button
-                              type="button"
-                              onClick={() => {
-                                playSound("primary");
-                                setModalEntry({
-                                  kind: "education",
-                                  item: edu,
-                                });
-                              }}
-                              onMouseEnter={() => setHoveredId(edu.id)}
-                              onMouseLeave={() => setHoveredId(null)}
-                              className={cn(
-                                "w-full cursor-pointer rounded-[16px] border bg-[#160A2B]/85 px-4 py-3 text-left transition-all duration-150",
-                                isHovered
-                                  ? "border-select"
-                                  : "border-white/12 hover:border-select/80"
-                              )}
+                            <ViewportScrub
+                              y={28}
+                              x={isLeft ? -34 : 34}
+                              scale={0.94}
+                              offset={["start 95%", "start 70%"]}
                             >
-                              <div className="flex items-start gap-3">
-                                <OrgLogo
-                                  src={edu.logo}
-                                  alt={edu.institution}
-                                  initials={edu.initials}
-                                  accent={edu.accent}
-                                  className="h-10 w-10 rounded-lg text-xs"
-                                />
-                                <div className="min-w-0 flex-1">
-                                  <div className="flex flex-wrap items-center justify-between gap-2">
-                                    <h3 className="font-display text-sm font-bold leading-snug text-white sm:text-base">
-                                      {edu.institution}
-                                    </h3>
-                                    <span className="shrink-0 rounded-full border border-select/40 bg-select/10 px-2 py-0.5 text-[10px] font-bold text-select">
-                                      GPA {edu.gpa}
-                                    </span>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  playSound("primary");
+                                  setModalEntry({
+                                    kind: "education",
+                                    item: edu,
+                                  });
+                                }}
+                                onMouseEnter={() => setHoveredId(edu.id)}
+                                onMouseLeave={() => setHoveredId(null)}
+                                className={cn(
+                                  "w-full cursor-pointer rounded-[16px] border bg-[#160A2B]/85 px-4 py-3 text-left transition-all duration-150",
+                                  isHovered
+                                    ? "border-select"
+                                    : "border-white/12 hover:border-select/80"
+                                )}
+                              >
+                                <div className="flex items-start gap-3">
+                                  <OrgLogo
+                                    src={edu.logo}
+                                    alt={edu.institution}
+                                    initials={edu.initials}
+                                    accent={edu.accent}
+                                    className="h-10 w-10 rounded-lg text-xs"
+                                  />
+                                  <div className="min-w-0 flex-1">
+                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                      <h3 className="font-display text-sm font-bold leading-snug text-white sm:text-base">
+                                        {edu.institution}
+                                      </h3>
+                                      <span className="shrink-0 rounded-full border border-select/40 bg-select/10 px-2 py-0.5 text-[10px] font-bold text-select">
+                                        GPA {edu.gpa}
+                                      </span>
+                                    </div>
+                                    <p className="text-xs font-medium text-lilac/85">
+                                      {edu.major[locale]}
+                                    </p>
+                                    <ul className="mt-2 space-y-1 text-xs leading-snug text-white/75">
+                                      {edu.points[locale].map((pt, pIdx) => (
+                                        <li key={pIdx} className="flex gap-1.5">
+                                          <span
+                                            aria-hidden="true"
+                                            className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-lilac"
+                                          />
+                                          <span>{pt}</span>
+                                        </li>
+                                      ))}
+                                    </ul>
                                   </div>
-                                  <p className="text-xs font-medium text-lilac/85">
-                                    {edu.major[locale]}
-                                  </p>
-                                  <ul className="mt-2 space-y-1 text-xs leading-snug text-white/75">
-                                    {edu.points[locale].map((pt, pIdx) => (
-                                      <li key={pIdx} className="flex gap-1.5">
-                                        <span
-                                          aria-hidden="true"
-                                          className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-lilac"
-                                        />
-                                        <span>{pt}</span>
-                                      </li>
-                                    ))}
-                                  </ul>
                                 </div>
-                              </div>
-                            </button>
+                              </button>
+                            </ViewportScrub>
                           </div>
                         </div>
                       </div>
@@ -537,11 +587,16 @@ export function ExperienceSection() {
 
                     return (
                       <div key={award.id} className="relative">
-                        <div className="mb-2 flex justify-start pl-10 md:justify-center md:pl-0">
+                        <ViewportScrub
+                          y={14}
+                          scale={0.9}
+                          offset={["start 95%", "start 78%"]}
+                          className="mb-2 flex justify-start pl-10 md:justify-center md:pl-0"
+                        >
                           <span className="relative z-10 inline-flex items-center rounded-full border border-[#FDE047]/45 bg-[#1B0D36] px-3.5 py-0.5 font-display text-xs font-bold text-[#FDE047]">
                             {award.period}
                           </span>
-                        </div>
+                        </ViewportScrub>
 
                         <div className="relative grid grid-cols-1 items-center md:grid-cols-2 md:gap-9">
                           <span
@@ -570,46 +625,53 @@ export function ExperienceSection() {
                                 : "md:col-start-2 md:row-start-1 md:pl-2"
                             )}
                           >
-                            <div
-                              onMouseEnter={() => setHoveredId(award.id)}
-                              onMouseLeave={() => setHoveredId(null)}
-                              className={cn(
-                                "w-full rounded-[16px] border bg-[#160A2B]/85 px-4 py-3 text-left transition-all duration-150",
-                                isHovered
-                                  ? "border-[#FDE047]/70"
-                                  : "border-white/12 hover:border-[#FDE047]/60"
-                              )}
+                            <ViewportScrub
+                              y={28}
+                              x={isLeft ? -34 : 34}
+                              scale={0.94}
+                              offset={["start 95%", "start 70%"]}
                             >
-                              <div className="flex items-start gap-3">
-                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#FDE047]/35 bg-[#FDE047]/15 text-[#FDE047]">
-                                  <Award className="h-5 w-5" aria-hidden="true" />
-                                </div>
-                                <div className="min-w-0 flex-1">
-                                  <h3 className="font-display text-sm font-bold leading-snug text-white sm:text-base">
-                                    {award.title[locale]}
-                                  </h3>
-                                  <p className="mt-0.5 text-xs font-medium text-lilac/90">
-                                    {award.issuer}
-                                  </p>
-                                  {award.dateRange && (
-                                    <p className="mt-0.5 text-[11px] text-[#FDE047]/80">
-                                      {award.dateRange}
+                              <div
+                                onMouseEnter={() => setHoveredId(award.id)}
+                                onMouseLeave={() => setHoveredId(null)}
+                                className={cn(
+                                  "w-full rounded-[16px] border bg-[#160A2B]/85 px-4 py-3 text-left transition-all duration-150",
+                                  isHovered
+                                    ? "border-[#FDE047]/70"
+                                    : "border-white/12 hover:border-[#FDE047]/60"
+                                )}
+                              >
+                                <div className="flex items-start gap-3">
+                                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#FDE047]/35 bg-[#FDE047]/15 text-[#FDE047]">
+                                    <Award className="h-5 w-5" aria-hidden="true" />
+                                  </div>
+                                  <div className="min-w-0 flex-1">
+                                    <h3 className="font-display text-sm font-bold leading-snug text-white sm:text-base">
+                                      {award.title[locale]}
+                                    </h3>
+                                    <p className="mt-0.5 text-xs font-medium text-lilac/90">
+                                      {award.issuer}
                                     </p>
-                                  )}
-                                  <ul className="mt-2 space-y-1 text-xs leading-snug text-white/78">
-                                    {award.points[locale].map((pt, pIdx) => (
-                                      <li key={pIdx} className="flex gap-1.5">
-                                        <span
-                                          aria-hidden="true"
-                                          className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#FDE047]"
-                                        />
-                                        <span>{pt}</span>
-                                      </li>
-                                    ))}
-                                  </ul>
+                                    {award.dateRange && (
+                                      <p className="mt-0.5 text-[11px] text-[#FDE047]/80">
+                                        {award.dateRange}
+                                      </p>
+                                    )}
+                                    <ul className="mt-2 space-y-1 text-xs leading-snug text-white/78">
+                                      {award.points[locale].map((pt, pIdx) => (
+                                        <li key={pIdx} className="flex gap-1.5">
+                                          <span
+                                            aria-hidden="true"
+                                            className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#FDE047]"
+                                          />
+                                          <span>{pt}</span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
                                 </div>
                               </div>
-                            </div>
+                            </ViewportScrub>
                           </div>
                         </div>
                       </div>

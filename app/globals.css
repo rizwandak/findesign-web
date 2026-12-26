@@ -45,7 +45,7 @@ body {
   background-color: #14092B;
   color: #F5F3FF;
   font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -357,24 +357,9 @@ h1, h2, h3, h4, .font-display {
   animation: cursor-blink 1.05s infinite;
 }
 
-/* Respect prefers-reduced-motion globally */
+/* Subtle reduced-motion adjustments */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .fd-track-left,
-  .fd-track-right {
-    animation-duration: 90s;
-  }
   .btn-ripple-circle {
     display: none;
-  }
-  .animate-cursor-blink {
-    animation: none;
-  }
-  body.custom-cursor-active,
-  body.custom-cursor-active a,
-  body.custom-cursor-active button {
-    cursor: auto !important;
   }
 }

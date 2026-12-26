@@ -68,17 +68,6 @@ export function CustomCursor() {
         applyMode(textMode, hoverMode);
       }
 
-      const offsetX = isTextInput ? 11 : 3;
-      const offsetY = isTextInput ? 12 : 3;
-
-      if (glowRef.current) {
-        glowRef.current.style.transform = `translate3d(${lastX - 70}px, ${lastY - 70}px, 0)`;
-        glowRef.current.style.opacity = "1";
-      }
-      if (pointerRef.current) {
-        pointerRef.current.style.transform = `translate3d(${lastX - offsetX}px, ${lastY - offsetY}px, 0)`;
-        pointerRef.current.style.opacity = "1";
-      }
       if (!rafId) rafId = window.requestAnimationFrame(renderFrame);
     };
 

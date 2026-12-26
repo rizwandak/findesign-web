@@ -6,6 +6,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import { MotionConfig } from "framer-motion";
@@ -27,6 +28,7 @@ interface PortfolioContextValue {
   xrayMode: boolean;
   setXrayMode: (enabled: boolean) => void;
   toggleXrayMode: () => void;
+  scrollToSection: (sectionId: string) => void;
 }
 
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
@@ -41,8 +43,9 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     null
   );
   const [xrayMode, setXrayModeState] = useState(false);
+  const lenisRef = useRef<Lenis | null>(null);
 
-  // Hydrate persisted preferences (default ID, sound OFF)
+  // Hydrate persisted preferences (default ID)
   useEffect(() => {
     try {
       const savedLocale = window.localStorage.getItem(LOCALE_STORAGE_KEY);
@@ -50,8 +53,8 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
         setLocaleState(savedLocale);
       }
       const savedSound = window.localStorage.getItem(SOUND_STORAGE_KEY);
-      if (savedSound === "true") {
-        setSoundEnabled(true);
+      if (savedSound === "true" || savedSound === "false") {
+        setSoundEnabled(savedSound === "true");
       }
     } catch {
       // ignore storage errors
@@ -63,14 +66,16 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  // Lightweight Lenis inertia smooth glide scroll
+  // Weightless, high-responsiveness Lenis smooth scroll
   useEffect(() => {
     const lenis = new Lenis({
-      lerp: 0.075,
+      lerp: 0.095,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.3,
+      syncTouch: false,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.35,
     });
+    lenisRef.current = lenis;
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -82,7 +87,34 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     return () => {
       window.cancelAnimationFrame(rafId);
       lenis.destroy();
+      lenisRef.current = null;
     };
+  }, []);
+
+  const scrollToSection = useCallback((sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (!el) return;
+
+    // For Apple-style sticky stages, land smoothly at the fully-revealed frame
+    let targetY = el.getBoundingClientRect().top + window.scrollY;
+    const stickyFocusAttr = el.getAttribute("data-sticky-focus");
+    if (stickyFocusAttr) {
+      const ratio = Number(stickyFocusAttr);
+      const extraRunway = Math.max(0, el.offsetHeight - window.innerHeight);
+      if (Number.isFinite(ratio) && extraRunway > 0) {
+        targetY += extraRunway * ratio;
+      }
+    }
+
+    const lenis = lenisRef.current;
+    if (lenis) {
+      lenis.scrollTo(targetY, {
+        duration: 1.05,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      });
+    } else {
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    }
   }, []);
 
   // Global soft click SFX on interactive elements when sound is enabled
@@ -169,6 +201,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       xrayMode,
       setXrayMode,
       toggleXrayMode,
+      scrollToSection,
     }),
     [
       locale,
@@ -181,11 +214,12 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       xrayMode,
       setXrayMode,
       toggleXrayMode,
+      scrollToSection,
     ]
   );
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
       <PortfolioContext.Provider value={value}>
         {children}
       </PortfolioContext.Provider>

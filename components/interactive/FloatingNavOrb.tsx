@@ -41,7 +41,7 @@ function FourPointStar({ className }: { className?: string }) {
 }
 
 export function FloatingNavOrb() {
-  const { locale, t, playSound } = usePortfolio();
+  const { locale, t, playSound, scrollToSection } = usePortfolio();
   const pathname = usePathname();
   const router = useRouter();
 
@@ -118,10 +118,7 @@ export function FloatingNavOrb() {
       router.push(`/#${sectionId}`);
       return;
     }
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    scrollToSection(sectionId);
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
