@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { ASSETS, STUDIO } from "@/data/profile";
+import { TRANSLATIONS } from "@/data/translations";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { LanguageToggle } from "@/components/interactive/LanguageToggle";
 import { buildQuickWhatsAppUrl } from "@/lib/whatsapp";
@@ -41,9 +42,12 @@ function FourPointStar({ className }: { className?: string }) {
 }
 
 export function FloatingNavOrb() {
-  const { locale, t, playSound, scrollToSection } = usePortfolio();
+  const { locale, playSound, scrollToSection } = usePortfolio();
   const pathname = usePathname();
   const router = useRouter();
+  const supportsEnglish = pathname === "/" || pathname.startsWith("/karya/");
+  const activeLocale = supportsEnglish ? locale : "id";
+  const t = TRANSLATIONS[activeLocale];
 
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
@@ -301,7 +305,7 @@ export function FloatingNavOrb() {
 
               {/* WhatsApp primary button */}
               <a
-                href={buildQuickWhatsAppUrl(undefined, locale)}
+                href={buildQuickWhatsAppUrl(undefined, activeLocale)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => {
@@ -314,10 +318,12 @@ export function FloatingNavOrb() {
                 <span>{t.common.contact} (WhatsApp)</span>
               </a>
 
-              {/* Clean ID | EN Language Toggle */}
-              <div className="mt-4 flex justify-center border-t border-ink/10 pt-4">
-                <LanguageToggle tone="light" />
-              </div>
+              {/* Clean ID | EN Language Toggle (only on Homepage & Case Studies) */}
+              {supportsEnglish && (
+                <div className="mt-4 flex justify-center border-t border-ink/10 pt-4">
+                  <LanguageToggle tone="light" />
+                </div>
+              )}
             </motion.nav>
           </>
         )}

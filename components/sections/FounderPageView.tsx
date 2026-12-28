@@ -6,9 +6,8 @@ import Image from "next/image";
 import { ArrowLeft, ArrowUpRight, MessageCircle } from "lucide-react";
 import { ASSETS, SOCIAL_LINKS, STUDIO } from "@/data/profile";
 import { EXPERIENCE_ITEMS } from "@/data/experience";
-import { usePortfolio } from "@/components/providers/PortfolioProvider";
+import { TRANSLATIONS } from "@/data/translations";
 import { Container } from "@/components/ui/Container";
-import { LanguageToggle } from "@/components/interactive/LanguageToggle";
 import { CvPreviewButton } from "@/components/interactive/CvModal";
 import { FounderTerminal } from "@/components/interactive/FounderTerminal";
 import {
@@ -18,7 +17,7 @@ import {
 import { buildQuickWhatsAppUrl } from "@/lib/whatsapp";
 
 export function FounderPageView() {
-  const { locale, t, playSound } = usePortfolio();
+  const t = TRANSLATIONS.id;
 
   return (
     <>
@@ -54,7 +53,6 @@ export function FounderPageView() {
 
             <div className="flex flex-wrap items-center gap-2">
               <FounderXRayToggle />
-              <LanguageToggle tone="glass" />
               <Link
                 href="/"
                 className="liquid-glass inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-medium text-white hover:bg-white/20"
@@ -85,16 +83,16 @@ export function FounderPageView() {
                 {STUDIO.founderName}
               </h1>
               <p className="mt-2 text-lg font-medium text-lilac">
-                {STUDIO.founderRole[locale]}
+                {STUDIO.founderRole.id}
               </p>
               <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-white/85">
-                {STUDIO.founderBio[locale]}
+                {STUDIO.founderBio.id}
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <CvPreviewButton variant="light" />
                 <a
-                  href={buildQuickWhatsAppUrl(undefined, locale)}
+                  href={buildQuickWhatsAppUrl(undefined, "id")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="liquid-glass inline-flex min-h-[46px] items-center gap-2 rounded-full px-6 text-sm font-medium text-white hover:bg-white/20"
@@ -116,9 +114,8 @@ export function FounderPageView() {
               Developer Terminal
             </h2>
             <p className="mt-2 max-w-[60ch] text-base text-slate">
-              {locale === "id"
-                ? "Ketik perintah atau klik chip cepat untuk melihat ringkasan profil, pengalaman, dan tautan."
-                : "Type a command or tap a quick chip to inspect profile, experience, and links."}
+              Ketik perintah atau klik chip cepat untuk melihat ringkasan profil,
+              pengalaman, dan tautan.
             </p>
             <div className="mt-6">
               <FounderTerminal />
@@ -134,11 +131,7 @@ export function FounderPageView() {
                 href="/karya/filkom-merchandise"
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-ink/15 bg-white px-5 text-sm font-medium text-violet hover:border-violet"
               >
-                <span>
-                  {locale === "id"
-                    ? "Lihat studi kasus filkommerch.com"
-                    : "View filkommerch.com case study"}
-                </span>
+                <span>Lihat studi kasus filkommerch.com</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -151,16 +144,16 @@ export function FounderPageView() {
                   className="rounded-[20px] border border-ink/10 bg-white p-5 transition-colors hover:border-select"
                 >
                   <span className="inline-block rounded-full bg-mist px-3 py-1 text-xs font-semibold text-violet">
-                    {item.period} · {item.tag[locale]}
+                    {item.period} · {item.tag.id}
                   </span>
                   <h3 className="mt-2.5 font-display text-lg font-bold text-ink">
-                    {item.role[locale]}
+                    {item.role.id}
                   </h3>
                   <p className="text-sm font-medium text-slate">
                     {item.organization}
                   </p>
                   <p className="mt-2 text-sm text-slate">
-                    {item.summary[locale]}
+                    {item.summary.id}
                   </p>
                 </article>
               ))}

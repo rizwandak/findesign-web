@@ -58,3 +58,36 @@ export function buildQuickWhatsAppUrl(
 
   return `${SOCIAL_LINKS.whatsapp}?text=${encodeURIComponent(msg)}`;
 }
+
+export interface PackageWhatsAppPayload {
+  kategori: string;
+  paket: string;
+  ukuran?: string;
+  opsi?: string;
+  harga: string;
+  catatan?: string;
+}
+
+export function buildPackageWhatsAppUrl(
+  payload: PackageWhatsAppPayload
+): string {
+  const lines = [
+    "Halo findesign.studios! Aku mau pesan Banner Sidang & Wisuda:",
+    `• Kategori: ${payload.kategori}`,
+    `• Paket: ${payload.paket}${payload.opsi ? ` (${payload.opsi})` : ""}`,
+  ];
+
+  if (payload.ukuran) {
+    lines.push(`• Ukuran: ${payload.ukuran}`);
+  }
+
+  lines.push(`• Harga: ${payload.harga}`);
+
+  if (payload.catatan) {
+    lines.push(`• Catatan: ${payload.catatan}`);
+  }
+
+  lines.push("", "Boleh dibantu info jadwal & langkah selanjutnya?");
+
+  return `${SOCIAL_LINKS.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+}

@@ -25,7 +25,7 @@ import { MOTION_EASE, SCROLL_EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const TYPEWRITER_PHRASES = ["findesign.studios.", "Rizwanda's Portfolio."];
-const TRENDING_SLUGS = ["x-banner-sidang", "foto-wisuda"] as const;
+const TRENDING_SLUGS = ["banner-sidang-wisuda", "foto-wisuda"] as const;
 
 function TypewriterBrand() {
   const [phraseIdx, setPhraseIdx] = useState(0);
@@ -109,7 +109,7 @@ function StackedServiceImages({
   const front = realImages[0];
   const middle = realImages[1];
   const back = realImages[2];
-  const isBanner = service.slug === "x-banner-sidang";
+  const isBanner = service.slug === "banner-sidang-wisuda";
 
   return (
     <div className="relative h-[88px] w-[96px] shrink-0 sm:h-[96px] sm:w-[106px]">
@@ -173,14 +173,26 @@ function StackedServiceImages({
 
       {/* Front card (1st layer) */}
       <div className="relative z-10 mx-auto mt-1 h-[76px] w-[76px] -rotate-[1.5deg] overflow-hidden rounded-[12px] border-2 border-white/70 bg-obsidian shadow-xl transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:rotate-0 group-hover:scale-[1.03] sm:h-[84px] sm:w-[84px]">
-        <AssetImage
-          src={front?.src}
-          alt={front?.alt[locale] ?? service.name[locale]}
-          sample={front?.sample}
-          aspectClass="aspect-square"
-          sizes="96px"
-          className="h-full w-full rounded-[10px]"
-        />
+        {front ? (
+          <AssetImage
+            src={front.src}
+            alt={front.alt[locale]}
+            sample={front.sample}
+            aspectClass="aspect-square"
+            sizes="96px"
+            className="h-full w-full rounded-[10px]"
+          />
+        ) : (
+          <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#2E1065] via-[#4C1D95] to-[#160A2B] p-2.5 text-left">
+            <span className="inline-block w-fit rounded-full border border-lilac/40 bg-white/10 px-1.5 py-0.5 text-[8px] font-bold tracking-wide text-lilac">
+              60×160
+            </span>
+            <div className="space-y-1">
+              <div className="h-1.5 w-10 rounded-full bg-white/85" />
+              <div className="h-1.5 w-7 rounded-full bg-lilac/70" />
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

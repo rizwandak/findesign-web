@@ -12,8 +12,11 @@ export interface ServiceImage {
   sample?: boolean;
 }
 
+export type ServiceLayout = "standard" | "banner-wisuda";
+
 export interface ServiceItem {
   slug: string;
+  layout?: ServiceLayout;
   chipLabel?: LocalizedText;
   showInChips?: boolean;
   hasPage: boolean;
@@ -34,162 +37,118 @@ export interface ServiceItem {
 
 export const SERVICES: ServiceItem[] = [
   {
-    slug: "x-banner-sidang",
-    chipLabel: { id: "Banner Sidang", en: "Defense Banner" },
+    slug: "banner-sidang-wisuda",
+    layout: "banner-wisuda",
+    chipLabel: { id: "Banner Sidang & Wisuda", en: "Defense & Graduation Banner" },
     showInChips: true,
     hasPage: true,
     name: {
-      id: "Desain X-Banner Sidang",
-      en: "Thesis Defense X-Banner Design",
+      id: "Banner Sidang & Wisuda",
+      en: "Defense & Graduation Banner",
     },
     shortDesc: {
-      id: "Desain X-Banner 60×160 cm yang rapi, siap cetak, dan cocok untuk suasana sidang atau wisuda.",
-      en: "Clean 60×160 cm print-ready X-Banner design crafted for thesis defense and graduation.",
+      id: "Desain & cetak banner sidang skripsi, kompre, maupun wisuda. Cetak kilat 7 jam – 1 hari, free ongkir Malang Kota, dan stok stand darurat ready.",
+      en: "Custom design & express print banner for thesis defense and graduation in Malang City, with free city delivery and ready-stock stands.",
     },
     price: {
-      id: "Mulai dari Rp45.000",
-      en: "Starting from Rp45,000",
+      id: "Mulai dari Rp25.000",
+      en: "Starting from Rp25,000",
     },
     priceNote: {
-      id: "Harga awal (file desain siap cetak)",
-      en: "Starting price (print-ready design file)",
+      id: "Jasa desain mulai Rp25.000 • Paket terima beres mulai Rp95.000",
+      en: "Design from Rp25,000 • All-in package from Rp95,000",
     },
     synonyms: [
       "banner",
       "xbanner",
       "x-banner",
       "x banner",
+      "y-banner",
+      "y banner",
       "sidang",
       "skripsi",
+      "kompre",
       "sempro",
       "semhas",
+      "wisuda",
       "wisuda banner",
+      "banner sidang",
+      "banner wisuda",
+      "banner sidang wisuda",
       "standing banner",
+      "cetak banner",
+      "stand",
+      "malang",
+      "free ongkir",
+      "bundling foto",
       "defense",
       "spanduk",
     ],
     deliverables: {
       id: [
-        "1 desain X-Banner ukuran 60×160 cm siap cetak",
-        "File akhir resolusi tinggi (PDF/PNG/JPG)",
-        "Penyesuaian warna dan foto supaya rapi saat dicetak",
+        "Opsi Paket Terima Beres (Desain + Cetak Flexi 290gr + Stand X-Banner + Free Antar Malang Kota)",
+        "Opsi Jasa Desain Saja (softfile resolusi tinggi siap cetak)",
+        "Opsi Cetak & Stand Saja dari file klien (tersedia PO H-3 dan Ready Stock H-1/Hari-H)",
+        "Bebas pilih finishing: Mata ayam, Lebihan keliling, atau Kolong kayu",
       ],
       en: [
-        "1 print-ready 60×160 cm X-Banner design",
-        "High-resolution final files (PDF/PNG/JPG)",
-        "Color and photo balancing for clean print results",
+        "All-in package (Design + Flexi 290gr Print + X-Banner Stand + Free Malang City delivery)",
+        "Design-only option (high-resolution print-ready softfile)",
+        "Print & stand option from client files (PO H-3 and Ready Stock H-1/Same-day)",
+        "Choice of finishing: Grommets, extra margin, or wooden pole pocket",
       ],
     },
     revisions: {
-      id: "Hingga 2× revisi minor",
-      en: "Up to 2 minor revisions",
+      id: "Preview & revisi sebelum naik cetak",
+      en: "Preview & revision before printing",
     },
     turnaround: {
-      id: "1–2 hari kerja",
-      en: "1–2 business days",
+      id: "Cetak kilat 7 jam – 1 hari",
+      en: "Express print 7 hours – 1 day",
     },
-    images: [
-      {
-        src: "/layanan/x-banner-sidang/01.png",
-        alt: {
-          id: "Contoh sementara desain X-Banner sidang dan wisuda",
-          en: "Temporary sample of defense and graduation X-Banner design",
-        },
-        sample: true,
-      },
-    ],
+    images: [],
     faq: [
       {
         question: {
-          id: "Apakah harga sudah termasuk cetak?",
-          en: "Does the price include printing?",
+          id: "Apa saja yang termasuk di Paket Terima Beres?",
+          en: "What is included in the All-in Package?",
         },
         answer: {
-          id: "Harga mulai dari Rp45.000 khusus untuk file desain siap cetak. Kami bisa bantu cek ukuran agar aman di percetakan pilihanmu.",
-          en: "Pricing starts from Rp45,000 for the print-ready design file only. We make sure dimensions and resolution are safe for any print shop.",
+          id: "Sudah termasuk desain (Template Katalog atau Custom Request), cetak bahan Flexi 290gr ukuran 60×160 cm, 1 unit Stand X-Banner Fiber, serta gratis antar ke seluruh area Malang Kota.",
+          en: "Includes design, 60×160 cm Flexi 290gr print, 1 X-Banner fiber stand, and free delivery across Malang City.",
         },
       },
       {
         question: {
-          id: "Bisa pesan mepet jadwal sidang?",
-          en: "Can I order close to my defense date?",
+          id: "Bisa pesan mendadak H-1 atau Hari-H sidang?",
+          en: "Can I order last-minute on H-1 or the defense day?",
         },
         answer: {
-          id: "Bisa, silakan chat lewat WhatsApp dulu untuk memastikan antrean pengerjaan kami.",
-          en: "Yes, message us on WhatsApp first so we can check our current queue.",
+          id: "Bisa! Kami menyediakan stok darurat rangka Stand X-Banner ready stock di Malang (+Rp5.000/stand dari harga PO H-3) dengan proses cetak kilat 7 jam – 1 hari.",
+          en: "Yes! Ready-stock X-Banner stands are available in Malang with 7-hour to 1-day express printing.",
         },
       },
       {
         question: {
-          id: "Data apa yang perlu dikirim?",
-          en: "What do I need to send?",
+          id: "Area mana saja yang dapat Gratis Ongkir?",
+          en: "Which areas qualify for free delivery?",
         },
         answer: {
-          id: "Nama lengkap dan gelar, foto pilihan, judul atau ucapan, serta referensi warna/gaya jika ada.",
-          en: "Full name and title, chosen photos, headline or message, and any color or style references.",
+          id: "Gratis ongkir berlaku untuk pengantaran langsung ke kampus atau kos di seluruh Malang Kota (Lowokwaru, Klojen, Blimbing, Sukun, dan Kedungkandang). Untuk luar Malang Kota ongkir menyesuaikan.",
+          en: "Free delivery applies across Malang City (Lowokwaru, Klojen, Blimbing, Sukun, Kedungkandang).",
         },
       },
-    ],
-  },
-  {
-    slug: "banner-foto-sidang-trial",
-    showInChips: false,
-    hasPage: true,
-    name: {
-      id: "Banner + Foto Sidang Trial",
-      en: "Banner + Defense Photo Trial",
-    },
-    shortDesc: {
-      id: "Paket hemat desain X-Banner sidang plus dokumentasi foto sidang untuk 5 klien pertama.",
-      en: "Bundle of X-Banner design plus thesis defense photography for the first 5 clients.",
-    },
-    price: {
-      id: "Mulai dari Rp125.000",
-      en: "Starting from Rp125,000",
-    },
-    priceNote: {
-      id: "Harga trial (5 klien pertama)",
-      en: "Trial rate (first 5 clients)",
-    },
-    synonyms: [
-      "paket sidang",
-      "bundle sidang",
-      "banner foto",
-      "foto sidang",
-      "trial",
-      "hemat sidang",
-    ],
-    deliverables: {
-      id: [
-        "1 desain X-Banner sidang siap cetak",
-        "Dokumentasi foto sidang di area Malang",
-        "Seleksi dan edit foto dasar siap unggah",
-      ],
-      en: [
-        "1 print-ready defense X-Banner design",
-        "Defense day photo coverage in Malang",
-        "Curated and edited photos ready to post",
-      ],
-    },
-    revisions: {
-      id: "Revisi minor desain hingga 2×",
-      en: "Up to 2 minor design revisions",
-    },
-    turnaround: {
-      id: "Banner 1–2 hari, foto 2–3 hari",
-      en: "Banner 1–2 days, photos 2–3 days",
-    },
-    images: [
       {
-        src: "/layanan/x-banner-sidang/01.png",
-        alt: {
-          id: "Contoh sementara paket banner dan foto sidang",
-          en: "Temporary sample for banner and defense photo bundle",
+        question: {
+          id: "Data apa yang perlu dikirim saat memesan?",
+          en: "What do I need to send when ordering?",
         },
-        sample: true,
+        answer: {
+          id: "Cukup kirim foto pilihan, nama lengkap & gelar, ucapan/judul, serta kode template dari katalog (atau referensi konsep bebas jika memilih Custom Request). Semua akan kami kirim preview-nya untuk revisi sebelum cetak.",
+          en: "Send your chosen photos, full name and title, message, and catalog template code or custom concept reference.",
+        },
       },
     ],
-    faq: [],
   },
   {
     slug: "foto-wisuda",

@@ -1,38 +1,35 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import { ASSETS, SOCIAL_LINKS, STUDIO } from "@/data/profile";
 import { SERVICES } from "@/data/services";
+import { TRANSLATIONS } from "@/data/translations";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { Container } from "@/components/ui/Container";
-import {
-  ScrubReveal,
-  useSafeScrollProgress,
-} from "@/components/ui/ScrollChoreography";
+import { ViewportScrub } from "@/components/ui/ScrollChoreography";
 import { LanguageToggle } from "@/components/interactive/LanguageToggle";
 import { buildQuickWhatsAppUrl } from "@/lib/whatsapp";
 
 export function Footer() {
-  const { locale, t, playSound } = usePortfolio();
-  const footerRef = useRef<HTMLElement>(null);
-
-  const scrollYProgress = useSafeScrollProgress(footerRef, [
-    "start 96%",
-    "end 100%",
-  ]);
+  const { locale, playSound } = usePortfolio();
+  const pathname = usePathname();
+  const supportsEnglish = pathname === "/" || pathname.startsWith("/karya/");
+  const activeLocale = supportsEnglish ? locale : "id";
+  const t = TRANSLATIONS[activeLocale];
 
   return (
-    <footer ref={footerRef} className="bg-ink text-white">
+    <footer className="bg-ink text-white">
       <Container className="py-14 sm:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           {/* Brand Column — visible base */}
-          <ScrubReveal
-            progress={scrollYProgress}
-            range={[0.02, 0.45]}
-            y={18}
-            fromOpacity={0.6}
+          <ViewportScrub
+            y={22}
+            scale={0.96}
+            fromOpacity={0.55}
+            offset={["start 96%", "start 72%"]}
           >
             <div>
               <Link href="/" className="inline-flex items-center gap-2.5">
@@ -55,7 +52,7 @@ export function Footer() {
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
-                  href={buildQuickWhatsAppUrl(undefined, locale)}
+                  href={buildQuickWhatsAppUrl(undefined, activeLocale)}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => playSound("primary")}
@@ -64,17 +61,17 @@ export function Footer() {
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>{t.common.contact}</span>
                 </a>
-                <LanguageToggle tone="dark" />
+                {supportsEnglish && <LanguageToggle tone="dark" />}
               </div>
             </div>
-          </ScrubReveal>
+          </ViewportScrub>
 
           {/* Services Column */}
-          <ScrubReveal
-            progress={scrollYProgress}
-            range={[0.14, 0.62]}
+          <ViewportScrub
             y={26}
-            fromOpacity={0.15}
+            scale={0.96}
+            fromOpacity={0.2}
+            offset={["start 96%", "start 70%"]}
           >
             <div>
               <h3 className="font-display text-base font-bold text-white">
@@ -88,28 +85,28 @@ export function Footer() {
                         href={`/layanan/${s.slug}`}
                         className="transition-colors hover:text-lilac"
                       >
-                        {s.name[locale]}
+                        {s.name[activeLocale]}
                       </Link>
                     ) : (
                       <Link
                         href="/#pesan"
                         className="transition-colors hover:text-lilac"
                       >
-                        {s.name[locale]}
+                        {s.name[activeLocale]}
                       </Link>
                     )}
                   </li>
                 ))}
               </ul>
             </div>
-          </ScrubReveal>
+          </ViewportScrub>
 
           {/* Explore Column */}
-          <ScrubReveal
-            progress={scrollYProgress}
-            range={[0.24, 0.74]}
+          <ViewportScrub
             y={26}
-            fromOpacity={0.1}
+            scale={0.96}
+            fromOpacity={0.2}
+            offset={["start 96%", "start 70%"]}
           >
             <div>
               <h3 className="font-display text-base font-bold text-white">
@@ -128,7 +125,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link href="/karya/filkom-merchandise" className="hover:text-lilac">
-                    {locale === "id" ? "Studi kasus" : "Case study"}
+                    {activeLocale === "id" ? "Studi kasus" : "Case study"}
                   </Link>
                 </li>
                 <li>
@@ -148,14 +145,14 @@ export function Footer() {
                 </li>
               </ul>
             </div>
-          </ScrubReveal>
+          </ViewportScrub>
 
           {/* Contact Column */}
-          <ScrubReveal
-            progress={scrollYProgress}
-            range={[0.32, 0.85]}
+          <ViewportScrub
             y={26}
-            fromOpacity={0.05}
+            scale={0.96}
+            fromOpacity={0.2}
+            offset={["start 96%", "start 70%"]}
           >
             <div>
               <h3 className="font-display text-base font-bold text-white">
@@ -197,7 +194,7 @@ export function Footer() {
                     className="inline-flex items-center gap-1 font-medium text-lilac underline decoration-lilac/40 underline-offset-4 hover:decoration-lilac"
                   >
                     <span>
-                      {locale === "id"
+                      {activeLocale === "id"
                         ? "Buka di Google Maps"
                         : "Open in Google Maps"}
                     </span>
@@ -209,7 +206,7 @@ export function Footer() {
               <div className="mt-4 overflow-hidden rounded-2xl border border-white/15 bg-plum/50">
                 <iframe
                   title={
-                    locale === "id"
+                    activeLocale === "id"
                       ? "Peta lokasi findesign.studios"
                       : "findesign.studios location map"
                   }
@@ -220,19 +217,19 @@ export function Footer() {
                 />
               </div>
             </div>
-          </ScrubReveal>
+          </ViewportScrub>
         </div>
 
-        <ScrubReveal
-          progress={scrollYProgress}
-          range={[0.45, 0.96]}
+        <ViewportScrub
           y={14}
-          fromOpacity={0.2}
+          scale={1}
+          fromOpacity={0.25}
+          offset={["start 98%", "end 100%"]}
         >
           <div className="mt-12 border-t border-white/10 pt-6 text-center text-sm text-white/70">
             {t.footer.madeWith}
           </div>
-        </ScrubReveal>
+        </ViewportScrub>
       </Container>
     </footer>
   );
