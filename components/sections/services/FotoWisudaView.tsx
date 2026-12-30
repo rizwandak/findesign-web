@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import {
   ArrowDown,
@@ -45,6 +45,17 @@ export function FotoWisudaView({
   galleryItems?: PhotoGalleryItem[];
 }) {
   const { playSound, scrollToSection } = usePortfolio();
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.defaultMuted = true;
+    video.muted = true;
+    video.play().catch(() => {
+      // Ignore autoplay promise rejection if browser blocks it
+    });
+  }, []);
 
   const slides = galleryItems.length > 0 ? galleryItems : FOTO_GALLERY_ITEMS;
 
@@ -63,14 +74,16 @@ export function FotoWisudaView({
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         >
           <video
-            src="/layanan/foto-wisuda/videoo.mp4"
+            ref={videoRef}
             autoPlay
             loop
             muted
             playsInline
             preload="auto"
             className="h-full w-full object-cover opacity-100"
-          />
+          >
+            <source src="/layanan/foto-wisuda/videoo.mp4" type="video/mp4" />
+          </video>
         </div>
 
         {/* Foreground Content (z-10) */}
