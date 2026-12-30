@@ -45,15 +45,18 @@ export function ServiceBottomSection({
   ctaTitle = "Siap pesan atau mau konsultasi dulu?",
   ctaDesc = "Chat langsung lewat WhatsApp untuk cek antrean cetak, pilih template dari katalog, atau tanya ketersediaan stand ready stock di Malang.",
   ctaButtonLabel = "Chat WhatsApp Sekarang",
+  theme = "purple",
   compact = false,
 }: {
   service: ServiceItem;
   ctaTitle?: string;
   ctaDesc?: string;
   ctaButtonLabel?: string;
+  theme?: "purple" | "neutral";
   compact?: boolean;
 }) {
   const { playSound } = usePortfolio();
+  const isNeutral = theme === "neutral";
   const others = PAGE_SERVICES.filter((item) => item.slug !== service.slug).slice(
     0,
     4
@@ -62,49 +65,65 @@ export function ServiceBottomSection({
   return (
     <section
       className={
-        compact
-          ? "bg-elegant-dark border-t border-white/10 py-10 text-white sm:py-12"
-          : "bg-elegant-dark border-t border-white/10 py-14 text-white sm:py-20"
+        isNeutral
+          ? compact
+            ? "border-t border-white/10 bg-[#09090B] py-10 text-white sm:py-12"
+            : "border-t border-white/10 bg-[#09090B] py-14 text-white sm:py-20"
+          : compact
+            ? "bg-elegant-dark border-t border-white/10 py-10 text-white sm:py-12"
+            : "bg-elegant-dark border-t border-white/10 py-14 text-white sm:py-20"
       }
     >
       <Container className={compact ? "space-y-10" : "space-y-14"}>
         {/* Closing CTA */}
         <div
           className={
-            compact
-              ? "rounded-[20px] border border-white/12 bg-[#160A2B]/90 p-6 text-center sm:p-8"
-              : "rounded-[24px] border border-white/12 bg-[#160A2B]/90 p-7 text-center sm:p-10"
+            isNeutral
+              ? compact
+                ? "rounded-[20px] border border-white/10 bg-zinc-950 p-6 text-center sm:p-8"
+                : "rounded-[24px] border border-white/10 bg-zinc-950 p-7 text-center sm:p-10"
+              : compact
+                ? "rounded-[20px] border border-white/12 bg-[#160A2B]/90 p-6 text-center sm:p-8"
+                : "rounded-[24px] border border-white/12 bg-[#160A2B]/90 p-7 text-center sm:p-10"
           }
         >
           <h2
             className={
-              compact
-                ? "heading-glow font-display text-xl font-bold tracking-tight text-white sm:text-2xl"
-                : "heading-glow font-display text-2xl font-bold tracking-tight text-white sm:text-3xl"
+              isNeutral
+                ? compact
+                  ? "font-display text-xl font-bold tracking-tight text-white sm:text-2xl"
+                  : "font-display text-2xl font-bold tracking-tight text-white sm:text-3xl"
+                : compact
+                  ? "heading-glow font-display text-xl font-bold tracking-tight text-white sm:text-2xl"
+                  : "heading-glow font-display text-2xl font-bold tracking-tight text-white sm:text-3xl"
             }
           >
             {ctaTitle}
           </h2>
           <p
             className={
-              compact
-                ? "mx-auto mt-2 max-w-[58ch] text-xs leading-relaxed text-white/80 sm:text-sm"
-                : "mx-auto mt-3 max-w-[58ch] text-sm leading-relaxed text-white/80 sm:text-base"
+              isNeutral
+                ? compact
+                  ? "mx-auto mt-2 max-w-[58ch] text-xs leading-relaxed text-zinc-400 sm:text-sm"
+                  : "mx-auto mt-3 max-w-[58ch] text-sm leading-relaxed text-zinc-400 sm:text-base"
+                : compact
+                  ? "mx-auto mt-2 max-w-[58ch] text-xs leading-relaxed text-white/80 sm:text-sm"
+                  : "mx-auto mt-3 max-w-[58ch] text-sm leading-relaxed text-white/80 sm:text-base"
             }
           >
             {ctaDesc}
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <a
               href={buildQuickWhatsAppUrl(service.name.id, "id")}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playSound("primary")}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-7 text-sm font-semibold text-ink transition-colors hover:bg-mist active:scale-[0.97]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zinc-200 active:scale-[0.97]"
             >
               <MessageCircle
-                className="h-4 w-4 text-violet"
+                className={isNeutral ? "h-4 w-4" : "h-4 w-4 text-violet"}
                 aria-hidden="true"
               />
               <span>{ctaButtonLabel}</span>
@@ -112,7 +131,11 @@ export function ServiceBottomSection({
 
             <Link
               href="/#layanan"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/20 bg-[#1B0D36] px-6 text-sm font-medium text-white transition-colors hover:border-select/80 hover:text-lilac"
+              className={
+                isNeutral
+                  ? "inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-zinc-900 px-5 text-sm font-medium text-white transition-colors hover:border-white/45"
+                  : "inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-[#1B0D36] px-6 text-sm font-medium text-white transition-colors hover:border-select/80 hover:text-lilac"
+              }
             >
               <span>Lihat semua layanan</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -123,49 +146,83 @@ export function ServiceBottomSection({
         {/* Other Services */}
         {others.length > 0 && (
           <div>
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-sm font-medium text-lilac">Jelajahi juga</p>
-                <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                {!isNeutral && (
+                  <p className="text-sm font-medium text-lilac">Jelajahi juga</p>
+                )}
+                <h2 className="mt-1 font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
                   Layanan lainnya
                 </h2>
               </div>
               <Link
                 href="/#layanan"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/15 bg-[#160A2B]/85 px-4 text-sm font-medium text-white/90 transition-colors hover:border-select/80 hover:text-white"
+                className={
+                  isNeutral
+                    ? "inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-white/15 bg-zinc-950 px-4 text-xs font-medium text-zinc-200 transition-colors hover:border-white/40 hover:text-white sm:text-sm"
+                    : "inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/15 bg-[#160A2B]/85 px-4 text-sm font-medium text-white/90 transition-colors hover:border-select/80 hover:text-white"
+                }
               >
                 <span>Semua layanan</span>
                 <ArrowRight
-                  className="h-4 w-4 text-lilac"
+                  className={isNeutral ? "h-4 w-4 text-zinc-400" : "h-4 w-4 text-lilac"}
                   aria-hidden="true"
                 />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
               {others.map((other) => (
                 <Link
                   key={other.slug}
                   href={`/layanan/${other.slug}`}
                   onClick={() => playSound("primary")}
-                  className="group flex h-full flex-col justify-between rounded-[20px] border border-white/12 bg-[#160A2B]/85 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-select/80"
+                  className={
+                    isNeutral
+                      ? "group flex h-full flex-col justify-between rounded-[18px] border border-white/10 bg-zinc-950 p-4 transition-colors hover:border-white/30 sm:p-5"
+                      : "group flex h-full flex-col justify-between rounded-[20px] border border-white/12 bg-[#160A2B]/85 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-select/80"
+                  }
                 >
                   <div>
-                    <span className="inline-block rounded-full border border-lilac/30 bg-violet/25 px-3 py-1 text-xs font-medium text-lilac">
+                    <span
+                      className={
+                        isNeutral
+                          ? "text-xs font-medium text-zinc-400"
+                          : "inline-block rounded-full border border-lilac/30 bg-violet/25 px-3 py-1 text-xs font-medium text-lilac"
+                      }
+                    >
                       {other.price.id}
                     </span>
-                    <h3 className="mt-3 font-display text-lg font-bold text-white transition-colors group-hover:text-lilac">
+                    <h3
+                      className={
+                        isNeutral
+                          ? "mt-2 font-display text-base font-bold text-white transition-colors group-hover:text-zinc-200"
+                          : "mt-3 font-display text-lg font-bold text-white transition-colors group-hover:text-lilac"
+                      }
+                    >
                       {other.name.id}
                     </h3>
-                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/75">
+                    <p
+                      className={
+                        isNeutral
+                          ? "mt-1.5 line-clamp-2 text-xs leading-relaxed text-zinc-400"
+                          : "mt-2 line-clamp-2 text-sm leading-relaxed text-white/75"
+                      }
+                    >
                       {other.shortDesc.id}
                     </p>
                   </div>
 
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-lilac">
+                  <span
+                    className={
+                      isNeutral
+                        ? "mt-3.5 inline-flex items-center gap-1.5 text-xs font-medium text-zinc-200"
+                        : "mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-lilac"
+                    }
+                  >
                     <span>Lihat detail</span>
                     <ArrowRight
-                      className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
                       aria-hidden="true"
                     />
                   </span>

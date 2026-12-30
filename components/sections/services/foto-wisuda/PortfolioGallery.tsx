@@ -4,7 +4,6 @@ import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  Camera,
   ChevronLeft,
   ChevronRight,
   Maximize2,
@@ -97,21 +96,18 @@ export function PortfolioGallery({
   return (
     <section
       id="galeri"
-      className="bg-elegant-alt scroll-mt-6 border-t border-white/10 py-10 text-white sm:py-12"
+      className="scroll-mt-6 border-t border-white/10 bg-[#0E0E11] py-10 text-white sm:py-12"
     >
       <Container className="space-y-6">
-        {/* Compact Header + Filter Pills */}
+        {/* Clean Header + Filter Pills */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-xl space-y-1.5">
-            <p className="text-xs font-medium text-lilac sm:text-sm">
-              02 · Galeri & Moodboard ({items.length} Foto)
-            </p>
-            <h2 className="heading-glow font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl">
+          <div className="max-w-xl space-y-1">
+            <h2 className="font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl">
               Hasil Karya & Moodboard Pemotretan
             </h2>
-            <p className="text-sm leading-relaxed text-white/80">
-              Geser, klik foto di samping, atau ketuk foto utama untuk
-              memperbesar.
+            <p className="text-sm leading-relaxed text-zinc-400">
+              Geser, pilih foto di samping, atau klik foto utama untuk melihat
+              ukuran penuh.
             </p>
           </div>
 
@@ -134,19 +130,17 @@ export function PortfolioGallery({
                     playSound("service");
                   }}
                   className={cn(
-                    "inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors",
+                    "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors",
                     isActive
-                      ? "border-white bg-white text-ink"
-                      : "border-white/15 bg-[#1B0D36] text-white/85 hover:border-select/80 hover:text-white"
+                      ? "border-white bg-white text-zinc-950"
+                      : "border-white/15 bg-zinc-900 text-zinc-300 hover:border-white/40 hover:text-white"
                   )}
                 >
                   <span>{cat.label}</span>
                   <span
                     className={cn(
-                      "rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums",
-                      isActive
-                        ? "bg-mist text-violet"
-                        : "bg-white/10 text-lilac"
+                      "text-[11px] font-semibold tabular-nums",
+                      isActive ? "text-zinc-600" : "text-zinc-500"
                     )}
                   >
                     {countFor(cat.id)}
@@ -157,18 +151,12 @@ export function PortfolioGallery({
           </div>
         </div>
 
-        {/* Interactive 3D Coverflow Stage (compact height so it never hogs the viewport) */}
+        {/* Interactive Coverflow Stage on Neutral Black */}
         <div
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          className="relative overflow-hidden rounded-[22px] border border-white/12 bg-[#140826]/85 px-4 pt-5 pb-4 sm:px-6 sm:pt-6 sm:pb-5"
+          className="relative overflow-hidden rounded-[20px] border border-white/10 bg-zinc-950 px-4 pt-5 pb-4 sm:px-6 sm:pt-6 sm:pb-5"
         >
-          {/* Ambient glow behind center card */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/25 blur-3xl"
-          />
-
           <div className="relative mx-auto flex h-[300px] w-full items-center justify-center sm:h-[340px]">
             {filteredItems.map((item, idx) => {
               const offset =
@@ -177,7 +165,6 @@ export function PortfolioGallery({
                   : idx - safeIndex;
               const absOffset = Math.abs(offset);
 
-              // Render only active card and up to 2 neighbors on each side
               if (absOffset > 2) return null;
 
               const isCenter = offset === 0;
@@ -194,7 +181,7 @@ export function PortfolioGallery({
 
               const scale = isCenter ? 1 : absOffset === 1 ? 0.84 : 0.7;
               const rotate = offset * 6;
-              const opacity = isCenter ? 1 : absOffset === 1 ? 0.65 : 0.28;
+              const opacity = isCenter ? 1 : absOffset === 1 ? 0.65 : 0.25;
               const zIndex = 30 - absOffset * 10;
 
               return (
@@ -236,10 +223,8 @@ export function PortfolioGallery({
                   }}
                   style={{ zIndex }}
                   className={cn(
-                    "group absolute w-[205px] cursor-pointer select-none overflow-hidden rounded-[20px] border bg-[#1B0D36] shadow-2xl sm:w-[235px]",
-                    isCenter
-                      ? "border-lilac/65 shadow-[0_20px_50px_-14px_rgba(139,92,246,0.55)]"
-                      : "border-white/15"
+                    "group absolute w-[205px] cursor-pointer select-none overflow-hidden rounded-[18px] border bg-zinc-900 shadow-2xl sm:w-[235px]",
+                    isCenter ? "border-white/45" : "border-white/15"
                   )}
                 >
                   <div className="relative aspect-[4/5] w-full overflow-hidden">
@@ -251,22 +236,18 @@ export function PortfolioGallery({
                       sizes="(max-width: 640px) 205px, 235px"
                       className={cn(
                         "object-cover object-top transition-transform duration-300",
-                        isCenter && "group-hover:scale-[1.04]"
+                        isCenter && "group-hover:scale-[1.03]"
                       )}
                     />
 
-                    {/* Category Badge */}
-                    <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-full border border-white/25 bg-[#140826]/80 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
-                      <Camera
-                        className="h-2.5 w-2.5 text-lilac"
-                        aria-hidden="true"
-                      />
-                      <span>{item.categoryLabel}</span>
+                    {/* Subtle Category Tag */}
+                    <span className="absolute top-2.5 left-2.5 rounded-full bg-black/70 px-2.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm">
+                      {item.categoryLabel}
                     </span>
 
-                    {/* Expand hint on active card */}
+                    {/* Expand icon on active card */}
                     {isCenter && (
-                      <span className="absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#140826]/80 text-white opacity-90 transition-transform group-hover:scale-110">
+                      <span className="absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-white opacity-85 transition-transform group-hover:scale-110">
                         <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
                     )}
@@ -275,7 +256,7 @@ export function PortfolioGallery({
               );
             })}
 
-            {/* Left / Right Floating Arrows */}
+            {/* Left / Right Arrows */}
             {total > 1 && (
               <>
                 <button
@@ -285,7 +266,7 @@ export function PortfolioGallery({
                     step(-1);
                     playSound("primary");
                   }}
-                  className="absolute left-0 z-40 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#160A2B]/90 text-white shadow-lg transition-colors hover:border-select/80 hover:text-lilac active:scale-95 sm:left-2"
+                  className="absolute left-0 z-40 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-zinc-950/90 text-white transition-colors hover:border-white/50 active:scale-95 sm:left-2"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -296,7 +277,7 @@ export function PortfolioGallery({
                     step(1);
                     playSound("primary");
                   }}
-                  className="absolute right-0 z-40 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#160A2B]/90 text-white shadow-lg transition-colors hover:border-select/80 hover:text-lilac active:scale-95 sm:right-2"
+                  className="absolute right-0 z-40 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-zinc-950/90 text-white transition-colors hover:border-white/50 active:scale-95 sm:right-2"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -307,10 +288,10 @@ export function PortfolioGallery({
           {/* Caption + Counter + Play/Pause + Thumbnail Strip */}
           <div className="mt-4 flex flex-col items-center gap-3 border-t border-white/10 pt-4">
             <div className="flex flex-wrap items-center justify-center gap-2 text-center">
-              <p className="max-w-[60ch] text-xs leading-relaxed text-white/85 sm:text-sm">
+              <p className="max-w-[60ch] text-xs leading-relaxed text-zinc-300 sm:text-sm">
                 {activeItem.caption}
               </p>
-              <span className="rounded-full border border-white/15 bg-[#1B0D36] px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-lilac">
+              <span className="text-[11px] font-semibold tabular-nums text-zinc-500">
                 {String(safeIndex + 1).padStart(2, "0")} /{" "}
                 {String(total).padStart(2, "0")}
               </span>
@@ -319,7 +300,7 @@ export function PortfolioGallery({
                   type="button"
                   onClick={() => setIsPaused((p) => !p)}
                   aria-label={isPaused ? "Lanjutkan slideshow" : "Jeda slideshow"}
-                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#1B0D36] text-white/80 transition-colors hover:border-select/80 hover:text-white"
+                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-zinc-900 text-zinc-300 transition-colors hover:border-white/40 hover:text-white"
                 >
                   {isPaused ? (
                     <Play className="h-3 w-3" aria-hidden="true" />
@@ -330,7 +311,6 @@ export function PortfolioGallery({
               )}
             </div>
 
-            {/* Thumbnail Strip (auto-scales smoothly for any number of photos in folder) */}
             {total > 1 && (
               <div className="flex max-w-full items-center gap-2 overflow-x-auto px-1 py-0.5">
                 {filteredItems.map((item, idx) => {
@@ -348,8 +328,8 @@ export function PortfolioGallery({
                       className={cn(
                         "relative h-12 w-10 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 transition-all",
                         isSelected
-                          ? "scale-105 border-lilac shadow-[0_0_16px_rgba(196,181,253,0.45)]"
-                          : "border-white/15 opacity-55 hover:opacity-90"
+                          ? "scale-105 border-white"
+                          : "border-white/15 opacity-50 hover:opacity-90"
                       )}
                     >
                       <Image
@@ -377,7 +357,7 @@ export function PortfolioGallery({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
             onClick={() => setLightboxOpen(false)}
-            className="fixed inset-0 z-[95] flex items-center justify-center bg-[#090314]/92 p-4 sm:p-6"
+            className="fixed inset-0 z-[95] flex items-center justify-center bg-black/92 p-4 sm:p-6"
           >
             <motion.div
               initial={{ scale: 0.94, opacity: 0 }}
@@ -385,12 +365,11 @@ export function PortfolioGallery({
               exit={{ scale: 0.94, opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-[22px] border border-white/20 bg-[#160A2B] shadow-2xl"
+              className="relative flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-[20px] border border-white/15 bg-zinc-950 shadow-2xl"
             >
-              <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-[#1B0D36] px-4 py-2.5">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-lilac">
-                  <Camera className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{activeItem.categoryLabel}</span>
+              <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-zinc-900 px-4 py-2.5">
+                <span className="text-xs font-medium text-zinc-200">
+                  {activeItem.categoryLabel}
                 </span>
                 <button
                   type="button"
@@ -402,7 +381,7 @@ export function PortfolioGallery({
                 </button>
               </div>
 
-              <div className="relative aspect-[4/5] w-full bg-[#120825]">
+              <div className="relative aspect-[4/5] w-full bg-black">
                 <Image
                   src={activeItem.src}
                   alt={activeItem.alt}
@@ -416,7 +395,7 @@ export function PortfolioGallery({
                       type="button"
                       aria-label="Foto sebelumnya"
                       onClick={() => step(-1)}
-                      className="absolute top-1/2 left-2.5 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-[#160A2B]/85 text-white hover:border-select/80"
+                      className="absolute top-1/2 left-2.5 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/80 text-white hover:border-white/50"
                     >
                       <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                     </button>
@@ -424,7 +403,7 @@ export function PortfolioGallery({
                       type="button"
                       aria-label="Foto berikutnya"
                       onClick={() => step(1)}
-                      className="absolute top-1/2 right-2.5 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-[#160A2B]/85 text-white hover:border-select/80"
+                      className="absolute top-1/2 right-2.5 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/80 text-white hover:border-white/50"
                     >
                       <ChevronRight className="h-5 w-5" aria-hidden="true" />
                     </button>
@@ -432,9 +411,9 @@ export function PortfolioGallery({
                 )}
               </div>
 
-              <div className="flex items-center justify-between gap-3 px-4 py-3 text-xs text-white/85">
+              <div className="flex items-center justify-between gap-3 px-4 py-3 text-xs text-zinc-300">
                 <p>{activeItem.caption}</p>
-                <span className="shrink-0 font-semibold tabular-nums text-lilac">
+                <span className="shrink-0 font-semibold tabular-nums text-zinc-500">
                   {safeIndex + 1}/{total}
                 </span>
               </div>

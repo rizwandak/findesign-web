@@ -9,10 +9,8 @@ import {
   ArrowRight,
   Check,
   HardDrive,
-  Info,
   MapPin,
   MessageCircle,
-  Sparkles,
   Users,
   Zap,
 } from "lucide-react";
@@ -81,9 +79,9 @@ export function FotoWisudaView({
 
   return (
     <>
-      {/* Hero Section with Full-Bleed Auto-Cycling Photo Slideshow Background */}
-      <section className="relative overflow-hidden bg-[#14092B] text-white">
-        {/* Background Slideshow Layer (z-0, behind all text & controls) */}
+      {/* Hero Section — Neutral Black Base + 50% Opacity Photo Slideshow */}
+      <section className="relative overflow-hidden bg-[#09090B] text-white">
+        {/* Background Slideshow Layer (z-0) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
@@ -91,10 +89,10 @@ export function FotoWisudaView({
           <AnimatePresence mode="sync">
             <motion.div
               key={activeSlide.src}
-              initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 1.06 }}
-              animate={{ opacity: 0.42, scale: 1 }}
+              initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 1.05 }}
+              animate={{ opacity: 0.5, scale: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 1.15, ease: "easeInOut" }}
+              transition={{ duration: 1.1, ease: "easeInOut" }}
               className="absolute inset-0"
             >
               <Image
@@ -108,48 +106,40 @@ export function FotoWisudaView({
             </motion.div>
           </AnimatePresence>
 
-          {/* Rich midnight-purple gradient scrim for crisp foreground readability */}
+          {/* Clean neutral black vignette so photos stay vivid at 50% while text remains crisp */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(80% 70% at 80% 25%, rgba(109, 40, 217, 0.32) 0%, transparent 60%), linear-gradient(180deg, rgba(20, 9, 43, 0.84) 0%, rgba(28, 13, 61, 0.72) 48%, rgba(20, 9, 43, 0.96) 100%)",
+                "linear-gradient(180deg, rgba(9, 9, 11, 0.58) 0%, rgba(9, 9, 11, 0.48) 45%, rgba(9, 9, 11, 0.96) 100%)",
             }}
           />
-          <div className="hero-pattern absolute inset-0 opacity-35" />
         </div>
 
         {/* Foreground Content (z-10) */}
         <Container className="relative z-10 pt-5 pb-10 sm:pt-7 sm:pb-12">
           <ServiceTopBar />
 
-          <div className="mt-7 grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.18fr_0.82fr] lg:gap-10">
-            {/* Left: Compact Copy & CTAs */}
+          <div className="mt-8 grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.18fr_0.82fr] lg:gap-10">
+            {/* Left: Clean Copy & CTAs (no decorative badge spam) */}
             <div>
-              <span className="liquid-glass inline-block rounded-full px-3.5 py-1 text-[11px] font-semibold tracking-wide text-white sm:text-xs">
-                {FOTO_HERO.badge}
-              </span>
-
-              <h1 className="heading-glow mt-3 font-display text-[clamp(1.85rem,4vw,2.9rem)] leading-[1.1] font-bold tracking-tight text-white">
+              <h1 className="font-display text-[clamp(1.9rem,4vw,2.9rem)] leading-[1.08] font-bold tracking-tight text-white">
                 {FOTO_HERO.title}
               </h1>
 
-              <p className="mt-3.5 max-w-[60ch] text-sm leading-relaxed text-white/90 sm:text-base">
+              <p className="mt-3.5 max-w-[58ch] text-sm leading-relaxed text-zinc-200 sm:text-base">
                 {FOTO_HERO.subtitle}
               </p>
 
-              <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <div className="mt-6 flex flex-wrap items-center gap-2.5">
                 <a
                   href={buildQuickWhatsAppUrl("Foto Wisuda & Sidang", "id")}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => playSound("primary")}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-ink shadow-lg transition-colors hover:bg-mist active:scale-[0.97]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-zinc-950 shadow-lg transition-colors hover:bg-zinc-200 active:scale-[0.97]"
                 >
-                  <MessageCircle
-                    className="h-4 w-4 text-violet"
-                    aria-hidden="true"
-                  />
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>Booking via WhatsApp</span>
                 </a>
 
@@ -159,14 +149,14 @@ export function FotoWisudaView({
                     playSound("primary");
                     scrollToSection("paket");
                   }}
-                  className="liquid-glass inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-medium text-white transition-colors hover:bg-white/20 active:scale-[0.97]"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-black/45 px-5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white/50 hover:bg-black/65 active:scale-[0.97]"
                 >
                   <span>Lihat Paket ({FOTO_HERO.startingPrice})</span>
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
 
-              {/* Compact Chapter Jump Links */}
+              {/* Clean Section Links */}
               <nav
                 aria-label="Navigasi bagian layanan Foto Wisuda & Sidang"
                 className="mt-5 flex flex-wrap gap-1.5"
@@ -179,7 +169,7 @@ export function FotoWisudaView({
                       playSound("primary");
                       scrollToSection(chapter.id);
                     }}
-                    className="liquid-glass inline-flex min-h-[36px] cursor-pointer items-center rounded-full px-3.5 text-xs font-medium text-white/95 transition-colors hover:bg-white/20"
+                    className="inline-flex min-h-[34px] cursor-pointer items-center rounded-full border border-white/15 bg-black/40 px-3.5 text-xs font-medium text-zinc-200 backdrop-blur-sm transition-colors hover:border-white/40 hover:text-white"
                   >
                     {chapter.label}
                   </button>
@@ -187,16 +177,11 @@ export function FotoWisudaView({
               </nav>
             </div>
 
-            {/* Right: Compact 3-Card 4:5 Photo Stage */}
+            {/* Right: Compact 3-Card Photo Stage */}
             <div className="flex flex-col items-center">
               <div className="group relative mx-auto flex h-[220px] w-full max-w-[330px] items-end justify-center pb-3 sm:h-[255px] sm:max-w-[360px]">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-6 bottom-1 left-6 h-7 rounded-full bg-lilac/25 blur-xl"
-                />
-
                 {/* Left Tilted Frame */}
-                <div className="relative z-10 -mr-6 mb-1.5 w-[35%] -rotate-6 overflow-hidden rounded-[16px] border border-white/25 bg-[#1B0D36] shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:-translate-x-1.5 group-hover:-rotate-[9deg]">
+                <div className="relative z-10 -mr-6 mb-1.5 w-[35%] -rotate-6 overflow-hidden rounded-[16px] border border-white/20 bg-zinc-900 shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:-translate-x-1.5 group-hover:-rotate-[9deg]">
                   <div className="relative aspect-[4/5] w-full">
                     <Image
                       src={leftPhoto.src}
@@ -210,7 +195,7 @@ export function FotoWisudaView({
                 </div>
 
                 {/* Center Focal Frame */}
-                <div className="relative z-20 w-[43%] overflow-hidden rounded-[18px] border-2 border-white/50 bg-[#1B0D36] shadow-[0_20px_45px_-14px_rgba(10,4,24,0.85)] transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:-translate-y-1">
+                <div className="relative z-20 w-[43%] overflow-hidden rounded-[18px] border border-white/40 bg-zinc-900 shadow-[0_20px_45px_-14px_rgba(0,0,0,0.9)] transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:-translate-y-1">
                   <div className="relative aspect-[4/5] w-full">
                     <Image
                       src={centerPhoto.src}
@@ -224,7 +209,7 @@ export function FotoWisudaView({
                 </div>
 
                 {/* Right Tilted Frame */}
-                <div className="relative z-10 -ml-6 mb-1.5 w-[35%] rotate-6 overflow-hidden rounded-[16px] border border-white/25 bg-[#1B0D36] shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:translate-x-1.5 group-hover:rotate-[9deg]">
+                <div className="relative z-10 -ml-6 mb-1.5 w-[35%] rotate-6 overflow-hidden rounded-[16px] border border-white/20 bg-zinc-900 shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:translate-x-1.5 group-hover:rotate-[9deg]">
                   <div className="relative aspect-[4/5] w-full">
                     <Image
                       src={rightPhoto.src}
@@ -238,58 +223,43 @@ export function FotoWisudaView({
                 </div>
               </div>
 
-              <div className="mt-2 flex flex-wrap items-center justify-center gap-2.5">
-                <span className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-medium text-white/95">
-                  <Sparkles
-                    className="h-3 w-3 text-lilac"
-                    aria-hidden="true"
-                  />
-                  <span>{FOTO_HERO.stageTag}</span>
-                </span>
-
-                {/* Interactive Background Slideshow Indicators */}
-                {slides.length > 1 && (
-                  <div
-                    role="group"
-                    aria-label="Indikator slideshow latar belakang"
-                    className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5"
-                  >
-                    {slides.map((s, idx) => (
-                      <button
-                        key={`bg-dot-${s.id}`}
-                        type="button"
-                        aria-label={`Tampilkan latar foto ${idx + 1}`}
-                        onClick={() => setBgIndex(idx)}
-                        className={cn(
-                          "h-1.5 cursor-pointer rounded-full transition-all",
-                          idx === safeBgIndex
-                            ? "w-4 bg-white"
-                            : "w-1.5 bg-white/40 hover:bg-white/75"
-                        )}
-                      />
-                    ))}
-                  </div>
-                )}
-              </div>
+              {/* Minimal Slideshow Dots */}
+              {slides.length > 1 && (
+                <div
+                  role="group"
+                  aria-label="Indikator slideshow latar belakang"
+                  className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1.5 backdrop-blur-sm"
+                >
+                  {slides.map((s, idx) => (
+                    <button
+                      key={`bg-dot-${s.id}`}
+                      type="button"
+                      aria-label={`Tampilkan latar foto ${idx + 1}`}
+                      onClick={() => setBgIndex(idx)}
+                      className={cn(
+                        "h-1.5 cursor-pointer rounded-full transition-all",
+                        idx === safeBgIndex
+                          ? "w-4 bg-white"
+                          : "w-1.5 bg-white/35 hover:bg-white/70"
+                      )}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </Container>
       </section>
 
-      {/* 01 · Keunggulan Utama (Compact 4 USP Cards) */}
+      {/* Keunggulan Utama (Compact 4 USP Cards on Neutral Black) */}
       <section
         id="keunggulan"
-        className="bg-elegant-dark scroll-mt-6 py-10 text-white sm:py-12"
+        className="scroll-mt-6 border-t border-white/10 bg-[#09090B] py-10 text-white sm:py-12"
       >
         <Container className="space-y-5">
-          <div className="max-w-2xl space-y-1.5">
-            <p className="text-xs font-medium text-lilac sm:text-sm">
-              01 · Keunggulan Utama
-            </p>
-            <h2 className="heading-glow font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl">
-              Mengapa memilih sesi foto di FinDesign Studios?
-            </h2>
-          </div>
+          <h2 className="font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl">
+            Mengapa memilih sesi foto di FinDesign Studios?
+          </h2>
 
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
             {FOTO_USP_ITEMS.map((item) => {
@@ -297,17 +267,17 @@ export function FotoWisudaView({
               return (
                 <article
                   key={item.id}
-                  className="flex h-full flex-col rounded-[18px] border border-white/12 bg-[#160A2B]/90 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-select/70 sm:p-5"
+                  className="flex h-full flex-col rounded-[18px] border border-white/10 bg-zinc-950 p-4 transition-colors hover:border-white/25 sm:p-5"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] border border-lilac/30 bg-[#1B0D36] text-lilac">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-white/10 bg-zinc-900 text-zinc-200">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
-                    <h3 className="font-display text-base leading-snug font-bold text-white">
+                    <h3 className="font-display text-[15px] leading-snug font-bold text-white">
                       {item.title}
                     </h3>
                   </div>
-                  <p className="mt-2.5 text-xs leading-relaxed text-white/80 sm:text-[13px]">
+                  <p className="mt-2.5 text-xs leading-relaxed text-zinc-400 sm:text-[13px]">
                     {item.description}
                   </p>
                 </article>
@@ -317,79 +287,62 @@ export function FotoWisudaView({
         </Container>
       </section>
 
-      {/* 02 · Hasil Karya & Moodboard Pemotretan (Interactive Coverflow Carousel) */}
+      {/* Hasil Karya & Moodboard Pemotretan (Interactive Coverflow Carousel) */}
       <PortfolioGallery items={slides} />
 
-      {/* 03 · Pilihan Paket Pemotretan (Compact 4 Cards) */}
+      {/* Pilihan Paket Pemotretan (Compact 4 Cards) */}
       <PhotoPackageCards />
 
-      {/* 04 · Add-Ons, Ketentuan & Promo Cross-Selling Banner */}
+      {/* Add-Ons, Ketentuan & Promo Cross-Selling Banner */}
       <section
         id="addons-promo"
-        className="bg-elegant-alt scroll-mt-6 border-t border-white/10 py-10 text-white sm:py-12"
+        className="scroll-mt-6 border-t border-white/10 bg-[#0E0E11] py-10 text-white sm:py-12"
       >
         <Container className="space-y-6">
-          <div className="max-w-2xl space-y-1.5">
-            <p className="text-xs font-medium text-lilac sm:text-sm">
-              04 · Add-ons & Promo Bundling
-            </p>
-            <h2 className="heading-glow font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl">
-              Tambahan Layanan, Ketentuan & Promo Bundling Banner
-            </h2>
-          </div>
+          <h2 className="font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl">
+            Add-Ons, Ketentuan & Promo Bundling Banner
+          </h2>
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-stretch">
             {/* Left Column: Add-Ons & Ketentuan */}
-            <div className="flex flex-col justify-between rounded-[20px] border border-white/12 bg-[#160A2B]/90 p-5 sm:p-6">
-              <div>
-                <div className="flex items-center gap-2 text-xs font-semibold text-lilac sm:text-sm">
-                  <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Add-Ons & Ketentuan Sesi</span>
-                </div>
-
-                <div className="mt-4 space-y-2.5">
-                  {FOTO_ADDONS_AND_TERMS.map((item) => (
-                    <div
-                      key={item.id}
-                      className="rounded-[14px] border border-white/10 bg-[#1B0D36] px-4 py-3"
-                    >
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h3 className="font-display text-sm font-bold text-white sm:text-[15px]">
-                          {item.title}
-                        </h3>
-                        <span className="font-display text-xs font-bold tabular-nums text-lilac sm:text-sm">
-                          {item.priceText}
-                        </span>
-                      </div>
-                      <p className="mt-0.5 text-xs leading-relaxed text-white/75">
-                        {item.description}
-                      </p>
+            <div className="flex flex-col justify-between rounded-[20px] border border-white/10 bg-zinc-950 p-5 sm:p-6">
+              <div className="space-y-2.5">
+                {FOTO_ADDONS_AND_TERMS.map((item) => (
+                  <div
+                    key={item.id}
+                    className="rounded-[14px] border border-white/10 bg-zinc-900/70 px-4 py-3"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="font-display text-sm font-bold text-white sm:text-[15px]">
+                        {item.title}
+                      </h3>
+                      <span className="font-display text-xs font-bold tabular-nums text-zinc-200 sm:text-sm">
+                        {item.priceText}
+                      </span>
                     </div>
-                  ))}
-                </div>
+                    <p className="mt-0.5 text-xs leading-relaxed text-zinc-400">
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* Right Column: Highlight Card Promo Bundling Banner */}
-            <div className="flex flex-col justify-between rounded-[20px] border border-select/65 bg-[#1B0D36] p-5 sm:p-6">
+            {/* Right Column: Promo Bundling Banner */}
+            <div className="flex flex-col justify-between rounded-[20px] border border-white/20 bg-zinc-950 p-5 sm:p-6">
               <div className="space-y-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-lilac/40 bg-violet/35 px-3 py-1 text-[11px] font-semibold text-lilac">
-                  <Sparkles className="h-3 w-3" aria-hidden="true" />
-                  <span>{FOTO_BANNER_PROMO.badge}</span>
-                </span>
-
-                <h3 className="heading-glow font-display text-xl font-bold text-white sm:text-2xl">
+                <h3 className="font-display text-xl font-bold text-white sm:text-2xl">
                   {FOTO_BANNER_PROMO.title}
                 </h3>
 
-                <p className="text-xs leading-relaxed text-white/85 sm:text-sm">
+                <p className="text-xs leading-relaxed text-zinc-300 sm:text-sm">
                   {FOTO_BANNER_PROMO.description}
                 </p>
 
-                <ul className="space-y-2 pt-1 text-xs text-white/90 sm:text-sm">
+                <ul className="space-y-2 pt-1 text-xs text-zinc-200 sm:text-sm">
                   {FOTO_BANNER_PROMO.highlights.map((point, idx) => (
                     <li key={idx} className="flex gap-2.5">
-                      <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-violet text-white">
+                      <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-white text-zinc-950">
                         <Check className="h-2.5 w-2.5" aria-hidden="true" />
                       </span>
                       <span>{point}</span>
@@ -402,13 +355,10 @@ export function FotoWisudaView({
                 <Link
                   href="/layanan/banner-sidang-wisuda#pricelist"
                   onClick={() => playSound("primary")}
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-white px-5 text-xs font-semibold text-ink transition-colors hover:bg-mist active:scale-[0.97] sm:text-sm"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-white px-5 text-xs font-semibold text-zinc-950 transition-colors hover:bg-zinc-200 active:scale-[0.97] sm:text-sm"
                 >
                   <span>Lihat Layanan Banner Sidang & Wisuda</span>
-                  <ArrowRight
-                    className="h-4 w-4 text-violet"
-                    aria-hidden="true"
-                  />
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
 
                 <a
@@ -427,12 +377,9 @@ export function FotoWisudaView({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => playSound("primary")}
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/20 bg-[#160A2B] px-4 text-xs font-semibold text-white transition-colors hover:border-select/80 hover:text-lilac active:scale-[0.97] sm:text-sm"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/20 bg-zinc-900 px-4 text-xs font-semibold text-white transition-colors hover:border-white/45 active:scale-[0.97] sm:text-sm"
                 >
-                  <MessageCircle
-                    className="h-4 w-4 text-lilac"
-                    aria-hidden="true"
-                  />
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>Klaim via WhatsApp</span>
                 </a>
               </div>
@@ -441,24 +388,22 @@ export function FotoWisudaView({
         </Container>
       </section>
 
-      {/* 05 · Alur Booking (Compact Shared 4-Step Stepper) */}
+      {/* Alur Booking (Neutral Compact Stepper) */}
       <ServiceStepper
         id="alur-booking"
-        eyebrow="05 · Alur Booking"
-        heading="Empat langkah simpel dari cek jadwal sampai terima foto"
-        intro="Jadwal langsung dikunci setelah DP minimal Rp50.000—tim kami hadir lebih awal di kampus agar sesi fotomu berjalan santai."
+        heading="Alur & Ketentuan Booking"
+        intro="Jadwal langsung dikunci setelah DP minimal Rp50.000—tim kami hadir 15 menit lebih awal di kampus."
         steps={FOTO_BOOKING_STEPS}
-        bgClass="bg-elegant-dark"
+        theme="neutral"
         compact
       />
 
-      {/* 06 · FAQ (Compact Shared FAQ Accordion) */}
+      {/* FAQ (Neutral Compact Accordion) */}
       <ServiceFaq
         id="faq"
-        eyebrow="06 · Pertanyaan Umum"
-        heading="Hal yang sering ditanyakan sebelum booking foto"
+        heading="Pertanyaan Umum"
         items={service.faq}
-        bgClass="bg-elegant-alt"
+        theme="neutral"
         compact
       />
 
@@ -468,6 +413,7 @@ export function FotoWisudaView({
         ctaTitle="Siap abadikan momen wisuda atau sidangmu?"
         ctaDesc="Hubungi kami lewat WhatsApp untuk mengecek slot jadwal di kampusmu, konsultasi pilihan paket, atau sekalian klaim promo bundling X-Banner."
         ctaButtonLabel="Cek Jadwal via WhatsApp"
+        theme="neutral"
         compact
       />
     </>
