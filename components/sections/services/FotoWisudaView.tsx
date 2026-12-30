@@ -89,7 +89,7 @@ export function FotoWisudaView({
             <motion.div
               key={`triptych-${safeBgIndex}`}
               initial={{ opacity: 0 }}
-              animate={{ opacity: 0.9 }}
+              animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 1.0, ease: "easeInOut" }}
               className="absolute inset-0 flex h-full w-full items-center justify-center gap-2 px-2 sm:gap-3 sm:px-3"
@@ -114,12 +114,12 @@ export function FotoWisudaView({
             </motion.div>
           </AnimatePresence>
 
-          {/* Soft bright white wash behind left text, keeping center/right photos crisp & vivid */}
+          {/* Soft white wash only behind left text so photos show at full 100% vibrancy */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(90deg, rgba(248, 247, 252, 0.90) 0%, rgba(248, 247, 252, 0.68) 44%, rgba(248, 247, 252, 0.18) 100%), linear-gradient(180deg, rgba(248, 247, 252, 0.45) 0%, rgba(248, 247, 252, 0.05) 30%, rgba(248, 247, 252, 0.05) 75%, rgba(248, 247, 252, 0.65) 100%)",
+                "linear-gradient(90deg, rgba(248, 247, 252, 0.88) 0%, rgba(248, 247, 252, 0.52) 40%, rgba(248, 247, 252, 0) 75%)",
             }}
           />
         </div>
