@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getServiceBySlug, PAGE_SERVICES, type ServiceItem } from "@/data/services";
 import { STUDIO } from "@/data/profile";
+import { getDynamicFotoWisudaGallery } from "@/lib/foto-wisuda-gallery";
 import { ServiceDetailView } from "@/components/sections/ServiceDetailView";
 import { Footer } from "@/components/layout/Footer";
 
@@ -111,6 +112,8 @@ export default async function ServiceDetailPage({
   const isDarkCustomLayout =
     service.layout === "banner-wisuda" || service.layout === "foto-wisuda";
   const serviceJsonLd = buildServiceJsonLd(service);
+  const fotoGallery =
+    service.layout === "foto-wisuda" ? getDynamicFotoWisudaGallery() : undefined;
 
   return (
     <div
@@ -127,7 +130,7 @@ export default async function ServiceDetailPage({
         />
       )}
       <main id="main-content" className="flex-1">
-        <ServiceDetailView service={service} />
+        <ServiceDetailView service={service} fotoGallery={fotoGallery} />
       </main>
       <Footer />
     </div>

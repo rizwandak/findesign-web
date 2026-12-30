@@ -45,11 +45,13 @@ export function ServiceBottomSection({
   ctaTitle = "Siap pesan atau mau konsultasi dulu?",
   ctaDesc = "Chat langsung lewat WhatsApp untuk cek antrean cetak, pilih template dari katalog, atau tanya ketersediaan stand ready stock di Malang.",
   ctaButtonLabel = "Chat WhatsApp Sekarang",
+  compact = false,
 }: {
   service: ServiceItem;
   ctaTitle?: string;
   ctaDesc?: string;
   ctaButtonLabel?: string;
+  compact?: boolean;
 }) {
   const { playSound } = usePortfolio();
   const others = PAGE_SERVICES.filter((item) => item.slug !== service.slug).slice(
@@ -58,14 +60,38 @@ export function ServiceBottomSection({
   );
 
   return (
-    <section className="bg-elegant-dark border-t border-white/10 py-14 text-white sm:py-20">
-      <Container className="space-y-14">
+    <section
+      className={
+        compact
+          ? "bg-elegant-dark border-t border-white/10 py-10 text-white sm:py-12"
+          : "bg-elegant-dark border-t border-white/10 py-14 text-white sm:py-20"
+      }
+    >
+      <Container className={compact ? "space-y-10" : "space-y-14"}>
         {/* Closing CTA */}
-        <div className="rounded-[24px] border border-white/12 bg-[#160A2B]/90 p-7 text-center sm:p-10">
-          <h2 className="heading-glow font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        <div
+          className={
+            compact
+              ? "rounded-[20px] border border-white/12 bg-[#160A2B]/90 p-6 text-center sm:p-8"
+              : "rounded-[24px] border border-white/12 bg-[#160A2B]/90 p-7 text-center sm:p-10"
+          }
+        >
+          <h2
+            className={
+              compact
+                ? "heading-glow font-display text-xl font-bold tracking-tight text-white sm:text-2xl"
+                : "heading-glow font-display text-2xl font-bold tracking-tight text-white sm:text-3xl"
+            }
+          >
             {ctaTitle}
           </h2>
-          <p className="mx-auto mt-3 max-w-[58ch] text-sm leading-relaxed text-white/80 sm:text-base">
+          <p
+            className={
+              compact
+                ? "mx-auto mt-2 max-w-[58ch] text-xs leading-relaxed text-white/80 sm:text-sm"
+                : "mx-auto mt-3 max-w-[58ch] text-sm leading-relaxed text-white/80 sm:text-base"
+            }
+          >
             {ctaDesc}
           </p>
 
