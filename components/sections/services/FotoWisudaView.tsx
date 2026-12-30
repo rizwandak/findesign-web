@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
   HardDrive,
@@ -27,7 +26,6 @@ import { ServiceBottomSection, ServiceTopBar } from "./ServiceChrome";
 import { ServiceFaq } from "./shared/ServiceFaq";
 import { PortfolioGallery } from "./foto-wisuda/PortfolioGallery";
 import { PhotoPackageCards } from "./foto-wisuda/PhotoPackageCards";
-import { cn } from "@/lib/utils";
 
 const USP_ICON_MAP: Record<
   PhotoUspIconKey,
@@ -47,29 +45,8 @@ export function FotoWisudaView({
   galleryItems?: PhotoGalleryItem[];
 }) {
   const { playSound, scrollToSection } = usePortfolio();
-  const prefersReducedMotion = useReducedMotion();
 
   const slides = galleryItems.length > 0 ? galleryItems : FOTO_GALLERY_ITEMS;
-  const [bgIndex, setBgIndex] = useState(0);
-
-  useEffect(() => {
-    if (prefersReducedMotion || slides.length <= 1) return;
-    const timer = window.setInterval(() => {
-      setBgIndex((prev) => (prev + 1) % slides.length);
-    }, 4500);
-    return () => window.clearInterval(timer);
-  }, [prefersReducedMotion, slides.length]);
-
-  const safeBgIndex = bgIndex % slides.length;
-  // Build a 3-photo triptych window from the current index (handles 1, 2, or 3+ photos cleanly)
-  const visibleBgSlides =
-    slides.length >= 3
-      ? [
-          slides[safeBgIndex],
-          slides[(safeBgIndex + 1) % slides.length],
-          slides[(safeBgIndex + 2) % slides.length],
-        ]
-      : slides;
 
   // Pick 3 photos dynamically for the hero focal stage
   const leftPhoto = slides[1] ?? slides[0];
@@ -78,64 +55,36 @@ export function FotoWisudaView({
 
   return (
     <>
-      {/* Main Hero — Bright White Base + Vivid Uncropped Multi-Photo Slideshow Background */}
-      <section className="relative flex min-h-[540px] flex-col justify-between overflow-hidden bg-[#F8F7FC] text-ink sm:min-h-[640px] lg:min-h-[700px]">
-        {/* Background Slideshow Layer (z-0): 1 photo on mobile, 2 on tablet, 3 on desktop — 100% uncropped */}
+      {/* Main Hero — Full 100% Opacity Looping Autoplay Video Background (no wash) */}
+      <section className="relative flex min-h-[540px] flex-col justify-between overflow-hidden bg-[#09090B] text-white sm:min-h-[640px] lg:min-h-[700px]">
+        {/* Background Video Layer (z-0, 100% opacity, muted autoplay loop) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#F8F7FC]"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         >
-          <AnimatePresence mode="sync">
-            <motion.div
-              key={`triptych-${safeBgIndex}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 1.0, ease: "easeInOut" }}
-              className="absolute inset-0 flex h-full w-full items-center justify-center gap-2 px-2 sm:gap-3 sm:px-3"
-            >
-              {visibleBgSlides.map((photo, idx) => (
-                <div
-                  key={`${photo.id}-${idx}`}
-                  className={cn(
-                    "relative h-full shrink-0",
-                    idx === 1 && "hidden sm:block",
-                    idx === 2 && "hidden lg:block"
-                  )}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={photo.src}
-                    alt=""
-                    className="h-full w-auto max-w-full object-contain"
-                  />
-                </div>
-              ))}
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Soft white wash only behind left text so photos show at full 100% vibrancy */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(90deg, rgba(248, 247, 252, 0.88) 0%, rgba(248, 247, 252, 0.52) 40%, rgba(248, 247, 252, 0) 75%)",
-            }}
+          <video
+            src="/layanan/foto-wisuda/videoo.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            className="h-full w-full object-cover opacity-100"
           />
         </div>
 
         {/* Foreground Content (z-10) */}
         <Container className="relative z-10 flex flex-1 flex-col justify-between pt-6 pb-16 sm:pt-8 sm:pb-24">
-          <ServiceTopBar tone="light" />
+          <ServiceTopBar tone="dark" />
 
           <div className="my-auto grid grid-cols-1 items-center gap-10 py-10 lg:grid-cols-[1.15fr_0.85fr] lg:py-12">
-            {/* Left: Clean Dark-Ink Copy & Primary CTAs */}
+            {/* Left: Clean White Copy & Primary CTAs */}
             <div>
-              <h1 className="font-display text-[clamp(2rem,4.4vw,3.15rem)] leading-[1.08] font-bold tracking-tight text-ink">
+              <h1 className="font-display text-[clamp(2rem,4.4vw,3.15rem)] leading-[1.08] font-bold tracking-tight text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.85)]">
                 {FOTO_HERO.title}
               </h1>
 
-              <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-ink/85 sm:text-base">
+              <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:text-base">
                 {FOTO_HERO.subtitle}
               </p>
 
@@ -145,7 +94,7 @@ export function FotoWisudaView({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => playSound("primary")}
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-ink px-6 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-plum active:scale-[0.97]"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-zinc-950 shadow-lg transition-colors hover:bg-zinc-200 active:scale-[0.97]"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>Booking via WhatsApp</span>
@@ -157,7 +106,7 @@ export function FotoWisudaView({
                     playSound("primary");
                     scrollToSection("paket");
                   }}
-                  className="inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full border border-ink/20 bg-white/85 px-5 text-sm font-semibold text-ink shadow-sm backdrop-blur-md transition-colors hover:bg-white active:scale-[0.97]"
+                  className="inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full border border-white/35 bg-black/50 px-5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white/70 hover:bg-black/70 active:scale-[0.97]"
                 >
                   <span>Lihat Paket ({FOTO_HERO.startingPrice})</span>
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -165,11 +114,11 @@ export function FotoWisudaView({
               </div>
             </div>
 
-            {/* Right: Compact 3-Card Photo Stage + Slideshow Dots */}
+            {/* Right: Compact 3-Card Photo Stage */}
             <div className="flex flex-col items-center">
               <div className="group relative mx-auto flex h-[230px] w-full max-w-[340px] items-end justify-center pb-3 sm:h-[270px] sm:max-w-[370px]">
                 {/* Left Tilted Frame */}
-                <div className="relative z-10 -mr-6 mb-1.5 w-[35%] -rotate-6 overflow-hidden rounded-[16px] border-2 border-white bg-white shadow-xl transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:-translate-x-1.5 group-hover:-rotate-[9deg]">
+                <div className="relative z-10 -mr-6 mb-1.5 w-[35%] -rotate-6 overflow-hidden rounded-[16px] border border-white/30 bg-zinc-900 shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:-translate-x-1.5 group-hover:-rotate-[9deg]">
                   <div className="relative aspect-[4/5] w-full">
                     <Image
                       src={leftPhoto.src}
@@ -183,7 +132,7 @@ export function FotoWisudaView({
                 </div>
 
                 {/* Center Focal Frame */}
-                <div className="relative z-20 w-[43%] overflow-hidden rounded-[18px] border-2 border-white bg-white shadow-[0_22px_50px_-14px_rgba(22,10,43,0.45)] transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:-translate-y-1">
+                <div className="relative z-20 w-[43%] overflow-hidden rounded-[18px] border-2 border-white/50 bg-zinc-900 shadow-[0_22px_50px_-14px_rgba(0,0,0,0.85)] transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:-translate-y-1">
                   <div className="relative aspect-[4/5] w-full">
                     <Image
                       src={centerPhoto.src}
@@ -197,7 +146,7 @@ export function FotoWisudaView({
                 </div>
 
                 {/* Right Tilted Frame */}
-                <div className="relative z-10 -ml-6 mb-1.5 w-[35%] rotate-6 overflow-hidden rounded-[16px] border-2 border-white bg-white shadow-xl transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:translate-x-1.5 group-hover:rotate-[9deg]">
+                <div className="relative z-10 -ml-6 mb-1.5 w-[35%] rotate-6 overflow-hidden rounded-[16px] border border-white/30 bg-zinc-900 shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:translate-x-1.5 group-hover:rotate-[9deg]">
                   <div className="relative aspect-[4/5] w-full">
                     <Image
                       src={rightPhoto.src}
@@ -210,30 +159,6 @@ export function FotoWisudaView({
                   </div>
                 </div>
               </div>
-
-              {/* Minimal Slideshow Dots */}
-              {slides.length > 1 && (
-                <div
-                  role="group"
-                  aria-label="Indikator slideshow latar belakang"
-                  className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-white/80 px-3 py-1.5 shadow-sm backdrop-blur-md"
-                >
-                  {slides.map((s, idx) => (
-                    <button
-                      key={`bg-dot-${s.id}`}
-                      type="button"
-                      aria-label={`Tampilkan latar foto ${idx + 1}`}
-                      onClick={() => setBgIndex(idx)}
-                      className={cn(
-                        "h-1.5 cursor-pointer rounded-full transition-all",
-                        idx === safeBgIndex
-                          ? "w-5 bg-ink"
-                          : "w-1.5 bg-ink/30 hover:bg-ink/60"
-                      )}
-                    />
-                  ))}
-                </div>
-              )}
             </div>
           </div>
         </Container>
@@ -281,7 +206,7 @@ export function FotoWisudaView({
       {/* Pilihan Paket Pemotretan (Compact 4 Cards) */}
       <PhotoPackageCards />
 
-      {/* Add-Ons & Ketentuan (Clean 3-Column Row, no Photobook / Bundling) */}
+      {/* Add-Ons & Ketentuan (Clean 3-Column Row) */}
       <section
         id="addons-promo"
         className="bg-elegant-alt scroll-mt-6 border-t border-white/10 py-10 text-white sm:py-12"
