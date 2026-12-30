@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
   HardDrive,
@@ -45,6 +45,7 @@ export function FotoWisudaView({
   galleryItems?: PhotoGalleryItem[];
 }) {
   const { playSound, scrollToSection } = usePortfolio();
+  const prefersReducedMotion = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -59,15 +60,10 @@ export function FotoWisudaView({
 
   const slides = galleryItems.length > 0 ? galleryItems : FOTO_GALLERY_ITEMS;
 
-  // Pick 3 photos dynamically for the hero focal stage
-  const leftPhoto = slides[1] ?? slides[0];
-  const centerPhoto = slides[2] ?? slides[0];
-  const rightPhoto = slides[0];
-
   return (
     <>
-      {/* Main Hero — Full 100% Opacity Looping Autoplay Video Background (no wash) */}
-      <section className="relative flex min-h-[540px] flex-col justify-between overflow-hidden bg-[#09090B] text-white sm:min-h-[640px] lg:min-h-[700px]">
+      {/* Main Hero — Full-Screen 100svh Looping Video + Centered Copy (no photo cards) */}
+      <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#09090B] text-white">
         {/* Background Video Layer (z-0, 100% opacity, muted autoplay loop) */}
         <div
           aria-hidden="true"
@@ -87,113 +83,102 @@ export function FotoWisudaView({
         </div>
 
         {/* Foreground Content (z-10) */}
-        <Container className="relative z-10 flex flex-1 flex-col justify-between pt-6 pb-16 sm:pt-8 sm:pb-24">
+        <Container className="relative z-10 flex flex-1 flex-col justify-between pt-6 pb-10 sm:pt-8 sm:pb-12">
           <ServiceTopBar tone="dark" />
 
-          <div className="my-auto grid grid-cols-1 items-center gap-10 py-10 lg:grid-cols-[1.15fr_0.85fr] lg:py-12">
-            {/* Left: Clean White Copy & Primary CTAs */}
-            <div>
-              <h1 className="font-display text-[clamp(2rem,4.4vw,3.15rem)] leading-[1.08] font-bold tracking-tight text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.85)]">
-                {FOTO_HERO.title}
-              </h1>
+          {/* Vertically & Horizontally Centered Hero Copy */}
+          <div className="my-auto flex flex-col items-center py-12 text-center">
+            <h1 className="max-w-2xl font-display text-[clamp(2.1rem,5vw,3.5rem)] leading-[1.08] font-bold tracking-tight text-white drop-shadow-[0_2px_20px_rgba(0,0,0,0.85)]">
+              {FOTO_HERO.title}
+            </h1>
 
-              <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:text-base">
-                {FOTO_HERO.subtitle}
-              </p>
+            <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)] sm:text-base">
+              {FOTO_HERO.subtitle}
+            </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <a
-                  href={buildQuickWhatsAppUrl("Foto Wisuda & Sidang", "id")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => playSound("primary")}
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-zinc-950 shadow-lg transition-colors hover:bg-zinc-200 active:scale-[0.97]"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>Booking via WhatsApp</span>
-                </a>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={buildQuickWhatsAppUrl("Foto Wisuda & Sidang", "id")}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => playSound("primary")}
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-zinc-950 shadow-lg transition-colors hover:bg-zinc-200 active:scale-[0.97]"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>Booking via WhatsApp</span>
+              </a>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    playSound("primary");
-                    scrollToSection("paket");
-                  }}
-                  className="inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full border border-white/35 bg-black/50 px-5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white/70 hover:bg-black/70 active:scale-[0.97]"
-                >
-                  <span>Lihat Paket ({FOTO_HERO.startingPrice})</span>
-                  <ArrowDown className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  playSound("primary");
+                  scrollToSection("paket");
+                }}
+                className="inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full border border-white/35 bg-black/50 px-5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white/70 hover:bg-black/70 active:scale-[0.97]"
+              >
+                <span>Lihat Paket ({FOTO_HERO.startingPrice})</span>
+                <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
+          </div>
 
-            {/* Right: Compact 3-Card Photo Stage */}
-            <div className="flex flex-col items-center">
-              <div className="group relative mx-auto flex h-[230px] w-full max-w-[340px] items-end justify-center pb-3 sm:h-[270px] sm:max-w-[370px]">
-                {/* Left Tilted Frame */}
-                <div className="relative z-10 -mr-6 mb-1.5 w-[35%] -rotate-6 overflow-hidden rounded-[16px] border border-white/30 bg-zinc-900 shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:-translate-x-1.5 group-hover:-rotate-[9deg]">
-                  <div className="relative aspect-[4/5] w-full">
-                    <Image
-                      src={leftPhoto.src}
-                      alt={leftPhoto.alt}
-                      fill
-                      priority
-                      sizes="(max-width: 768px) 35vw, 135px"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                </div>
-
-                {/* Center Focal Frame */}
-                <div className="relative z-20 w-[43%] overflow-hidden rounded-[18px] border-2 border-white/50 bg-zinc-900 shadow-[0_22px_50px_-14px_rgba(0,0,0,0.85)] transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:-translate-y-1">
-                  <div className="relative aspect-[4/5] w-full">
-                    <Image
-                      src={centerPhoto.src}
-                      alt={centerPhoto.alt}
-                      fill
-                      priority
-                      sizes="(max-width: 768px) 43vw, 165px"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                </div>
-
-                {/* Right Tilted Frame */}
-                <div className="relative z-10 -ml-6 mb-1.5 w-[35%] rotate-6 overflow-hidden rounded-[16px] border border-white/30 bg-zinc-900 shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:translate-x-1.5 group-hover:rotate-[9deg]">
-                  <div className="relative aspect-[4/5] w-full">
-                    <Image
-                      src={rightPhoto.src}
-                      alt={rightPhoto.alt}
-                      fill
-                      priority
-                      sizes="(max-width: 768px) 35vw, 135px"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
+          {/* Subtle Scroll Indicator at bottom of 100svh Hero */}
+          <div className="flex justify-center">
+            <button
+              type="button"
+              aria-label="Gulir ke keunggulan layanan"
+              onClick={() => {
+                playSound("primary");
+                scrollToSection("keunggulan");
+              }}
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-black/40 text-white/90 backdrop-blur-sm transition-colors hover:border-white/70 hover:text-white"
+            >
+              <motion.span
+                animate={prefersReducedMotion ? undefined : { y: [0, 4, 0] }}
+                transition={{
+                  duration: 1.8,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              </motion.span>
+            </button>
           </div>
         </Container>
       </section>
 
-      {/* Keunggulan Utama (Compact 4 USP Cards on Purple Theme) */}
+      {/* Keunggulan Utama — Hidden until scrolled into view */}
       <section
         id="keunggulan"
-        className="bg-elegant-dark scroll-mt-6 border-t border-white/10 py-10 text-white sm:py-12"
+        className="bg-elegant-dark scroll-mt-6 border-t border-white/10 py-12 text-white sm:py-16"
       >
-        <Container className="space-y-5">
-          <h2 className="heading-glow font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl">
+        <Container className="space-y-6">
+          <motion.h2
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.35 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="heading-glow font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl"
+          >
             Mengapa memilih sesi foto di FinDesign Studios?
-          </h2>
+          </motion.h2>
 
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-            {FOTO_USP_ITEMS.map((item) => {
+            {FOTO_USP_ITEMS.map((item, idx) => {
               const Icon = USP_ICON_MAP[item.icon];
               return (
-                <article
+                <motion.article
                   key={item.id}
-                  className="flex h-full flex-col rounded-[18px] border border-white/12 bg-[#160A2B]/90 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-select/70 sm:p-5"
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: prefersReducedMotion ? 0 : idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="flex h-full flex-col rounded-[18px] border border-white/12 bg-[#160A2B]/90 p-4 transition-colors duration-200 hover:border-select/70 sm:p-5"
                 >
                   <div className="flex items-center gap-3">
                     <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-lilac/30 bg-[#1B0D36] text-lilac">
@@ -206,7 +191,7 @@ export function FotoWisudaView({
                   <p className="mt-2.5 text-xs leading-relaxed text-white/80 sm:text-[13px]">
                     {item.description}
                   </p>
-                </article>
+                </motion.article>
               );
             })}
           </div>
@@ -225,14 +210,28 @@ export function FotoWisudaView({
         className="bg-elegant-alt scroll-mt-6 border-t border-white/10 py-10 text-white sm:py-12"
       >
         <Container className="space-y-5">
-          <h2 className="heading-glow font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl">
+          <motion.h2
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.35 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="heading-glow font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl"
+          >
             Add-Ons & Ketentuan Sesi
-          </h2>
+          </motion.h2>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {FOTO_ADDONS_AND_TERMS.map((item) => (
-              <div
+            {FOTO_ADDONS_AND_TERMS.map((item, idx) => (
+              <motion.div
                 key={item.id}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 26 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.25 }}
+                transition={{
+                  duration: 0.45,
+                  delay: prefersReducedMotion ? 0 : idx * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className="flex flex-col justify-between rounded-[18px] border border-white/12 bg-[#160A2B]/90 p-5 transition-colors hover:border-select/70"
               >
                 <div>
@@ -246,7 +245,7 @@ export function FotoWisudaView({
                 <p className="mt-4 border-t border-white/10 pt-3 font-display text-base font-bold tabular-nums text-lilac">
                   {item.priceText}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </Container>
