@@ -9,12 +9,18 @@ import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { Container } from "@/components/ui/Container";
 import { buildQuickWhatsAppUrl } from "@/lib/whatsapp";
 
-export function ServiceTopBar() {
+export function ServiceTopBar({ tone = "dark" }: { tone?: "dark" | "light" }) {
+  const isLight = tone === "light";
+
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <Link
         href="/"
-        className="inline-flex min-h-[44px] items-center gap-2 rounded-full pr-2 text-white hover:opacity-90"
+        className={
+          isLight
+            ? "inline-flex min-h-[44px] items-center gap-2 rounded-full pr-2 text-ink hover:opacity-85"
+            : "inline-flex min-h-[44px] items-center gap-2 rounded-full pr-2 text-white hover:opacity-90"
+        }
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -31,7 +37,11 @@ export function ServiceTopBar() {
 
       <Link
         href="/"
-        className="liquid-glass inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-medium text-white transition-colors hover:bg-white/20"
+        className={
+          isLight
+            ? "inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/15 bg-white/80 px-4 text-sm font-medium text-ink shadow-sm backdrop-blur-md transition-colors hover:bg-white"
+            : "liquid-glass inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-medium text-white transition-colors hover:bg-white/20"
+        }
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         <span className="hidden sm:inline">Kembali ke beranda</span>

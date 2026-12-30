@@ -78,18 +78,18 @@ export function FotoWisudaView({
 
   return (
     <>
-      {/* Main Hero — Taller Neutral Black Base + Uncropped Multi-Photo Slideshow Background */}
-      <section className="relative flex min-h-[540px] flex-col justify-between overflow-hidden bg-[#09090B] text-white sm:min-h-[640px] lg:min-h-[700px]">
+      {/* Main Hero — Bright White Base + Vivid Uncropped Multi-Photo Slideshow Background */}
+      <section className="relative flex min-h-[540px] flex-col justify-between overflow-hidden bg-[#F8F7FC] text-ink sm:min-h-[640px] lg:min-h-[700px]">
         {/* Background Slideshow Layer (z-0): 1 photo on mobile, 2 on tablet, 3 on desktop — 100% uncropped */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#09090B]"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#F8F7FC]"
         >
           <AnimatePresence mode="sync">
             <motion.div
               key={`triptych-${safeBgIndex}`}
               initial={{ opacity: 0 }}
-              animate={{ opacity: 0.88 }}
+              animate={{ opacity: 0.9 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 1.0, ease: "easeInOut" }}
               className="absolute inset-0 flex h-full w-full items-center justify-center gap-2 px-2 sm:gap-3 sm:px-3"
@@ -114,28 +114,28 @@ export function FotoWisudaView({
             </motion.div>
           </AnimatePresence>
 
-          {/* Lighter directional scrim so all uncropped photos stay vivid while text remains crisp */}
+          {/* Soft bright white wash behind left text, keeping center/right photos crisp & vivid */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(90deg, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0.28) 52%, rgba(9, 9, 11, 0.34) 100%), linear-gradient(180deg, rgba(9, 9, 11, 0.34) 0%, rgba(9, 9, 11, 0.10) 55%, rgba(20, 9, 43, 0.94) 100%)",
+                "linear-gradient(90deg, rgba(248, 247, 252, 0.90) 0%, rgba(248, 247, 252, 0.68) 44%, rgba(248, 247, 252, 0.18) 100%), linear-gradient(180deg, rgba(248, 247, 252, 0.45) 0%, rgba(248, 247, 252, 0.05) 30%, rgba(248, 247, 252, 0.05) 75%, rgba(248, 247, 252, 0.65) 100%)",
             }}
           />
         </div>
 
         {/* Foreground Content (z-10) */}
         <Container className="relative z-10 flex flex-1 flex-col justify-between pt-6 pb-16 sm:pt-8 sm:pb-24">
-          <ServiceTopBar />
+          <ServiceTopBar tone="light" />
 
           <div className="my-auto grid grid-cols-1 items-center gap-10 py-10 lg:grid-cols-[1.15fr_0.85fr] lg:py-12">
-            {/* Left: Clean Copy & Primary CTAs Only */}
+            {/* Left: Clean Dark-Ink Copy & Primary CTAs */}
             <div>
-              <h1 className="font-display text-[clamp(2rem,4.4vw,3.15rem)] leading-[1.08] font-bold tracking-tight text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)]">
+              <h1 className="font-display text-[clamp(2rem,4.4vw,3.15rem)] leading-[1.08] font-bold tracking-tight text-ink">
                 {FOTO_HERO.title}
               </h1>
 
-              <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-white/95 drop-shadow-[0_1px_10px_rgba(0,0,0,0.65)] sm:text-base">
+              <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-ink/85 sm:text-base">
                 {FOTO_HERO.subtitle}
               </p>
 
@@ -145,7 +145,7 @@ export function FotoWisudaView({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => playSound("primary")}
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-zinc-950 shadow-lg transition-colors hover:bg-zinc-200 active:scale-[0.97]"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-ink px-6 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-plum active:scale-[0.97]"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>Booking via WhatsApp</span>
@@ -157,7 +157,7 @@ export function FotoWisudaView({
                     playSound("primary");
                     scrollToSection("paket");
                   }}
-                  className="inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full border border-white/30 bg-black/50 px-5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white/60 hover:bg-black/70 active:scale-[0.97]"
+                  className="inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full border border-ink/20 bg-white/85 px-5 text-sm font-semibold text-ink shadow-sm backdrop-blur-md transition-colors hover:bg-white active:scale-[0.97]"
                 >
                   <span>Lihat Paket ({FOTO_HERO.startingPrice})</span>
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -169,7 +169,7 @@ export function FotoWisudaView({
             <div className="flex flex-col items-center">
               <div className="group relative mx-auto flex h-[230px] w-full max-w-[340px] items-end justify-center pb-3 sm:h-[270px] sm:max-w-[370px]">
                 {/* Left Tilted Frame */}
-                <div className="relative z-10 -mr-6 mb-1.5 w-[35%] -rotate-6 overflow-hidden rounded-[16px] border border-white/25 bg-zinc-900 shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:-translate-x-1.5 group-hover:-rotate-[9deg]">
+                <div className="relative z-10 -mr-6 mb-1.5 w-[35%] -rotate-6 overflow-hidden rounded-[16px] border-2 border-white bg-white shadow-xl transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:-translate-x-1.5 group-hover:-rotate-[9deg]">
                   <div className="relative aspect-[4/5] w-full">
                     <Image
                       src={leftPhoto.src}
@@ -183,7 +183,7 @@ export function FotoWisudaView({
                 </div>
 
                 {/* Center Focal Frame */}
-                <div className="relative z-20 w-[43%] overflow-hidden rounded-[18px] border border-white/45 bg-zinc-900 shadow-[0_20px_45px_-14px_rgba(0,0,0,0.9)] transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:-translate-y-1">
+                <div className="relative z-20 w-[43%] overflow-hidden rounded-[18px] border-2 border-white bg-white shadow-[0_22px_50px_-14px_rgba(22,10,43,0.45)] transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:-translate-y-1">
                   <div className="relative aspect-[4/5] w-full">
                     <Image
                       src={centerPhoto.src}
@@ -197,7 +197,7 @@ export function FotoWisudaView({
                 </div>
 
                 {/* Right Tilted Frame */}
-                <div className="relative z-10 -ml-6 mb-1.5 w-[35%] rotate-6 overflow-hidden rounded-[16px] border border-white/25 bg-zinc-900 shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:translate-x-1.5 group-hover:rotate-[9deg]">
+                <div className="relative z-10 -ml-6 mb-1.5 w-[35%] rotate-6 overflow-hidden rounded-[16px] border-2 border-white bg-white shadow-xl transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:translate-x-1.5 group-hover:rotate-[9deg]">
                   <div className="relative aspect-[4/5] w-full">
                     <Image
                       src={rightPhoto.src}
@@ -216,7 +216,7 @@ export function FotoWisudaView({
                 <div
                   role="group"
                   aria-label="Indikator slideshow latar belakang"
-                  className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-black/50 px-3 py-1.5 backdrop-blur-sm"
+                  className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-white/80 px-3 py-1.5 shadow-sm backdrop-blur-md"
                 >
                   {slides.map((s, idx) => (
                     <button
@@ -227,8 +227,8 @@ export function FotoWisudaView({
                       className={cn(
                         "h-1.5 cursor-pointer rounded-full transition-all",
                         idx === safeBgIndex
-                          ? "w-5 bg-white"
-                          : "w-1.5 bg-white/40 hover:bg-white/80"
+                          ? "w-5 bg-ink"
+                          : "w-1.5 bg-ink/30 hover:bg-ink/60"
                       )}
                     />
                   ))}

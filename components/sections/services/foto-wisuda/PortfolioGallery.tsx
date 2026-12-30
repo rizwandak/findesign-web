@@ -273,11 +273,6 @@ export function PortfolioGallery({
                       )}
                     />
 
-                    {/* Subtle Category Tag */}
-                    <span className="absolute top-3 left-3 rounded-full bg-black/65 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
-                      {item.categoryLabel}
-                    </span>
-
                     {/* Expand hint on active card */}
                     {isCenter && (
                       <span className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/65 text-white opacity-90 backdrop-blur-sm transition-transform group-hover:scale-110">
@@ -319,13 +314,10 @@ export function PortfolioGallery({
           </div>
         </div>
 
-        {/* Bottom Caption, Interactive Controls & Thumbnail Filmstrip */}
+        {/* Bottom Interactive Controls & Thumbnail Filmstrip (no caption text) */}
         <Container>
           <div className="flex flex-col items-center gap-3.5">
-            <div className="flex flex-wrap items-center justify-center gap-2.5 text-center">
-              <p className="max-w-[60ch] text-xs leading-relaxed text-white/90 sm:text-sm">
-                {activeItem.caption}
-              </p>
+            <div className="flex items-center justify-center gap-2.5">
               <span className="text-xs font-semibold tabular-nums text-lilac">
                 {String(safeIndex + 1).padStart(2, "0")} /{" "}
                 {String(total).padStart(2, "0")}
@@ -403,8 +395,8 @@ export function PortfolioGallery({
               className="relative flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-[20px] border border-white/15 bg-zinc-950 shadow-2xl"
             >
               <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-zinc-900 px-4 py-2.5">
-                <span className="text-xs font-medium text-zinc-200">
-                  {activeItem.categoryLabel}
+                <span className="text-xs font-semibold tabular-nums text-zinc-400">
+                  {safeIndex + 1} / {total}
                 </span>
                 <button
                   type="button"
@@ -444,13 +436,6 @@ export function PortfolioGallery({
                     </button>
                   </>
                 )}
-              </div>
-
-              <div className="flex items-center justify-between gap-3 px-4 py-3 text-xs text-zinc-300">
-                <p>{activeItem.caption}</p>
-                <span className="shrink-0 font-semibold tabular-nums text-zinc-500">
-                  {safeIndex + 1}/{total}
-                </span>
               </div>
             </motion.div>
           </motion.div>
