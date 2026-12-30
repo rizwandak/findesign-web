@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
+  ArrowDown,
   ArrowUpRight,
   Check,
   ChevronLeft,
@@ -31,6 +33,7 @@ type ScreenFilter = "all" | FilkomScreenGroup;
 
 export function FilkomMerchandiseView({ study }: { study: CaseStudyItem }) {
   const { locale, playSound, scrollToSection } = usePortfolio();
+  const prefersReducedMotion = useReducedMotion();
   const story = FILKOM_MERCH_STORY;
 
   const [activeFilter, setActiveFilter] = useState<ScreenFilter>("all");
@@ -107,47 +110,42 @@ export function FilkomMerchandiseView({ study }: { study: CaseStudyItem }) {
 
   return (
     <>
-      {/* 1. Hero */}
-      <section className="bg-hero-gradient relative overflow-hidden text-white">
+      {/* 1. Hero — Full-Screen 100svh Centered Copy */}
+      <section className="bg-hero-gradient relative flex min-h-[100svh] flex-col justify-between overflow-hidden text-white">
         <div
           aria-hidden="true"
-          className="hero-pattern pointer-events-none absolute inset-0 z-0 opacity-60"
+          className="hero-pattern pointer-events-none absolute inset-0 z-0 opacity-45"
         />
-        <Container className="relative z-10 pt-7 pb-14 sm:pt-9 sm:pb-20">
+        <Container className="relative z-10 flex flex-1 flex-col justify-between pt-6 pb-10 sm:pt-8 sm:pb-12">
           <CaseStudyTopBar />
 
-          <div className="mt-10 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="liquid-glass rounded-full px-3.5 py-1.5 text-xs font-medium text-white">
-                {story.heroCategory[locale]}
-              </span>
-              <span className="text-sm font-medium text-lilac">
-                {study.year} · {study.client}
-              </span>
-            </div>
+          <div className="my-auto flex flex-col items-center py-12 text-center">
+            <p className="text-xs font-medium text-lilac sm:text-sm">
+              {study.year} · {study.client}
+            </p>
 
-            <h1 className="heading-glow mt-4 font-display text-[clamp(2.2rem,5.5vw,3.75rem)] leading-[1.08] font-bold tracking-tight text-white">
+            <h1 className="heading-glow mt-3 max-w-3xl font-display text-[clamp(2.1rem,5vw,3.5rem)] leading-[1.08] font-bold tracking-tight text-white">
               {study.title[locale]}
             </h1>
 
-            <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-white/90 sm:text-lg">
+            <p className="mt-4 max-w-[58ch] text-sm leading-relaxed text-white/90 sm:text-base">
               {story.heroHook[locale]}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               {study.liveUrl && (
                 <a
                   href={study.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-ink transition-colors hover:bg-mist active:scale-[0.97]"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-zinc-950 shadow-lg transition-colors hover:bg-zinc-200 active:scale-[0.97]"
                 >
                   <span>
                     {locale === "id"
                       ? "Kunjungi filkommerch.com"
                       : "Visit filkommerch.com"}
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-violet" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               )}
               <a
@@ -155,7 +153,7 @@ export function FilkomMerchandiseView({ study }: { study: CaseStudyItem }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => playSound("primary")}
-                className="liquid-glass inline-flex min-h-[46px] items-center gap-2 rounded-full px-6 text-sm font-medium text-white transition-colors hover:bg-white/20"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-white/30 bg-black/35 px-5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white/60 hover:bg-black/55 active:scale-[0.97]"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>
@@ -165,40 +163,51 @@ export function FilkomMerchandiseView({ study }: { study: CaseStudyItem }) {
                 </span>
               </a>
             </div>
+          </div>
 
-            {/* Chapter Jump Links */}
-            <nav
+          <div className="flex justify-center">
+            <button
+              type="button"
               aria-label={
-                locale === "id" ? "Navigasi bab studi kasus" : "Case study chapters"
+                locale === "id"
+                  ? "Gulir ke ringkasan studi kasus"
+                  : "Scroll to case study overview"
               }
-              className="mt-8 flex flex-wrap gap-2"
+              onClick={() => {
+                playSound("primary");
+                scrollToSection("ringkasan");
+              }}
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-black/30 text-white/90 backdrop-blur-sm transition-colors hover:border-white/70 hover:text-white"
             >
-              {story.chapters.map((chapter) => (
-                <button
-                  key={chapter.id}
-                  type="button"
-                  onClick={() => {
-                    playSound("primary");
-                    scrollToSection(chapter.id);
-                  }}
-                  className="liquid-glass inline-flex min-h-[44px] cursor-pointer items-center rounded-full px-4 text-xs font-medium text-white/95 transition-colors hover:bg-white/20 sm:text-sm"
-                >
-                  {chapter.label[locale]}
-                </button>
-              ))}
-            </nav>
+              <motion.span
+                animate={prefersReducedMotion ? undefined : { y: [0, 4, 0] }}
+                transition={{
+                  duration: 1.8,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              </motion.span>
+            </button>
           </div>
         </Container>
       </section>
 
-      {/* 2. Cover & Record Metrics */}
+      {/* 2. Cover & Record Metrics — Scroll Revealed */}
       <section
         id="ringkasan"
-        className="bg-elegant-dark scroll-mt-6 py-14 text-white sm:py-20"
+        className="bg-elegant-dark scroll-mt-6 border-t border-white/10 py-12 text-white sm:py-16"
       >
-        <Container className="space-y-10">
+        <Container className="space-y-8">
           {/* Figma-style Browser Frame Cover */}
-          <div className="overflow-hidden rounded-[22px] border border-white/15 bg-[#160A2B]">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden rounded-[22px] border border-white/15 bg-[#160A2B]"
+          >
             <div className="flex items-center justify-between gap-4 border-b border-white/10 bg-[#1B0D36] px-4 py-3 sm:px-5">
               <div className="flex items-center gap-2.5 text-sm font-medium text-white/85">
                 <Monitor className="h-4 w-4 text-lilac" aria-hidden="true" />
@@ -216,25 +225,33 @@ export function FilkomMerchandiseView({ study }: { study: CaseStudyItem }) {
               priority
               className="rounded-none bg-[#1B0D36]"
             />
-          </div>
+          </motion.div>
 
           {/* 4 Record Metrics */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {story.metrics.map((metric) => (
-              <div
+            {story.metrics.map((metric, idx) => (
+              <motion.div
                 key={metric.id}
-                className="flex flex-col rounded-[20px] border border-white/12 bg-[#160A2B]/90 p-5 sm:p-6"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 26 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{
+                  duration: 0.48,
+                  delay: prefersReducedMotion ? 0 : idx * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="flex flex-col rounded-[18px] border border-white/12 bg-[#160A2B]/90 p-5"
               >
-                <p className="font-display text-3xl font-bold tracking-tight text-white sm:text-[2.1rem]">
+                <p className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
                   {metric.value[locale]}
                 </p>
-                <p className="mt-2 text-sm font-semibold text-lilac">
+                <p className="mt-1.5 text-sm font-semibold text-lilac">
                   {metric.label[locale]}
                 </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-white/75 sm:text-sm">
+                <p className="mt-1 text-xs leading-relaxed text-white/75">
                   {metric.detail[locale]}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
 

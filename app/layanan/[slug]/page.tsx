@@ -109,17 +109,12 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
-  const isDarkCustomLayout =
-    service.layout === "banner-wisuda" || service.layout === "foto-wisuda";
-  const wrapperClass = isDarkCustomLayout
-    ? "relative flex min-h-screen flex-col overflow-x-clip bg-[#14092B] text-white"
-    : "relative flex min-h-screen flex-col overflow-x-clip bg-white";
   const serviceJsonLd = buildServiceJsonLd(service);
   const fotoGallery =
     service.layout === "foto-wisuda" ? getDynamicFotoWisudaGallery() : undefined;
 
   return (
-    <div className={wrapperClass}>
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#14092B] text-white">
       {serviceJsonLd && (
         <script
           type="application/ld+json"

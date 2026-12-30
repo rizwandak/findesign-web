@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
   MessageCircle,
@@ -25,7 +26,10 @@ import { ServiceFaq } from "./shared/ServiceFaq";
 import { CatalogFlipbook } from "./banner-wisuda/CatalogFlipbook";
 import { PricelistTabs } from "./banner-wisuda/PricelistTabs";
 
-const USP_ICON_MAP: Record<UspIconKey, React.ComponentType<{ className?: string }>> = {
+const USP_ICON_MAP: Record<
+  UspIconKey,
+  React.ComponentType<{ className?: string }>
+> = {
   truck: Truck,
   zap: Zap,
   palette: Palette,
@@ -34,45 +38,37 @@ const USP_ICON_MAP: Record<UspIconKey, React.ComponentType<{ className?: string 
 
 export function BannerWisudaView({ service }: { service: ServiceItem }) {
   const { playSound, scrollToSection } = usePortfolio();
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <>
-      {/* Hero Section (matching FilkomMerchandiseView) */}
-      <section className="bg-hero-gradient relative overflow-hidden text-white">
+      {/* Hero Section — Full-Screen 100svh Centered Copy */}
+      <section className="bg-hero-gradient relative flex min-h-[100svh] flex-col justify-between overflow-hidden text-white">
         <div
           aria-hidden="true"
-          className="hero-pattern pointer-events-none absolute inset-0 z-0 opacity-60"
+          className="hero-pattern pointer-events-none absolute inset-0 z-0 opacity-45"
         />
-        <Container className="relative z-10 pt-7 pb-14 sm:pt-9 sm:pb-20">
-          <ServiceTopBar />
+        <Container className="relative z-10 flex flex-1 flex-col justify-between pt-6 pb-10 sm:pt-8 sm:pb-12">
+          <ServiceTopBar tone="dark" />
 
-          <div className="mt-10 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="liquid-glass rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide text-white">
-                {BANNER_HERO.badge}
-              </span>
-            </div>
-
-            <h1 className="heading-glow mt-4 font-display text-[clamp(2.2rem,5.5vw,3.75rem)] leading-[1.08] font-bold tracking-tight text-white">
+          <div className="my-auto flex flex-col items-center py-12 text-center">
+            <h1 className="heading-glow max-w-2xl font-display text-[clamp(2.1rem,5vw,3.5rem)] leading-[1.08] font-bold tracking-tight text-white">
               {BANNER_HERO.title}
             </h1>
 
-            <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-white/90 sm:text-lg">
+            <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-white/90 sm:text-base">
               {BANNER_HERO.subtitle}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
                 href={buildQuickWhatsAppUrl("Banner Sidang & Wisuda", "id")}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => playSound("primary")}
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-7 text-sm font-semibold text-ink shadow-lg transition-colors hover:bg-mist active:scale-[0.97]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-zinc-950 shadow-lg transition-colors hover:bg-zinc-200 active:scale-[0.97]"
               >
-                <MessageCircle
-                  className="h-4 w-4 text-violet"
-                  aria-hidden="true"
-                />
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Konsultasi via WhatsApp</span>
               </a>
 
@@ -82,98 +78,112 @@ export function BannerWisudaView({ service }: { service: ServiceItem }) {
                   playSound("primary");
                   scrollToSection("pricelist");
                 }}
-                className="liquid-glass inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full px-6 text-sm font-medium text-white transition-colors hover:bg-white/20 active:scale-[0.97]"
+                className="inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full border border-white/30 bg-black/35 px-5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white/60 hover:bg-black/55 active:scale-[0.97]"
               >
                 <span>Lihat Pricelist ({BANNER_HERO.startingPrice})</span>
                 <ArrowDown className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
+          </div>
 
-            {/* Chapter Jump Links */}
-            <nav
-              aria-label="Navigasi bagian layanan Banner Sidang & Wisuda"
-              className="mt-8 flex flex-wrap gap-2"
+          <div className="flex justify-center">
+            <button
+              type="button"
+              aria-label="Gulir ke keunggulan layanan"
+              onClick={() => {
+                playSound("primary");
+                scrollToSection("keunggulan");
+              }}
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-black/30 text-white/90 backdrop-blur-sm transition-colors hover:border-white/70 hover:text-white"
             >
-              {BANNER_HERO.chapters.map((chapter) => (
-                <button
-                  key={chapter.id}
-                  type="button"
-                  onClick={() => {
-                    playSound("primary");
-                    scrollToSection(chapter.id);
-                  }}
-                  className="liquid-glass inline-flex min-h-[44px] cursor-pointer items-center rounded-full px-4 text-xs font-medium text-white/95 transition-colors hover:bg-white/20 sm:text-sm"
-                >
-                  {chapter.label}
-                </button>
-              ))}
-            </nav>
+              <motion.span
+                animate={prefersReducedMotion ? undefined : { y: [0, 4, 0] }}
+                transition={{
+                  duration: 1.8,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              </motion.span>
+            </button>
           </div>
         </Container>
       </section>
 
-      {/* 01 · Keunggulan Utama (4 USP Cards) */}
+      {/* Keunggulan Utama — Scroll Revealed */}
       <section
         id="keunggulan"
-        className="bg-elegant-dark scroll-mt-6 py-14 text-white sm:py-20"
+        className="bg-elegant-dark scroll-mt-6 border-t border-white/10 py-12 text-white sm:py-16"
       >
-        <Container className="space-y-8">
-          <div className="max-w-3xl space-y-3">
-            <p className="text-sm font-medium text-lilac">
-              01 · Keunggulan Utama
-            </p>
-            <h2 className="heading-glow font-display text-2xl leading-tight font-bold tracking-tight text-white sm:text-3xl">
-              Cukup kirim foto dari rumah, banner siap pajang di kampus
-            </h2>
-          </div>
+        <Container className="space-y-6">
+          <motion.h2
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.35 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="heading-glow font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl"
+          >
+            Cukup kirim foto dari rumah, banner siap pajang di kampus
+          </motion.h2>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {BANNER_USP_ITEMS.map((item) => {
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            {BANNER_USP_ITEMS.map((item, idx) => {
               const Icon = USP_ICON_MAP[item.icon];
               return (
-                <article
+                <motion.article
                   key={item.id}
-                  className="flex h-full flex-col rounded-[20px] border border-white/12 bg-[#160A2B]/90 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-select/70 sm:p-6"
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: prefersReducedMotion ? 0 : idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="flex h-full flex-col rounded-[18px] border border-white/12 bg-[#160A2B]/90 p-4 transition-colors duration-200 hover:border-select/70 sm:p-5"
                 >
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-lilac/30 bg-[#1B0D36] text-lilac">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-4 font-display text-lg font-bold text-white">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/80">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-lilac/30 bg-[#1B0D36] text-lilac">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <h3 className="font-display text-[15px] leading-snug font-bold text-white">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className="mt-2.5 text-xs leading-relaxed text-white/80 sm:text-[13px]">
                     {item.description}
                   </p>
-                </article>
+                </motion.article>
               );
             })}
           </div>
         </Container>
       </section>
 
-      {/* 02 · Katalog Desain & Pricelist Interaktif (Heyzine Flipbook) */}
+      {/* Katalog Desain & Pricelist Interaktif (Heyzine Flipbook) */}
       <CatalogFlipbook />
 
-      {/* 03 · Interactive Pricelist Tabs (4 Tabs) */}
+      {/* Interactive Pricelist Tabs (4 Tabs) */}
       <PricelistTabs />
 
-      {/* 04 · Alur Pemesanan (Shared 4-Step Responsive Stepper) */}
+      {/* Alur Pemesanan */}
       <ServiceStepper
         id="cara-pesan"
-        eyebrow="04 · Alur Pemesanan"
         heading="Empat langkah mudah dari konsultasi sampai banner diantar"
         intro="Semua tahap berjalan transparan lewat WhatsApp—termasuk preview dan revisi desain sebelum kami naik cetak."
         steps={ORDER_STEPS}
         bgClass="bg-elegant-alt"
+        compact
       />
 
-      {/* 05 · FAQ */}
+      {/* FAQ */}
       <ServiceFaq
         id="faq"
-        eyebrow="05 · Pertanyaan Umum"
-        heading="Hal yang sering ditanyakan sebelum pesan"
+        heading="Pertanyaan Umum"
         items={service.faq}
         bgClass="bg-elegant-dark"
+        compact
       />
 
       {/* Closing CTA & Other Services */}
@@ -182,6 +192,7 @@ export function BannerWisudaView({ service }: { service: ServiceItem }) {
         ctaTitle="Siap bikin banner sidang atau wisudamu makin berkesan?"
         ctaDesc="Konsultasikan konsep, pilih template dari katalog, atau pesan paket terima beres dengan pengantaran gratis se-Malang Kota."
         ctaButtonLabel="Pesan Banner via WhatsApp"
+        compact
       />
     </>
   );
