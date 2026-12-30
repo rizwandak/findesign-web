@@ -1,21 +1,16 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import {
-  ArrowRight,
-  Camera,
   Check,
   Info,
   Layers,
   MessageCircle,
   Printer,
-  Sparkles,
   Tag,
 } from "lucide-react";
 import {
   ADDON_ITEMS,
-  BUNDLING_PHOTO_PROMO,
   DESAIN_SAJA_NOTES,
   DESAIN_SAJA_ROWS,
   PRICELIST_TABS,
@@ -666,89 +661,7 @@ export function PricelistTabs() {
           {/* TAB 4: ADD-ONS & UPGRADE OPSIONAL */}
           {activeTab === "addons" && (
             <div className="space-y-6">
-              {/* Highlight Card — Promo Bundling Foto Sidang / Grup */}
-              <div className="rounded-[24px] border border-select/65 bg-[#1B0D36] p-6 sm:p-8">
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-lilac/40 bg-violet/35 px-3 py-1 text-xs font-semibold text-lilac">
-                        <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{BUNDLING_PHOTO_PROMO.badge}</span>
-                      </span>
-                    </div>
-
-                    <h4 className="heading-glow font-display text-2xl font-bold text-white sm:text-3xl">
-                      {BUNDLING_PHOTO_PROMO.title}
-                    </h4>
-
-                    <p className="max-w-[60ch] text-sm leading-relaxed text-white/85 sm:text-base">
-                      {BUNDLING_PHOTO_PROMO.description}
-                    </p>
-
-                    <ul className="space-y-2 text-sm text-white/90">
-                      {BUNDLING_PHOTO_PROMO.highlights.map((point, idx) => (
-                        <li key={idx} className="flex gap-2.5">
-                          <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet text-white">
-                            <Check className="h-3 w-3" aria-hidden="true" />
-                          </span>
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="flex flex-col justify-between rounded-[20px] border border-white/12 bg-[#160A2B] p-6">
-                    <div>
-                      <div className="flex items-center gap-2 text-xs font-medium text-lilac">
-                        <Camera className="h-4 w-4" aria-hidden="true" />
-                        <span>Harga Tambahan Bundling</span>
-                      </div>
-                      <div className="mt-3 flex flex-wrap items-baseline gap-3">
-                        <span className="font-display text-3xl font-bold tabular-nums text-white sm:text-4xl">
-                          {BUNDLING_PHOTO_PROMO.promoPrice}
-                        </span>
-                        <span className="text-base font-medium tabular-nums text-white/55 line-through">
-                          {BUNDLING_PHOTO_PROMO.normalPrice}
-                        </span>
-                      </div>
-                      <p className="mt-1.5 text-xs font-medium text-select">
-                        Hemat Rp40.000 dari harga normal Rp199.000
-                      </p>
-                    </div>
-
-                    <div className="mt-6 space-y-2.5">
-                      <a
-                        href={buildPackageWhatsAppUrl({
-                          kategori: "Add-ons & Promo Bundling",
-                          paket: BUNDLING_PHOTO_PROMO.title,
-                          opsi: "Sesi foto 1 jam + semua file via Google Drive",
-                          harga: BUNDLING_PHOTO_PROMO.promoPrice,
-                        })}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => playSound("primary")}
-                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-ink transition-colors hover:bg-mist active:scale-[0.97]"
-                      >
-                        <MessageCircle
-                          className="h-4 w-4 text-violet"
-                          aria-hidden="true"
-                        />
-                        <span>Pesan Paket Ini</span>
-                      </a>
-                      <Link
-                        href="/layanan/foto-wisuda"
-                        onClick={() => playSound("primary")}
-                        className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full border border-white/15 bg-[#1B0D36] px-5 text-xs font-medium text-white/90 transition-colors hover:border-select/80 hover:text-lilac"
-                      >
-                        <span>Lihat detail layanan Foto Wisuda</span>
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Other Optional Upgrades */}
+              {/* Optional Upgrades */}
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {ADDON_ITEMS.map((addon) => (
                   <div

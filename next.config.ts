@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/layanan/banner-foto-sidang-trial",
-        destination: "/layanan/banner-sidang-wisuda#addons",
+        destination: "/layanan/banner-sidang-wisuda",
         permanent: true,
       },
     ];

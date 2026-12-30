@@ -3,8 +3,6 @@
  * (/layanan/foto-wisuda) — 100% Bahasa Indonesia.
  */
 
-import type { OrderStepItem } from "./banner-wisuda";
-
 export type PhotoUspIconKey = "drive" | "strobist" | "map" | "pose";
 
 export interface PhotoUspItem {
@@ -252,12 +250,6 @@ export const PHOTO_PACKAGES: PhotoPackageItem[] = [
 
 export const FOTO_ADDONS_AND_TERMS: PhotoAddonItem[] = [
   {
-    id: "photobook-a5",
-    title: "Cetak Photobook A5 Eksklusif",
-    priceText: "+Rp95.000",
-    description: "Cetak album fisik ukuran A5 rapi siap simpan untuk kenang-kenangan.",
-  },
-  {
     id: "overtime",
     title: "Perpanjangan Waktu (Overtime)",
     priceText: "+Rp50.000 / 30 Menit",
@@ -274,44 +266,5 @@ export const FOTO_ADDONS_AND_TERMS: PhotoAddonItem[] = [
     title: "Ketentuan Booking Slot",
     priceText: "DP min. Rp50.000",
     description: "Jadwal resmi dikunci setelah konfirmasi transfer DP minimal Rp50.000.",
-  },
-];
-
-export const FOTO_BANNER_PROMO = {
-  badge: "Promo Bundling • Hemat hingga Rp40.000",
-  title: "Promo Bundling Hemat: Foto + X-Banner Sidang/Wisuda",
-  description:
-    "Pesan paket foto pre-order apa saja dan dapatkan diskon Rp20.000 untuk cetak X-Banner di FinDesign Studios—atau ambil paket bundling Banner Terima Beres + Sesi Foto 1 Jam hanya +Rp159.000 (hemat Rp40.000 dari harga normal Rp199.000)!",
-  highlights: [
-    "Diskon langsung Rp20.000 untuk X-Banner Sidang/Wisuda (Paket Terima Beres / Cetak + Stand)",
-    "Atau bundling Banner Terima Beres + Sesi Foto 1 Jam cukup tambah +Rp159.000",
-    "Praktis satu vendor: banner diantar gratis ke kampus, sesi foto langsung jalan",
-  ],
-};
-
-export const FOTO_BOOKING_STEPS: OrderStepItem[] = [
-  {
-    number: "01",
-    title: "Pilih Paket & Cek Jadwal",
-    description:
-      "Hubungi admin via WhatsApp dengan menginfokan paket pilihan, tanggal, kampus, dan jam sesi yang diinginkan.",
-  },
-  {
-    number: "02",
-    title: "Transfer DP Minimal Rp50.000",
-    description:
-      "Jadwal resmi langsung dikunci setelah konfirmasi pembayaran DP minimal Rp50.000.",
-  },
-  {
-    number: "03",
-    title: "Sesi Foto di Kampus",
-    description:
-      "Tim kami tiba di titik temu kampus 15 menit lebih awal lengkap dengan gear mirrorless & lighting.",
-  },
-  {
-    number: "04",
-    title: "Pelunasan & Link Google Drive",
-    description:
-      "Pelunasan dilakukan setelah sesi selesai; tautan Google Drive berisi seluruh foto dikirimkan H+1 hingga H+2.",
   },
 ];

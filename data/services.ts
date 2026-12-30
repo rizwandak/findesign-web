@@ -80,7 +80,6 @@ export const SERVICES: ServiceItem[] = [
       "stand",
       "malang",
       "free ongkir",
-      "bundling foto",
       "defense",
       "spanduk",
     ],
@@ -186,7 +185,6 @@ export const SERVICES: ServiceItem[] = [
       "dokumentasi",
       "strobist",
       "godox",
-      "photobook",
       "on the spot",
       "ub",
       "um",
@@ -280,16 +278,6 @@ export const SERVICES: ServiceItem[] = [
         answer: {
           id: "Tidak perlu booking jauh-jauh hari. Cukup klik tombol 'Tanya Lokasi Tim' lewat WhatsApp saat Hari-H wisuda untuk mengetahui kampus tempat tim kami sedang bertugas.",
           en: "Message us on WhatsApp on graduation day via 'Tanya Lokasi Tim' to check where our team is currently stationed.",
-        },
-      },
-      {
-        question: {
-          id: "Apakah bisa sekalian promo bundling dengan X-Banner Sidang/Wisuda?",
-          en: "Can I bundle this with a Defense/Graduation X-Banner?",
-        },
-        answer: {
-          id: "Bisa! Pesan paket foto pre-order apa saja dan dapatkan diskon Rp20.000 untuk X-Banner Sidang/Wisuda, atau ambil paket bundling Banner Terima Beres + Sesi Foto 1 Jam hanya dengan menambah +Rp159.000 (hemat Rp40.000).",
-          en: "Yes! Pre-order any photo package for Rp20,000 off X-Banner printing, or bundle Banner + 1-hour photo session for +Rp159,000.",
         },
       },
     ],

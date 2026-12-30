@@ -96,68 +96,94 @@ export function PortfolioGallery({
   return (
     <section
       id="galeri"
-      className="bg-elegant-alt scroll-mt-6 border-t border-white/10 py-10 text-white sm:py-12"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="bg-elegant-alt relative scroll-mt-6 overflow-hidden border-t border-white/10 py-12 text-white sm:py-16"
     >
-      <Container className="space-y-6">
-        {/* Clean Header + Filter Pills */}
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-xl space-y-1">
-            <h2 className="heading-glow font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl">
-              Hasil Karya & Moodboard Pemotretan
-            </h2>
-            <p className="text-sm leading-relaxed text-white/80">
-              Geser, pilih foto di samping, atau klik foto utama untuk melihat
-              ukuran penuh.
-            </p>
-          </div>
-
-          <div
-            role="tablist"
-            aria-label="Filter kategori galeri foto wisuda"
-            className="flex flex-wrap gap-1.5"
+      {/* Dynamic Ambient Backdrop synced to active photo */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        <AnimatePresence mode="sync">
+          <motion.div
+            key={`ambient-${activeItem.src}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.22 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.9 }}
+            className="absolute inset-0 scale-110 blur-3xl"
           >
-            {visibleCategories.map((cat) => {
-              const isActive = activeFilter === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => {
-                    setActiveFilter(cat.id);
-                    setActiveIndex(0);
-                    playSound("service");
-                  }}
-                  className={cn(
-                    "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors",
-                    isActive
-                      ? "border-white bg-white text-ink"
-                      : "border-white/15 bg-[#1B0D36] text-white/85 hover:border-select/80 hover:text-white"
-                  )}
-                >
-                  <span>{cat.label}</span>
-                  <span
+            <Image
+              src={activeItem.src}
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </motion.div>
+        </AnimatePresence>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#1D0E40]/85 via-[#160A30]/75 to-[#160A30]/95" />
+      </div>
+
+      <div className="relative z-10 space-y-7">
+        {/* Header + Filter Pills */}
+        <Container>
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-xl space-y-1">
+              <h2 className="heading-glow font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl">
+                Hasil Karya & Moodboard Pemotretan
+              </h2>
+              <p className="text-sm leading-relaxed text-white/80">
+                Geser, klik foto di samping untuk berpindah, atau ketuk foto
+                utama untuk melihat ukuran penuh.
+              </p>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Filter kategori galeri foto wisuda"
+              className="flex flex-wrap gap-1.5"
+            >
+              {visibleCategories.map((cat) => {
+                const isActive = activeFilter === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => {
+                      setActiveFilter(cat.id);
+                      setActiveIndex(0);
+                      playSound("service");
+                    }}
                     className={cn(
-                      "text-[11px] font-semibold tabular-nums",
-                      isActive ? "text-violet" : "text-lilac"
+                      "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors",
+                      isActive
+                        ? "border-white bg-white text-ink"
+                        : "border-white/15 bg-[#1B0D36]/90 text-white/85 hover:border-select/80 hover:text-white"
                     )}
                   >
-                    {countFor(cat.id)}
-                  </span>
-                </button>
-              );
-            })}
+                    <span>{cat.label}</span>
+                    <span
+                      className={cn(
+                        "text-[11px] font-semibold tabular-nums",
+                        isActive ? "text-violet" : "text-lilac"
+                      )}
+                    >
+                      {countFor(cat.id)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        </Container>
 
-        {/* Interactive Coverflow Stage on Purple Theme */}
-        <div
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          className="relative overflow-hidden rounded-[20px] border border-white/12 bg-[#140826]/85 px-4 pt-5 pb-4 sm:px-6 sm:pt-6 sm:pb-5"
-        >
-          <div className="relative mx-auto flex h-[300px] w-full items-center justify-center sm:h-[340px]">
+        {/* Full-Bleed Edge-to-Edge Interactive Coverflow Stage */}
+        <div className="relative w-full overflow-hidden">
+          <div className="relative mx-auto flex h-[380px] w-full items-center justify-center sm:h-[450px] lg:h-[480px]">
             {filteredItems.map((item, idx) => {
               const offset =
                 total >= 3
@@ -173,15 +199,15 @@ export function PortfolioGallery({
                   ? 0
                   : offset > 0
                     ? absOffset === 1
-                      ? 175
-                      : 305
+                      ? 250
+                      : 465
                     : absOffset === 1
-                      ? -175
-                      : -305;
+                      ? -250
+                      : -465;
 
-              const scale = isCenter ? 1 : absOffset === 1 ? 0.84 : 0.7;
-              const rotate = offset * 6;
-              const opacity = isCenter ? 1 : absOffset === 1 ? 0.65 : 0.25;
+              const scale = isCenter ? 1 : absOffset === 1 ? 0.85 : 0.72;
+              const rotate = offset * 5;
+              const opacity = isCenter ? 1 : absOffset === 1 ? 0.72 : 0.35;
               const zIndex = 30 - absOffset * 10;
 
               return (
@@ -195,14 +221,19 @@ export function PortfolioGallery({
                     opacity,
                     zIndex,
                   }}
+                  whileHover={
+                    isCenter
+                      ? { scale: 1.02 }
+                      : { scale: scale + 0.04, opacity: Math.min(1, opacity + 0.2) }
+                  }
                   transition={
                     prefersReducedMotion
                       ? { duration: 0.15 }
-                      : { type: "spring", stiffness: 260, damping: 28 }
+                      : { type: "spring", stiffness: 240, damping: 26 }
                   }
                   drag={isCenter && total > 1 ? "x" : false}
                   dragConstraints={{ left: 0, right: 0 }}
-                  dragElastic={0.22}
+                  dragElastic={0.24}
                   onDragEnd={(_, info) => {
                     if (info.offset.x < -50) {
                       step(1);
@@ -223,10 +254,10 @@ export function PortfolioGallery({
                   }}
                   style={{ zIndex }}
                   className={cn(
-                    "group absolute w-[205px] cursor-pointer select-none overflow-hidden rounded-[18px] border bg-[#1B0D36] shadow-2xl sm:w-[235px]",
+                    "group absolute w-[260px] cursor-grab select-none overflow-hidden rounded-[22px] border bg-[#1B0D36] shadow-2xl active:cursor-grabbing sm:w-[310px] lg:w-[335px]",
                     isCenter
-                      ? "border-lilac/65 shadow-[0_20px_50px_-14px_rgba(139,92,246,0.55)]"
-                      : "border-white/15"
+                      ? "border-lilac/75 shadow-[0_28px_65px_-16px_rgba(139,92,246,0.65)]"
+                      : "cursor-pointer border-white/15"
                   )}
                 >
                   <div className="relative aspect-[4/5] w-full overflow-hidden">
@@ -235,7 +266,7 @@ export function PortfolioGallery({
                       alt={item.alt}
                       fill
                       draggable={false}
-                      sizes="(max-width: 640px) 205px, 235px"
+                      sizes="(max-width: 640px) 260px, 335px"
                       className={cn(
                         "object-cover object-top transition-transform duration-300",
                         isCenter && "group-hover:scale-[1.03]"
@@ -243,14 +274,14 @@ export function PortfolioGallery({
                     />
 
                     {/* Subtle Category Tag */}
-                    <span className="absolute top-2.5 left-2.5 rounded-full bg-black/70 px-2.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm">
+                    <span className="absolute top-3 left-3 rounded-full bg-black/65 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
                       {item.categoryLabel}
                     </span>
 
-                    {/* Expand icon on active card */}
+                    {/* Expand hint on active card */}
                     {isCenter && (
-                      <span className="absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-white opacity-85 transition-transform group-hover:scale-110">
-                        <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/65 text-white opacity-90 backdrop-blur-sm transition-transform group-hover:scale-110">
+                        <Maximize2 className="h-4 w-4" aria-hidden="true" />
                       </span>
                     )}
                   </div>
@@ -258,7 +289,7 @@ export function PortfolioGallery({
               );
             })}
 
-            {/* Left / Right Arrows */}
+            {/* Edge Prev / Next Controls */}
             {total > 1 && (
               <>
                 <button
@@ -268,7 +299,7 @@ export function PortfolioGallery({
                     step(-1);
                     playSound("primary");
                   }}
-                  className="absolute left-0 z-40 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#160A2B]/90 text-white transition-colors hover:border-select/80 hover:text-lilac active:scale-95 sm:left-2"
+                  className="absolute left-3 z-40 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-[#160A2B]/90 text-white shadow-xl backdrop-blur-sm transition-colors hover:border-select/80 hover:text-lilac active:scale-95 sm:left-6"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -279,21 +310,23 @@ export function PortfolioGallery({
                     step(1);
                     playSound("primary");
                   }}
-                  className="absolute right-0 z-40 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#160A2B]/90 text-white transition-colors hover:border-select/80 hover:text-lilac active:scale-95 sm:right-2"
+                  className="absolute right-3 z-40 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-[#160A2B]/90 text-white shadow-xl backdrop-blur-sm transition-colors hover:border-select/80 hover:text-lilac active:scale-95 sm:right-6"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>
               </>
             )}
           </div>
+        </div>
 
-          {/* Caption + Counter + Play/Pause + Thumbnail Strip */}
-          <div className="mt-4 flex flex-col items-center gap-3 border-t border-white/10 pt-4">
-            <div className="flex flex-wrap items-center justify-center gap-2 text-center">
-              <p className="max-w-[60ch] text-xs leading-relaxed text-white/85 sm:text-sm">
+        {/* Bottom Caption, Interactive Controls & Thumbnail Filmstrip */}
+        <Container>
+          <div className="flex flex-col items-center gap-3.5">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 text-center">
+              <p className="max-w-[60ch] text-xs leading-relaxed text-white/90 sm:text-sm">
                 {activeItem.caption}
               </p>
-              <span className="text-[11px] font-semibold tabular-nums text-lilac">
+              <span className="text-xs font-semibold tabular-nums text-lilac">
                 {String(safeIndex + 1).padStart(2, "0")} /{" "}
                 {String(total).padStart(2, "0")}
               </span>
@@ -302,19 +335,19 @@ export function PortfolioGallery({
                   type="button"
                   onClick={() => setIsPaused((p) => !p)}
                   aria-label={isPaused ? "Lanjutkan slideshow" : "Jeda slideshow"}
-                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#1B0D36] text-white/80 transition-colors hover:border-select/80 hover:text-white"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#1B0D36]/90 text-white/85 transition-colors hover:border-select/80 hover:text-white"
                 >
                   {isPaused ? (
-                    <Play className="h-3 w-3" aria-hidden="true" />
+                    <Play className="h-3.5 w-3.5" aria-hidden="true" />
                   ) : (
-                    <Pause className="h-3 w-3" aria-hidden="true" />
+                    <Pause className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
                 </button>
               )}
             </div>
 
             {total > 1 && (
-              <div className="flex max-w-full items-center gap-2 overflow-x-auto px-1 py-0.5">
+              <div className="flex max-w-full items-center gap-2.5 overflow-x-auto px-1 py-1">
                 {filteredItems.map((item, idx) => {
                   const isSelected = idx === safeIndex;
                   return (
@@ -328,17 +361,17 @@ export function PortfolioGallery({
                         playSound("primary");
                       }}
                       className={cn(
-                        "relative h-12 w-10 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 transition-all",
+                        "relative h-14 w-11 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 transition-all",
                         isSelected
-                          ? "scale-105 border-white"
-                          : "border-white/15 opacity-50 hover:opacity-90"
+                          ? "scale-105 border-lilac shadow-[0_0_18px_rgba(196,181,253,0.55)]"
+                          : "border-white/15 opacity-55 hover:opacity-95"
                       )}
                     >
                       <Image
                         src={item.src}
                         alt={item.alt}
                         fill
-                        sizes="40px"
+                        sizes="44px"
                         className="object-cover object-top"
                       />
                     </button>
@@ -347,8 +380,8 @@ export function PortfolioGallery({
               </div>
             )}
           </div>
-        </div>
-      </Container>
+        </Container>
+      </div>
 
       {/* Full-Size Lightbox Preview */}
       <AnimatePresence>

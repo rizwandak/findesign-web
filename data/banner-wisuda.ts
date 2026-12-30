@@ -175,10 +175,10 @@ export const PRICELIST_TABS: PricelistTabMeta[] = [
   },
   {
     id: "addons",
-    shortLabel: "Add-ons & Promo",
+    shortLabel: "Add-ons & Upgrade",
     label: "Add-ons & Upgrade Opsional",
     description:
-      "Sesuaikan ketebalan bahan, jenis rangka, jadwal pengerjaan kilat, atau sekalian bundling sesi foto sidang & grup.",
+      "Sesuaikan ketebalan bahan, jenis rangka, tambahan anggota grup, atau jadwal pengerjaan kilat sesuai kebutuhanmu.",
   },
 ];
 
@@ -383,20 +383,6 @@ export const ADDON_ITEMS: AddonItem[] = [
     prices: [{ label: "Biaya prioritas", priceText: "+Rp15.000" }],
   },
 ];
-
-export const BUNDLING_PHOTO_PROMO = {
-  badge: "Promo Bundling • Hemat Rp40.000",
-  title: "Promo Bundling Foto Sidang / Grup",
-  normalPrice: "Rp199.000",
-  promoPrice: "+Rp159.000",
-  description:
-    "Tambah +Rp159.000 untuk sesi foto bersama 1 jam di lokasi + semua file via Google Drive (Hemat Rp40.000 dari harga normal Rp199.000!).",
-  highlights: [
-    "Sesi foto bersama 1 jam langsung di lokasi sidang / kampus",
-    "Semua file foto dikirim rapi lewat Google Drive",
-    "Berlaku sebagai tambahan paket Banner Sidang & Wisuda",
-  ],
-};
 
 export const ORDER_STEPS: OrderStepItem[] = [
   {
