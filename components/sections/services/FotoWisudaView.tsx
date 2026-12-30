@@ -61,7 +61,15 @@ export function FotoWisudaView({
   }, [prefersReducedMotion, slides.length]);
 
   const safeBgIndex = bgIndex % slides.length;
-  const activeSlide = slides[safeBgIndex];
+  // Build a 3-photo triptych window from the current index (handles 1, 2, or 3+ photos cleanly)
+  const visibleBgSlides =
+    slides.length >= 3
+      ? [
+          slides[safeBgIndex],
+          slides[(safeBgIndex + 1) % slides.length],
+          slides[(safeBgIndex + 2) % slides.length],
+        ]
+      : slides;
 
   // Pick 3 photos dynamically for the hero focal stage
   const leftPhoto = slides[1] ?? slides[0];
@@ -70,39 +78,48 @@ export function FotoWisudaView({
 
   return (
     <>
-      {/* Main Hero — Taller Neutral Black Base + Vivid Photo Slideshow Background */}
+      {/* Main Hero — Taller Neutral Black Base + Uncropped Multi-Photo Slideshow Background */}
       <section className="relative flex min-h-[540px] flex-col justify-between overflow-hidden bg-[#09090B] text-white sm:min-h-[640px] lg:min-h-[700px]">
-        {/* Background Slideshow Layer (z-0) */}
+        {/* Background Slideshow Layer (z-0): 1 photo on mobile, 2 on tablet, 3 on desktop — 100% uncropped */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#09090B]"
         >
           <AnimatePresence mode="sync">
             <motion.div
-              key={activeSlide.src}
-              initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 1.04 }}
-              animate={{ opacity: 0.9, scale: 1 }}
+              key={`triptych-${safeBgIndex}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.88 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 1.1, ease: "easeInOut" }}
-              className="absolute inset-0"
+              transition={{ duration: 1.0, ease: "easeInOut" }}
+              className="absolute inset-0 flex h-full w-full items-center justify-center gap-2 px-2 sm:gap-3 sm:px-3"
             >
-              <Image
-                src={activeSlide.src}
-                alt=""
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover object-[center_20%]"
-              />
+              {visibleBgSlides.map((photo, idx) => (
+                <div
+                  key={`${photo.id}-${idx}`}
+                  className={cn(
+                    "relative h-full shrink-0",
+                    idx === 1 && "hidden sm:block",
+                    idx === 2 && "hidden lg:block"
+                  )}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={photo.src}
+                    alt=""
+                    className="h-full w-auto max-w-full object-contain"
+                  />
+                </div>
+              ))}
             </motion.div>
           </AnimatePresence>
 
-          {/* Lighter directional scrim so photos clearly shine through while keeping text legible */}
+          {/* Lighter directional scrim so all uncropped photos stay vivid while text remains crisp */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(90deg, rgba(9, 9, 11, 0.68) 0%, rgba(9, 9, 11, 0.22) 55%, rgba(9, 9, 11, 0.30) 100%), linear-gradient(180deg, rgba(9, 9, 11, 0.34) 0%, rgba(9, 9, 11, 0.08) 52%, rgba(20, 9, 43, 0.94) 100%)",
+                "linear-gradient(90deg, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0.28) 52%, rgba(9, 9, 11, 0.34) 100%), linear-gradient(180deg, rgba(9, 9, 11, 0.34) 0%, rgba(9, 9, 11, 0.10) 55%, rgba(20, 9, 43, 0.94) 100%)",
             }}
           />
         </div>
