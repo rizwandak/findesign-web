@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
+  ArrowRight,
   Camera,
   Check,
   Info,
@@ -714,24 +716,34 @@ export function PricelistTabs() {
                       </p>
                     </div>
 
-                    <a
-                      href={buildPackageWhatsAppUrl({
-                        kategori: "Add-ons & Promo Bundling",
-                        paket: BUNDLING_PHOTO_PROMO.title,
-                        opsi: "Sesi foto 1 jam + semua file via Google Drive",
-                        harga: BUNDLING_PHOTO_PROMO.promoPrice,
-                      })}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => playSound("primary")}
-                      className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-ink transition-colors hover:bg-mist active:scale-[0.97]"
-                    >
-                      <MessageCircle
-                        className="h-4 w-4 text-violet"
-                        aria-hidden="true"
-                      />
-                      <span>Pesan Paket Ini</span>
-                    </a>
+                    <div className="mt-6 space-y-2.5">
+                      <a
+                        href={buildPackageWhatsAppUrl({
+                          kategori: "Add-ons & Promo Bundling",
+                          paket: BUNDLING_PHOTO_PROMO.title,
+                          opsi: "Sesi foto 1 jam + semua file via Google Drive",
+                          harga: BUNDLING_PHOTO_PROMO.promoPrice,
+                        })}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => playSound("primary")}
+                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-ink transition-colors hover:bg-mist active:scale-[0.97]"
+                      >
+                        <MessageCircle
+                          className="h-4 w-4 text-violet"
+                          aria-hidden="true"
+                        />
+                        <span>Pesan Paket Ini</span>
+                      </a>
+                      <Link
+                        href="/layanan/foto-wisuda"
+                        onClick={() => playSound("primary")}
+                        className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full border border-white/15 bg-[#1B0D36] px-5 text-xs font-medium text-white/90 transition-colors hover:border-select/80 hover:text-lilac"
+                      >
+                        <span>Lihat detail layanan Foto Wisuda</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>

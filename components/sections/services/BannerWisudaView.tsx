@@ -3,7 +3,6 @@
 import React from "react";
 import {
   ArrowDown,
-  ChevronDown,
   MessageCircle,
   Palette,
   ShieldCheck,
@@ -21,6 +20,8 @@ import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { Container } from "@/components/ui/Container";
 import { buildQuickWhatsAppUrl } from "@/lib/whatsapp";
 import { ServiceBottomSection, ServiceTopBar } from "./ServiceChrome";
+import { ServiceStepper } from "./shared/ServiceStepper";
+import { ServiceFaq } from "./shared/ServiceFaq";
 import { CatalogFlipbook } from "./banner-wisuda/CatalogFlipbook";
 import { PricelistTabs } from "./banner-wisuda/PricelistTabs";
 
@@ -156,97 +157,24 @@ export function BannerWisudaView({ service }: { service: ServiceItem }) {
       {/* 03 · Interactive Pricelist Tabs (4 Tabs) */}
       <PricelistTabs />
 
-      {/* 04 · Alur Pemesanan (4-Step Responsive Stepper) */}
-      <section
+      {/* 04 · Alur Pemesanan (Shared 4-Step Responsive Stepper) */}
+      <ServiceStepper
         id="cara-pesan"
-        className="bg-elegant-alt scroll-mt-6 border-t border-white/10 py-14 text-white sm:py-20"
-      >
-        <Container className="space-y-10">
-          <div className="max-w-3xl space-y-3">
-            <p className="text-sm font-medium text-lilac">
-              04 · Alur Pemesanan
-            </p>
-            <h2 className="heading-glow font-display text-2xl leading-tight font-bold tracking-tight text-white sm:text-3xl">
-              Empat langkah mudah dari konsultasi sampai banner diantar
-            </h2>
-            <p className="max-w-[65ch] text-base leading-relaxed text-white/85">
-              Semua tahap berjalan transparan lewat WhatsApp—termasuk preview
-              dan revisi desain sebelum kami naik cetak.
-            </p>
-          </div>
-
-          <div className="relative">
-            {/* Desktop Horizontal Connector Line */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-9 right-12 left-12 hidden h-px bg-gradient-to-r from-lilac/35 via-select/50 to-lilac/35 lg:block"
-            />
-
-            <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {ORDER_STEPS.map((step) => (
-                <li
-                  key={step.number}
-                  className="relative flex flex-col rounded-[20px] border border-white/12 bg-[#160A2B]/90 p-5 transition-colors hover:border-select/70 sm:p-6"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="relative z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-select/60 bg-[#1B0D36] font-display text-sm font-bold text-select">
-                      {step.number}
-                    </span>
-                    <span className="text-xs font-medium text-lilac">
-                      Langkah {Number(step.number)}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 font-display text-lg font-bold text-white">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/80">
-                    {step.description}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </Container>
-      </section>
+        eyebrow="04 · Alur Pemesanan"
+        heading="Empat langkah mudah dari konsultasi sampai banner diantar"
+        intro="Semua tahap berjalan transparan lewat WhatsApp—termasuk preview dan revisi desain sebelum kami naik cetak."
+        steps={ORDER_STEPS}
+        bgClass="bg-elegant-alt"
+      />
 
       {/* 05 · FAQ */}
-      {service.faq.length > 0 && (
-        <section
-          id="faq"
-          className="bg-elegant-dark scroll-mt-6 border-t border-white/10 py-14 text-white sm:py-20"
-        >
-          <Container className="space-y-8">
-            <div className="max-w-3xl space-y-3">
-              <p className="text-sm font-medium text-lilac">
-                05 · Pertanyaan Umum
-              </p>
-              <h2 className="heading-glow font-display text-2xl leading-tight font-bold tracking-tight text-white sm:text-3xl">
-                Hal yang sering ditanyakan sebelum pesan
-              </h2>
-            </div>
-
-            <div className="max-w-3xl space-y-3">
-              {service.faq.map((faq, idx) => (
-                <details
-                  key={idx}
-                  className="group rounded-[18px] border border-white/12 bg-[#160A2B]/90 px-5 py-4 transition-colors open:border-select/70"
-                >
-                  <summary className="flex min-h-[36px] cursor-pointer list-none items-center justify-between gap-3 font-medium text-white">
-                    <span>{faq.question.id}</span>
-                    <ChevronDown
-                      className="h-4 w-4 shrink-0 text-lilac transition-transform group-open:rotate-180"
-                      aria-hidden="true"
-                    />
-                  </summary>
-                  <p className="mt-3 text-sm leading-relaxed text-white/80 sm:text-base">
-                    {faq.answer.id}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </Container>
-        </section>
-      )}
+      <ServiceFaq
+        id="faq"
+        eyebrow="05 · Pertanyaan Umum"
+        heading="Hal yang sering ditanyakan sebelum pesan"
+        items={service.faq}
+        bgClass="bg-elegant-dark"
+      />
 
       {/* Closing CTA & Other Services */}
       <ServiceBottomSection

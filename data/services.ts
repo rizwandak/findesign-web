@@ -12,7 +12,7 @@ export interface ServiceImage {
   sample?: boolean;
 }
 
-export type ServiceLayout = "standard" | "banner-wisuda";
+export type ServiceLayout = "standard" | "banner-wisuda" | "foto-wisuda";
 
 export interface ServiceItem {
   slug: string;
@@ -152,98 +152,144 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "foto-wisuda",
+    layout: "foto-wisuda",
     chipLabel: { id: "Foto Wisuda", en: "Graduation Photo" },
     showInChips: true,
     hasPage: true,
     name: {
-      id: "Foto Wisuda / Grup Sidang",
-      en: "Graduation / Group Defense Photo",
+      id: "Foto Wisuda & Sidang",
+      en: "Graduation & Defense Photo",
     },
     shortDesc: {
-      id: "Sesi foto santai 60 menit untuk wisuda atau grup sidang: 25 foto pilihan plus desain IG Story.",
-      en: "Relaxed 60-minute photo session for graduation or defense groups: 25 edited photos plus IG Story design.",
+      id: "Sesi foto wisuda & sidang sekelas studio langsung di kampusmu. Kamera mirrorless + lighting strobist Godox, All Files Google Drive, dan free transport Malang Kota.",
+      en: "Studio-grade graduation & defense photo session on campus in Malang. Mirrorless + Godox strobist lighting, All Files via Google Drive, and free Malang City transport.",
     },
     price: {
-      id: "Mulai dari Rp199.000",
-      en: "Starting from Rp199,000",
+      id: "Mulai dari Rp85.000",
+      en: "Starting from Rp85,000",
     },
     priceNote: {
-      id: "60 menit • 25 foto • desain IG Story",
-      en: "60 minutes • 25 photos • IG Story design",
+      id: "Kilat On-The-Spot mulai Rp85.000 • Paket Sesi 1 Jam mulai Rp199.000",
+      en: "On-The-Spot from Rp85,000 • 1-Hour Session from Rp199,000",
     },
     synonyms: [
       "foto",
       "wisuda",
+      "sidang",
       "graduation",
       "grup",
       "group",
+      "keluarga",
+      "family",
       "potret",
       "photo",
       "dokumentasi",
+      "strobist",
+      "godox",
+      "photobook",
+      "on the spot",
       "ub",
+      "um",
+      "uin",
+      "polinema",
+      "unisma",
+      "umm",
       "filkom",
     ],
     deliverables: {
       id: [
-        "Sesi pemotretan 60 menit di lokasi pilihan area Malang",
-        "25 foto pilihan sudah diedit rapi",
-        "Bonus desain IG Story siap posting",
-        "Semua file dikirim lewat tautan cloud",
+        "All Files beresolusi tinggi via Google Drive tanpa batas kuota",
+        "20 hingga 50 foto pilihan Color Grading Lightroom (sesuai paket)",
+        "Kamera mirrorless + opsi lighting strobist eksternal Godox",
+        "Free transport untuk seluruh area kampus Malang Kota",
       ],
       en: [
-        "60-minute photo session at a Malang location of your choice",
-        "25 curated and neatly edited photos",
-        "Bonus ready-to-post IG Story design",
-        "All files delivered via cloud link",
+        "All high-resolution files via Google Drive with no file cap",
+        "20 to 50 Lightroom color-graded photos depending on package",
+        "Mirrorless camera + optional Godox external strobist lighting",
+        "Free transport across Malang City campuses",
       ],
     },
     revisions: {
-      id: "1× penyesuaian warna foto / desain story",
-      en: "1× photo color / story design adjustment",
+      id: "1× penyesuaian warna / tone color grading",
+      en: "1× color grading tone adjustment",
     },
     turnaround: {
-      id: "2–4 hari kerja setelah sesi",
-      en: "2–4 business days after session",
+      id: "Prioritas H+1 hingga H+2 via Google Drive",
+      en: "Priority H+1 to H+2 via Google Drive",
     },
     images: [
       {
-        src: "/layanan/foto-wisuda/01.png",
+        src: "/layanan/foto-wisuda/contoh_foto/01-outdoor-bokeh.png",
         alt: {
-          id: "Contoh sementara paket foto wisuda",
-          en: "Temporary sample for graduation photo package",
+          id: "Moodboard foto wisuda outdoor bokeh di area kampus",
+          en: "Outdoor bokeh graduation photo moodboard on campus",
         },
-        sample: true,
+      },
+      {
+        src: "/layanan/foto-wisuda/contoh_foto/02-strobist-rimlight.png",
+        alt: {
+          id: "Moodboard foto wisuda Pro Strobist rim light",
+          en: "Pro Strobist rim light graduation photo moodboard",
+        },
+      },
+      {
+        src: "/layanan/foto-wisuda/contoh_foto/04-family-session.png",
+        alt: {
+          id: "Moodboard sesi foto wisuda bersama keluarga",
+          en: "Family graduation photo session moodboard",
+        },
       },
     ],
     faq: [
       {
         question: {
-          id: "Lokasi fotonya di mana saja?",
-          en: "Where can the session take place?",
+          id: "Kampus mana saja yang dapat Free Transport Malang Kota?",
+          en: "Which campuses get free Malang City transport?",
         },
         answer: {
-          id: "Area Universitas Brawijaya dan sekitarnya di Kota Malang. Jika di luar area itu, kita diskusikan lewat WhatsApp.",
-          en: "Around Universitas Brawijaya and Malang City. For locations outside that area, we can discuss via WhatsApp.",
+          id: "Gratis biaya transportasi berlaku untuk seluruh kampus di area Malang Kota, termasuk UB, UM, UIN, Polinema, UNISMA, dan UMM Kampus 2. Untuk luar Malang Kota (UMM Kampus 3, Batu, Kepanjen) biaya transport menyesuaikan jarak lokasi.",
+          en: "Free transport covers all Malang City campuses including UB, UM, UIN, Polinema, UNISMA, and UMM Campus 2.",
         },
       },
       {
         question: {
-          id: "Bisa bareng teman atau keluarga?",
-          en: "Can friends or family join?",
+          id: "Apa bedanya Paket Solo/Couple Natural Light dengan Paket Pro Strobist?",
+          en: "What is the difference between Natural Light and Pro Strobist?",
         },
         answer: {
-          id: "Bisa banget, paket ini memang pas untuk foto wisuda maupun grup sidang.",
-          en: "Yes, this package is designed for both individual graduation and defense groups.",
+          id: "Natural Light mengandalkan cahaya matahari alami dan lensa bokeh, cocok untuk sesi pagi/sore santai (20 foto grading). Pro Strobist menggunakan 1 set lampu Godox eksternal agar wajah tetap cerah, tajam, dan anti-backlight meski siang terik—plus 30 foto grading dan prioritas kirim H+1.",
+          en: "Natural Light uses ambient sunlight and bokeh lenses, while Pro Strobist adds external Godox lighting for studio-grade sharpness in harsh sun or backlight, plus 30 graded photos and H+1 priority delivery.",
         },
       },
       {
         question: {
-          id: "Kapan file foto dikirim?",
-          en: "When will I receive the photos?",
+          id: "Kapan semua file foto dikirimkan setelah sesi selesai?",
+          en: "When will I receive the photo files?",
         },
         answer: {
-          id: "Estimasi 2–4 hari kerja setelah sesi selesai, dikirim lewat tautan yang mudah diunduh.",
-          en: "Around 2–4 business days after the session, delivered through an easy download link.",
+          id: "Untuk Paket Pro Strobist dan Circle/Keluarga, link Google Drive berisi All Files + foto color grading dikirim prioritas H+1. Untuk Paket Solo/Couple maksimal H+1 hingga H+2. Khusus Paket Kilat On-The-Spot, semua file langsung ditransfer ke HP di tempat menggunakan Card Reader OTG.",
+          en: "Priority H+1 for Pro Strobist and Circle/Family, H+1 to H+2 for Solo/Couple, and instant OTG transfer on the spot for the Express package.",
+        },
+      },
+      {
+        question: {
+          id: "Bagaimana cara memesan Paket Kilat On-The-Spot di Hari-H Wisuda?",
+          en: "How do I book the On-The-Spot Express package?",
+        },
+        answer: {
+          id: "Tidak perlu booking jauh-jauh hari. Cukup klik tombol 'Tanya Lokasi Tim' lewat WhatsApp saat Hari-H wisuda untuk mengetahui kampus tempat tim kami sedang bertugas.",
+          en: "Message us on WhatsApp on graduation day via 'Tanya Lokasi Tim' to check where our team is currently stationed.",
+        },
+      },
+      {
+        question: {
+          id: "Apakah bisa sekalian promo bundling dengan X-Banner Sidang/Wisuda?",
+          en: "Can I bundle this with a Defense/Graduation X-Banner?",
+        },
+        answer: {
+          id: "Bisa! Pesan paket foto pre-order apa saja dan dapatkan diskon Rp20.000 untuk X-Banner Sidang/Wisuda, atau ambil paket bundling Banner Terima Beres + Sesi Foto 1 Jam hanya dengan menambah +Rp159.000 (hemat Rp40.000).",
+          en: "Yes! Pre-order any photo package for Rp20,000 off X-Banner printing, or bundle Banner + 1-hour photo session for +Rp159,000.",
         },
       },
     ],

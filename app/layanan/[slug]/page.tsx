@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getServiceBySlug, PAGE_SERVICES } from "@/data/services";
+import { getServiceBySlug, PAGE_SERVICES, type ServiceItem } from "@/data/services";
 import { STUDIO } from "@/data/profile";
 import { ServiceDetailView } from "@/components/sections/ServiceDetailView";
 import { Footer } from "@/components/layout/Footer";
@@ -32,6 +32,70 @@ export async function generateMetadata({
   };
 }
 
+function buildServiceJsonLd(service: ServiceItem) {
+  const baseProvider = {
+    "@type": "LocalBusiness",
+    name: STUDIO.name,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Malang",
+      addressRegion: "Jawa Timur",
+      addressCountry: "ID",
+    },
+  };
+
+  if (service.layout === "banner-wisuda") {
+    return {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Layanan Banner Sidang & Wisuda",
+      description: service.shortDesc.id,
+      provider: baseProvider,
+      areaServed: [
+        "Lowokwaru, Kota Malang",
+        "Klojen, Kota Malang",
+        "Blimbing, Kota Malang",
+        "Sukun, Kota Malang",
+        "Kedungkandang, Kota Malang",
+      ],
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: "IDR",
+        lowPrice: 25000,
+        highPrice: 180000,
+        offerCount: 4,
+      },
+    };
+  }
+
+  if (service.layout === "foto-wisuda") {
+    return {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Layanan Foto Wisuda & Sidang",
+      description: service.shortDesc.id,
+      provider: baseProvider,
+      areaServed: [
+        "Universitas Brawijaya, Kota Malang",
+        "Universitas Negeri Malang, Kota Malang",
+        "UIN Maulana Malik Ibrahim, Kota Malang",
+        "Politeknik Negeri Malang, Kota Malang",
+        "Universitas Islam Malang, Kota Malang",
+        "UMM Kampus 2, Kota Malang",
+      ],
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: "IDR",
+        lowPrice: 85000,
+        highPrice: 349000,
+        offerCount: 4,
+      },
+    };
+  }
+
+  return null;
+}
+
 export default async function ServiceDetailPage({
   params,
 }: {
@@ -44,52 +108,22 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
-  const isBannerLayout = service.layout === "banner-wisuda";
-  const bannerJsonLd = isBannerLayout
-    ? {
-        "@context": "https://schema.org",
-        "@type": "Service",
-        name: "Layanan Banner Sidang & Wisuda",
-        description: service.shortDesc.id,
-        provider: {
-          "@type": "LocalBusiness",
-          name: STUDIO.name,
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Malang",
-            addressRegion: "Jawa Timur",
-            addressCountry: "ID",
-          },
-        },
-        areaServed: [
-          "Lowokwaru, Kota Malang",
-          "Klojen, Kota Malang",
-          "Blimbing, Kota Malang",
-          "Sukun, Kota Malang",
-          "Kedungkandang, Kota Malang",
-        ],
-        offers: {
-          "@type": "AggregateOffer",
-          priceCurrency: "IDR",
-          lowPrice: 25000,
-          highPrice: 180000,
-          offerCount: 4,
-        },
-      }
-    : null;
+  const isDarkCustomLayout =
+    service.layout === "banner-wisuda" || service.layout === "foto-wisuda";
+  const serviceJsonLd = buildServiceJsonLd(service);
 
   return (
     <div
       className={
-        isBannerLayout
+        isDarkCustomLayout
           ? "relative flex min-h-screen flex-col overflow-x-clip bg-[#14092B] text-white"
           : "relative flex min-h-screen flex-col overflow-x-clip bg-white"
       }
     >
-      {bannerJsonLd && (
+      {serviceJsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(bannerJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
         />
       )}
       <main id="main-content" className="flex-1">

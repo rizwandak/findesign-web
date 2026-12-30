@@ -60,25 +60,38 @@ export function buildQuickWhatsAppUrl(
 }
 
 export interface PackageWhatsAppPayload {
-  kategori: string;
+  layanan?: string;
+  kategori?: string;
   paket: string;
   ukuran?: string;
+  durasi?: string;
   opsi?: string;
   harga: string;
   catatan?: string;
+  formIsian?: string[];
+  closingLine?: string;
 }
 
 export function buildPackageWhatsAppUrl(
   payload: PackageWhatsAppPayload
 ): string {
-  const lines = [
-    "Halo findesign.studios! Aku mau pesan Banner Sidang & Wisuda:",
-    `• Kategori: ${payload.kategori}`,
-    `• Paket: ${payload.paket}${payload.opsi ? ` (${payload.opsi})` : ""}`,
-  ];
+  const serviceTitle = payload.layanan ?? "Banner Sidang & Wisuda";
+  const lines = [`Halo findesign.studios! Aku mau pesan ${serviceTitle}:`];
+
+  if (payload.kategori) {
+    lines.push(`• Kategori: ${payload.kategori}`);
+  }
+
+  lines.push(
+    `• Paket: ${payload.paket}${payload.opsi ? ` (${payload.opsi})` : ""}`
+  );
 
   if (payload.ukuran) {
     lines.push(`• Ukuran: ${payload.ukuran}`);
+  }
+
+  if (payload.durasi) {
+    lines.push(`• Durasi: ${payload.durasi}`);
   }
 
   lines.push(`• Harga: ${payload.harga}`);
@@ -87,7 +100,21 @@ export function buildPackageWhatsAppUrl(
     lines.push(`• Catatan: ${payload.catatan}`);
   }
 
-  lines.push("", "Boleh dibantu info jadwal & langkah selanjutnya?");
+  if (payload.formIsian && payload.formIsian.length > 0) {
+    lines.push("", "Data sesi:");
+    for (const field of payload.formIsian) {
+      lines.push(`• ${field}: `);
+    }
+  }
+
+  lines.push(
+    "",
+    payload.closingLine ?? "Boleh dibantu info jadwal & langkah selanjutnya?"
+  );
 
   return `${SOCIAL_LINKS.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+
+export function buildRawWhatsAppUrl(message: string): string {
+  return `${SOCIAL_LINKS.whatsapp}?text=${encodeURIComponent(message)}`;
 }
