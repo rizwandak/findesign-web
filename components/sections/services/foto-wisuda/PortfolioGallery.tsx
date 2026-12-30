@@ -96,16 +96,16 @@ export function PortfolioGallery({
   return (
     <section
       id="galeri"
-      className="scroll-mt-6 border-t border-white/10 bg-[#0E0E11] py-10 text-white sm:py-12"
+      className="bg-elegant-alt scroll-mt-6 border-t border-white/10 py-10 text-white sm:py-12"
     >
       <Container className="space-y-6">
         {/* Clean Header + Filter Pills */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl space-y-1">
-            <h2 className="font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl">
+            <h2 className="heading-glow font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl">
               Hasil Karya & Moodboard Pemotretan
             </h2>
-            <p className="text-sm leading-relaxed text-zinc-400">
+            <p className="text-sm leading-relaxed text-white/80">
               Geser, pilih foto di samping, atau klik foto utama untuk melihat
               ukuran penuh.
             </p>
@@ -132,15 +132,15 @@ export function PortfolioGallery({
                   className={cn(
                     "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors",
                     isActive
-                      ? "border-white bg-white text-zinc-950"
-                      : "border-white/15 bg-zinc-900 text-zinc-300 hover:border-white/40 hover:text-white"
+                      ? "border-white bg-white text-ink"
+                      : "border-white/15 bg-[#1B0D36] text-white/85 hover:border-select/80 hover:text-white"
                   )}
                 >
                   <span>{cat.label}</span>
                   <span
                     className={cn(
                       "text-[11px] font-semibold tabular-nums",
-                      isActive ? "text-zinc-600" : "text-zinc-500"
+                      isActive ? "text-violet" : "text-lilac"
                     )}
                   >
                     {countFor(cat.id)}
@@ -151,11 +151,11 @@ export function PortfolioGallery({
           </div>
         </div>
 
-        {/* Interactive Coverflow Stage on Neutral Black */}
+        {/* Interactive Coverflow Stage on Purple Theme */}
         <div
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          className="relative overflow-hidden rounded-[20px] border border-white/10 bg-zinc-950 px-4 pt-5 pb-4 sm:px-6 sm:pt-6 sm:pb-5"
+          className="relative overflow-hidden rounded-[20px] border border-white/12 bg-[#140826]/85 px-4 pt-5 pb-4 sm:px-6 sm:pt-6 sm:pb-5"
         >
           <div className="relative mx-auto flex h-[300px] w-full items-center justify-center sm:h-[340px]">
             {filteredItems.map((item, idx) => {
@@ -223,8 +223,10 @@ export function PortfolioGallery({
                   }}
                   style={{ zIndex }}
                   className={cn(
-                    "group absolute w-[205px] cursor-pointer select-none overflow-hidden rounded-[18px] border bg-zinc-900 shadow-2xl sm:w-[235px]",
-                    isCenter ? "border-white/45" : "border-white/15"
+                    "group absolute w-[205px] cursor-pointer select-none overflow-hidden rounded-[18px] border bg-[#1B0D36] shadow-2xl sm:w-[235px]",
+                    isCenter
+                      ? "border-lilac/65 shadow-[0_20px_50px_-14px_rgba(139,92,246,0.55)]"
+                      : "border-white/15"
                   )}
                 >
                   <div className="relative aspect-[4/5] w-full overflow-hidden">
@@ -266,7 +268,7 @@ export function PortfolioGallery({
                     step(-1);
                     playSound("primary");
                   }}
-                  className="absolute left-0 z-40 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-zinc-950/90 text-white transition-colors hover:border-white/50 active:scale-95 sm:left-2"
+                  className="absolute left-0 z-40 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#160A2B]/90 text-white transition-colors hover:border-select/80 hover:text-lilac active:scale-95 sm:left-2"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -277,7 +279,7 @@ export function PortfolioGallery({
                     step(1);
                     playSound("primary");
                   }}
-                  className="absolute right-0 z-40 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-zinc-950/90 text-white transition-colors hover:border-white/50 active:scale-95 sm:right-2"
+                  className="absolute right-0 z-40 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#160A2B]/90 text-white transition-colors hover:border-select/80 hover:text-lilac active:scale-95 sm:right-2"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -288,10 +290,10 @@ export function PortfolioGallery({
           {/* Caption + Counter + Play/Pause + Thumbnail Strip */}
           <div className="mt-4 flex flex-col items-center gap-3 border-t border-white/10 pt-4">
             <div className="flex flex-wrap items-center justify-center gap-2 text-center">
-              <p className="max-w-[60ch] text-xs leading-relaxed text-zinc-300 sm:text-sm">
+              <p className="max-w-[60ch] text-xs leading-relaxed text-white/85 sm:text-sm">
                 {activeItem.caption}
               </p>
-              <span className="text-[11px] font-semibold tabular-nums text-zinc-500">
+              <span className="text-[11px] font-semibold tabular-nums text-lilac">
                 {String(safeIndex + 1).padStart(2, "0")} /{" "}
                 {String(total).padStart(2, "0")}
               </span>
@@ -300,7 +302,7 @@ export function PortfolioGallery({
                   type="button"
                   onClick={() => setIsPaused((p) => !p)}
                   aria-label={isPaused ? "Lanjutkan slideshow" : "Jeda slideshow"}
-                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-zinc-900 text-zinc-300 transition-colors hover:border-white/40 hover:text-white"
+                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#1B0D36] text-white/80 transition-colors hover:border-select/80 hover:text-white"
                 >
                   {isPaused ? (
                     <Play className="h-3 w-3" aria-hidden="true" />

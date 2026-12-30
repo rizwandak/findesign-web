@@ -90,7 +90,7 @@ export function FotoWisudaView({
             <motion.div
               key={activeSlide.src}
               initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 1.05 }}
-              animate={{ opacity: 0.5, scale: 1 }}
+              animate={{ opacity: 0.75, scale: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 1.1, ease: "easeInOut" }}
               className="absolute inset-0"
@@ -106,12 +106,12 @@ export function FotoWisudaView({
             </motion.div>
           </AnimatePresence>
 
-          {/* Clean neutral black vignette so photos stay vivid at 50% while text remains crisp */}
+          {/* Neutral black vignette over 75% photos, fading cleanly into purple below */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(9, 9, 11, 0.58) 0%, rgba(9, 9, 11, 0.48) 45%, rgba(9, 9, 11, 0.96) 100%)",
+                "linear-gradient(90deg, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0.35) 55%, rgba(9, 9, 11, 0.45) 100%), linear-gradient(180deg, rgba(9, 9, 11, 0.5) 0%, rgba(9, 9, 11, 0.25) 50%, rgba(20, 9, 43, 0.96) 100%)",
             }}
           />
         </div>
@@ -251,13 +251,13 @@ export function FotoWisudaView({
         </Container>
       </section>
 
-      {/* Keunggulan Utama (Compact 4 USP Cards on Neutral Black) */}
+      {/* Keunggulan Utama (Compact 4 USP Cards on Purple Theme) */}
       <section
         id="keunggulan"
-        className="scroll-mt-6 border-t border-white/10 bg-[#09090B] py-10 text-white sm:py-12"
+        className="bg-elegant-dark scroll-mt-6 border-t border-white/10 py-10 text-white sm:py-12"
       >
         <Container className="space-y-5">
-          <h2 className="font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl">
+          <h2 className="heading-glow font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl">
             Mengapa memilih sesi foto di FinDesign Studios?
           </h2>
 
@@ -267,17 +267,17 @@ export function FotoWisudaView({
               return (
                 <article
                   key={item.id}
-                  className="flex h-full flex-col rounded-[18px] border border-white/10 bg-zinc-950 p-4 transition-colors hover:border-white/25 sm:p-5"
+                  className="flex h-full flex-col rounded-[18px] border border-white/12 bg-[#160A2B]/90 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-select/70 sm:p-5"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-white/10 bg-zinc-900 text-zinc-200">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-lilac/30 bg-[#1B0D36] text-lilac">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <h3 className="font-display text-[15px] leading-snug font-bold text-white">
                       {item.title}
                     </h3>
                   </div>
-                  <p className="mt-2.5 text-xs leading-relaxed text-zinc-400 sm:text-[13px]">
+                  <p className="mt-2.5 text-xs leading-relaxed text-white/80 sm:text-[13px]">
                     {item.description}
                   </p>
                 </article>
@@ -296,31 +296,31 @@ export function FotoWisudaView({
       {/* Add-Ons, Ketentuan & Promo Cross-Selling Banner */}
       <section
         id="addons-promo"
-        className="scroll-mt-6 border-t border-white/10 bg-[#0E0E11] py-10 text-white sm:py-12"
+        className="bg-elegant-alt scroll-mt-6 border-t border-white/10 py-10 text-white sm:py-12"
       >
         <Container className="space-y-6">
-          <h2 className="font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl">
+          <h2 className="heading-glow font-display text-xl leading-tight font-bold tracking-tight text-white sm:text-2xl">
             Add-Ons, Ketentuan & Promo Bundling Banner
           </h2>
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-stretch">
             {/* Left Column: Add-Ons & Ketentuan */}
-            <div className="flex flex-col justify-between rounded-[20px] border border-white/10 bg-zinc-950 p-5 sm:p-6">
+            <div className="flex flex-col justify-between rounded-[20px] border border-white/12 bg-[#160A2B]/90 p-5 sm:p-6">
               <div className="space-y-2.5">
                 {FOTO_ADDONS_AND_TERMS.map((item) => (
                   <div
                     key={item.id}
-                    className="rounded-[14px] border border-white/10 bg-zinc-900/70 px-4 py-3"
+                    className="rounded-[14px] border border-white/10 bg-[#1B0D36] px-4 py-3"
                   >
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h3 className="font-display text-sm font-bold text-white sm:text-[15px]">
                         {item.title}
                       </h3>
-                      <span className="font-display text-xs font-bold tabular-nums text-zinc-200 sm:text-sm">
+                      <span className="font-display text-xs font-bold tabular-nums text-lilac sm:text-sm">
                         {item.priceText}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-xs leading-relaxed text-zinc-400">
+                    <p className="mt-0.5 text-xs leading-relaxed text-white/75">
                       {item.description}
                     </p>
                   </div>
@@ -329,20 +329,20 @@ export function FotoWisudaView({
             </div>
 
             {/* Right Column: Promo Bundling Banner */}
-            <div className="flex flex-col justify-between rounded-[20px] border border-white/20 bg-zinc-950 p-5 sm:p-6">
+            <div className="flex flex-col justify-between rounded-[20px] border border-select/65 bg-[#1B0D36] p-5 sm:p-6">
               <div className="space-y-3">
-                <h3 className="font-display text-xl font-bold text-white sm:text-2xl">
+                <h3 className="heading-glow font-display text-xl font-bold text-white sm:text-2xl">
                   {FOTO_BANNER_PROMO.title}
                 </h3>
 
-                <p className="text-xs leading-relaxed text-zinc-300 sm:text-sm">
+                <p className="text-xs leading-relaxed text-white/85 sm:text-sm">
                   {FOTO_BANNER_PROMO.description}
                 </p>
 
-                <ul className="space-y-2 pt-1 text-xs text-zinc-200 sm:text-sm">
+                <ul className="space-y-2 pt-1 text-xs text-white/90 sm:text-sm">
                   {FOTO_BANNER_PROMO.highlights.map((point, idx) => (
                     <li key={idx} className="flex gap-2.5">
-                      <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-white text-zinc-950">
+                      <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-violet text-white">
                         <Check className="h-2.5 w-2.5" aria-hidden="true" />
                       </span>
                       <span>{point}</span>
@@ -355,10 +355,13 @@ export function FotoWisudaView({
                 <Link
                   href="/layanan/banner-sidang-wisuda#pricelist"
                   onClick={() => playSound("primary")}
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-white px-5 text-xs font-semibold text-zinc-950 transition-colors hover:bg-zinc-200 active:scale-[0.97] sm:text-sm"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-white px-5 text-xs font-semibold text-ink transition-colors hover:bg-mist active:scale-[0.97] sm:text-sm"
                 >
                   <span>Lihat Layanan Banner Sidang & Wisuda</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-4 w-4 text-violet"
+                    aria-hidden="true"
+                  />
                 </Link>
 
                 <a
@@ -377,9 +380,12 @@ export function FotoWisudaView({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => playSound("primary")}
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/20 bg-zinc-900 px-4 text-xs font-semibold text-white transition-colors hover:border-white/45 active:scale-[0.97] sm:text-sm"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/20 bg-[#160A2B] px-4 text-xs font-semibold text-white transition-colors hover:border-select/80 hover:text-lilac active:scale-[0.97] sm:text-sm"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <MessageCircle
+                    className="h-4 w-4 text-lilac"
+                    aria-hidden="true"
+                  />
                   <span>Klaim via WhatsApp</span>
                 </a>
               </div>
@@ -388,22 +394,22 @@ export function FotoWisudaView({
         </Container>
       </section>
 
-      {/* Alur Booking (Neutral Compact Stepper) */}
+      {/* Alur Booking (Compact Purple Stepper) */}
       <ServiceStepper
         id="alur-booking"
         heading="Alur & Ketentuan Booking"
         intro="Jadwal langsung dikunci setelah DP minimal Rp50.000—tim kami hadir 15 menit lebih awal di kampus."
         steps={FOTO_BOOKING_STEPS}
-        theme="neutral"
+        bgClass="bg-elegant-dark"
         compact
       />
 
-      {/* FAQ (Neutral Compact Accordion) */}
+      {/* FAQ (Compact Purple Accordion) */}
       <ServiceFaq
         id="faq"
         heading="Pertanyaan Umum"
         items={service.faq}
-        theme="neutral"
+        bgClass="bg-elegant-alt"
         compact
       />
 
@@ -413,7 +419,6 @@ export function FotoWisudaView({
         ctaTitle="Siap abadikan momen wisuda atau sidangmu?"
         ctaDesc="Hubungi kami lewat WhatsApp untuk mengecek slot jadwal di kampusmu, konsultasi pilihan paket, atau sekalian klaim promo bundling X-Banner."
         ctaButtonLabel="Cek Jadwal via WhatsApp"
-        theme="neutral"
         compact
       />
     </>

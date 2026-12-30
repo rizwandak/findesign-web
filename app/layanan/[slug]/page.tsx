@@ -109,12 +109,11 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
-  const wrapperClass =
-    service.layout === "foto-wisuda"
-      ? "relative flex min-h-screen flex-col overflow-x-clip bg-[#09090B] text-white"
-      : service.layout === "banner-wisuda"
-        ? "relative flex min-h-screen flex-col overflow-x-clip bg-[#14092B] text-white"
-        : "relative flex min-h-screen flex-col overflow-x-clip bg-white";
+  const isDarkCustomLayout =
+    service.layout === "banner-wisuda" || service.layout === "foto-wisuda";
+  const wrapperClass = isDarkCustomLayout
+    ? "relative flex min-h-screen flex-col overflow-x-clip bg-[#14092B] text-white"
+    : "relative flex min-h-screen flex-col overflow-x-clip bg-white";
   const serviceJsonLd = buildServiceJsonLd(service);
   const fotoGallery =
     service.layout === "foto-wisuda" ? getDynamicFotoWisudaGallery() : undefined;
